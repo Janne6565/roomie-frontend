@@ -71,6 +71,7 @@ export const en = {
   },
   legal: {
     privacy: "Privacy",
+    impressum: "Impressum",
     back: "Back to Roomie",
     effective: "Effective {{date}}",
   },

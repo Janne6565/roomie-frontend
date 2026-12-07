@@ -70,6 +70,7 @@ export const de: CommonSchema = {
   },
   legal: {
     privacy: "Datenschutz",
+    impressum: "Impressum",
     back: "Zurück zu Roomie",
     effective: "Gültig ab {{date}}",
   },

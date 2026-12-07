@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as ApartmentsIndexRouteImport } from './routes/apartments.index'
@@ -22,6 +23,11 @@ import { Route as ApartmentsApartmentIdWalkRouteImport } from './routes/apartmen
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpressumRoute = ImpressumRouteImport.update({
+  id: '/impressum',
+  path: '/impressum',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -71,6 +77,7 @@ const ApartmentsApartmentIdWalkRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/impressum': typeof ImpressumRoute
   '/privacy': typeof PrivacyRoute
   '/welcome': typeof WelcomeRoute
   '/apartments/$apartmentId': typeof ApartmentsApartmentIdRouteWithChildren
@@ -82,6 +89,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/impressum': typeof ImpressumRoute
   '/privacy': typeof PrivacyRoute
   '/welcome': typeof WelcomeRoute
   '/apartments': typeof ApartmentsIndexRoute
@@ -93,6 +101,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/impressum': typeof ImpressumRoute
   '/privacy': typeof PrivacyRoute
   '/welcome': typeof WelcomeRoute
   '/apartments/$apartmentId': typeof ApartmentsApartmentIdRouteWithChildren
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/impressum'
     | '/privacy'
     | '/welcome'
     | '/apartments/$apartmentId'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/impressum'
     | '/privacy'
     | '/welcome'
     | '/apartments'
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/impressum'
     | '/privacy'
     | '/welcome'
     | '/apartments/$apartmentId'
@@ -139,6 +151,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ImpressumRoute: typeof ImpressumRoute
   PrivacyRoute: typeof PrivacyRoute
   WelcomeRoute: typeof WelcomeRoute
   ApartmentsApartmentIdRoute: typeof ApartmentsApartmentIdRouteWithChildren
@@ -152,6 +165,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impressum': {
+      id: '/impressum'
+      path: '/impressum'
+      fullPath: '/impressum'
+      preLoaderRoute: typeof ImpressumRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -234,6 +254,7 @@ const ApartmentsApartmentIdRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ImpressumRoute: ImpressumRoute,
   PrivacyRoute: PrivacyRoute,
   WelcomeRoute: WelcomeRoute,
   ApartmentsApartmentIdRoute: ApartmentsApartmentIdRouteWithChildren,

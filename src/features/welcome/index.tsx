@@ -1,8 +1,8 @@
-import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/Button";
 import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
+import { LegalLinks } from "@/features/legal";
 import { AuthForm } from "./AuthForm";
 import { ProviderButtons } from "./ProviderButtons";
 import { useWelcomeLogic } from "./useWelcomeLogic";
@@ -49,12 +49,7 @@ export function WelcomePage() {
           <ProviderButtons />
           <AuthForm />
           <WhySignIn />
-          <Link
-            to="/privacy"
-            className="self-center text-[13px] text-muted underline-offset-2 hover:underline"
-          >
-            {t("legal.privacy")}
-          </Link>
+          <LegalLinks />
         </div>
       </section>
     </div>

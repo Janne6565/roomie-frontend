@@ -15,36 +15,15 @@
  * - No mail is sent, no analytics in the browser, no ads.
  */
 
-export type LegalLanguage = "de" | "en";
-
-type Text = Readonly<Record<LegalLanguage, string>>;
-
-export interface LegalSection {
-  readonly id: string;
-  readonly heading: Text;
-  readonly paragraphs: readonly Text[];
-}
-
-export interface LegalDocument {
-  readonly effective: string;
-  readonly title: Text;
-  readonly summary: Text;
-  readonly sections: readonly LegalSection[];
-}
-
-const OPERATOR = {
-  name: "Janne Keipert",
-  street: "Marchlewskistraße 102",
-  city: "10243 Berlin",
-  email: "jabbekeipert@gmail.com",
-} as const;
-
-const AUTHORITY =
-  "Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin";
+import { SUPERVISORY_AUTHORITY as AUTHORITY, OPERATOR } from "./operator";
+import type { LegalDocument } from "./types";
 
 export const PRIVACY_POLICY: LegalDocument = {
+  id: "privacy",
   effective: "2026-12-07",
   title: { de: "Datenschutzerklärung", en: "Privacy policy" },
+  lede: { de: "Informationen nach Art. 13 DSGVO", en: "Information under Art. 13 GDPR" },
+  numbered: true,
   summary: {
     de: "Kurz gefasst: Ohne Konto bleibt alles auf deinem Gerät. Mit Konto speichern wir deine E-Mail-Adresse, deinen Namen und deine Wohnungen, um sie zwischen deinen Geräten abzugleichen. Keine Werbung, kein Tracking im Browser, kein Verkauf von Daten.",
     en: "In short: without an account everything stays on your device. With an account we store your e-mail address, your name and your apartments so they sync between your devices. No advertising, no tracking in the browser, no sale of data.",
