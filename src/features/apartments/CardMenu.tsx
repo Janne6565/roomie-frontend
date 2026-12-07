@@ -65,7 +65,11 @@ export function CardMenu(props: CardMenuProps) {
                   icon="trash"
                   danger
                   onSelect={() => setConfirming(true)}
-                  hint={shared ? t("collab.deleteForEveryoneHint", { names: names.join(", ") }) : undefined}
+                  hint={
+                    shared
+                      ? t("collab.deleteForEveryoneHint", { names: names.join(", "), count: names.length })
+                      : undefined
+                  }
                 >
                   {shared ? t("collab.deleteForEveryone") : t("common.delete")}
                 </Item>

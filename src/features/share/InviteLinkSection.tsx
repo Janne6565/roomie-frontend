@@ -47,7 +47,7 @@ export function InviteLinkSection({
     <section className="flex flex-col gap-2.5">
       <div className="flex items-center justify-between">
         <Label>{t("share.inviteLink")}</Label>
-        <span className="text-xs text-muted">
+        <span className="flex items-center gap-1.5 text-xs text-muted">
           {full
             ? t("share.paused")
             : createdToday(invite)
@@ -55,6 +55,16 @@ export function InviteLinkSection({
               : t("share.createdAgo", {
                   when: relativeTime(t, Date.parse(invite.createdAt), Date.now(), i18n.language),
                 })}
+          <span aria-hidden="true">·</span>
+          <button
+            type="button"
+            aria-label={t("share.revokeLabel")}
+            disabled={share.revoking}
+            onClick={share.revoke}
+            className="font-semibold text-danger hover:underline disabled:opacity-60"
+          >
+            {t("share.revoke")}
+          </button>
         </span>
       </div>
       <div className="flex gap-2">
@@ -80,7 +90,7 @@ export function InviteLinkSection({
           label={t("share.roleForJoiners")}
           value={invite.role === "VIEWER" ? "VIEWER" : "EDITOR"}
           onChange={share.setJoinRole}
-          className="w-[190px] rounded-[10px]"
+          className="w-fit shrink-0 rounded-[10px]"
           options={[
             { value: "EDITOR", label: t("share.canEdit") },
             { value: "VIEWER", label: t("share.canView") },
@@ -92,17 +102,6 @@ export function InviteLinkSection({
           label={t("share.expiry")}
           onChange={share.setExpires}
         />
-        <span className="flex-1" />
-        <Button
-          size="sm"
-          variant="ghost"
-          aria-label={t("share.revokeLabel")}
-          loading={share.revoking}
-          onClick={share.revoke}
-          className="text-danger hover:bg-danger-soft"
-        >
-          {t("share.revoke")}
-        </Button>
       </div>
       <span className="text-xs text-muted">
         {full ? t("share.full", { max: sharing.maxMembers }) : t("share.noEmail")}
