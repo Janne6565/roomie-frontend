@@ -180,7 +180,8 @@ export const de: CommonSchema = {
     offlineBody:
       "Änderungen werden auf diesem Gerät gespeichert und synchronisiert, sobald du wieder online bist.",
     traced: "Wand nachgezogen · {{length}}",
-    modelFailed: "Das 3D-Modell von {{name}} ließ sich nicht laden. Probier es noch einmal.",
+    modelMissing:
+      "Für {{name}} stellt IKEA gerade kein 3D-Modell bereit. Es wird als Quader in der angegebenen Größe platziert.",
     syncFailed: "Synchronisierung pausiert. Deine Änderungen sind auf diesem Gerät sicher.",
     conflictGeneric:
       "Eine Wohnung wurde auf einem anderen Gerät geändert. Die neuere Fassung wurde behalten.",

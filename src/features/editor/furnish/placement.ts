@@ -44,7 +44,7 @@ export function itemFor(
     color: "#D8CDBB",
     material: "",
     locked: false,
-    modelPath: p.modelPath,
+    modelPath: p.modelPath ?? undefined,
     imageUrl: p.imageUrl ?? undefined,
   };
 }

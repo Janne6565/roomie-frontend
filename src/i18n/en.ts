@@ -179,7 +179,8 @@ export const en = {
     offline: "You’re offline.",
     offlineBody: "Changes are saved on this device and sync when you’re back.",
     traced: "Wall traced · {{length}}",
-    modelFailed: "The 3D model of {{name}} could not be loaded. Try again.",
+    modelMissing:
+      "IKEA has no 3D model for {{name}} available right now, so it is placed as a box at its listed size.",
     syncFailed: "Sync paused. Your changes are safe on this device.",
     conflictGeneric: "An apartment was changed on another device. The newer version was kept.",
     signedIn: "Signed in. Apartments you sync are backed up now.",

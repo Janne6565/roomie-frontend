@@ -4,7 +4,7 @@ import type { IkeaProductDto } from "@/api/generated/model";
 import { placingArmed } from "@/store/editorSlice";
 import { useAppDispatch } from "@/store/hooks";
 import { toastShown } from "@/store/uiSlice";
-import { ikeaReady, prefetchModel, rememberIkea } from "./ikea";
+import { ikeaReady, prefetchModel, rememberIkea, rememberIkeaWithoutModel } from "./ikea";
 
 export interface IkeaImport {
   /** The product being imported, with download progress. */
@@ -49,8 +49,11 @@ export function useIkeaImport(): IkeaImport {
           rememberIkea(product, model);
           dispatch(placingArmed({ source: "ikea", id: product.itemNo }));
         } catch {
-          if (!controller.signal.aborted)
-            dispatch(toastShown({ kind: "error", message: "modelFailed", values: { name: product.name } }));
+          if (controller.signal.aborted) return;
+          // No model (IKEA has none, or refused us): still place it, as a box of its listed size.
+          rememberIkeaWithoutModel(product);
+          dispatch(placingArmed({ source: "ikea", id: product.itemNo }));
+          dispatch(toastShown({ kind: "info", message: "modelMissing", values: { name: product.name } }));
         } finally {
           if (abort.current === controller) {
             abort.current = null;
