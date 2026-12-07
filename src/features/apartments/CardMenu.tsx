@@ -13,6 +13,7 @@ interface CardMenuProps {
   readonly signedIn: boolean;
   readonly userId: string | null;
   readonly onDelete: (apartment: LocalApartment) => Promise<void>;
+  readonly onDuplicate: (apartment: LocalApartment) => Promise<void>;
   readonly onToggleSync: (apartment: LocalApartment) => Promise<void>;
   readonly onShare: (apartment: LocalApartment) => void;
   readonly onLeave: (apartment: LocalApartment) => void;
@@ -60,6 +61,9 @@ export function CardMenu(props: CardMenuProps) {
                         : t("account.signIn")}
                   </Item>
                 )}
+                <Item icon="copy" onSelect={() => void props.onDuplicate(apartment)}>
+                  {t("apartments.duplicate")}
+                </Item>
                 <Menu.Separator className="mx-1.5 my-1 h-px bg-line" />
                 <Item
                   icon="trash"
@@ -93,6 +97,13 @@ export function CardMenu(props: CardMenuProps) {
                   hint={t(`collab.peopleHint_${role}`, { owner })}
                 >
                   {t("collab.peopleWithAccess")}
+                </Item>
+                <Item
+                  icon="copy"
+                  onSelect={() => void props.onDuplicate(apartment)}
+                  hint={t("apartments.duplicateSharedHint")}
+                >
+                  {t("apartments.duplicateShared")}
                 </Item>
                 <Menu.Separator className="mx-1.5 my-1 h-px bg-line" />
                 <Item

@@ -1,17 +1,19 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useLiveQuery } from "dexie-react-hooks";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { requestSync } from "@/features/sync/requestSync";
 import { sharedWithMe } from "@/local/access";
-import { deleteApartment, setSyncEnabled } from "@/local/apartments";
+import { deleteApartment, duplicateApartment, setSyncEnabled } from "@/local/apartments";
 import { db, type LocalApartment } from "@/local/db";
 import { forgetShared } from "@/local/sharing";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { leaveOpened, shareOpened, toastShown } from "@/store/uiSlice";
-import { filterApartments, type StartFrom, type StorageFilter } from "./lib";
+import { copyName, filterApartments, type StartFrom, type StorageFilter } from "./lib";
 
 export function useApartmentsLogic() {
   const dispatch = useAppDispatch();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const search = useSearch({ from: "/apartments/" });
   const userId = useAppSelector((s) => s.auth.claims?.sub ?? null);
@@ -75,6 +77,22 @@ export function useApartmentsLogic() {
     [dispatch],
   );
 
+  // Synced originals give a synced copy in the signed-in account, also when someone shared it.
+  const duplicate = useCallback(
+    async (apartment: LocalApartment) => {
+      const name = copyName(
+        apartment.name,
+        live.map((a) => a.name),
+        (n) => t("apartments.copySuffix", { count: n }),
+      );
+      const syncEnabled = apartment.syncEnabled && userId !== null;
+      await duplicateApartment(apartment, { name, syncEnabled, ownerId: syncEnabled ? userId : null });
+      if (syncEnabled) requestSync();
+      dispatch(toastShown({ kind: "success", message: "duplicated", values: { name } }));
+    },
+    [live, userId, dispatch, t],
+  );
+
   const toggleSync = useCallback(
     async (apartment: LocalApartment) => {
       if (!userId) {
@@ -99,6 +117,7 @@ export function useApartmentsLogic() {
     newStart,
     openNew,
     remove,
+    duplicate,
     toggleSync,
     signedIn: userId !== null,
     userId,

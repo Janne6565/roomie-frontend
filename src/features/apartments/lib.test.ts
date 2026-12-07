@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { EMPTY_PLAN } from "@/domain/types";
 import type { LocalApartment } from "@/local/db";
-import { filterApartments } from "./lib";
+import { copyName, filterApartments } from "./lib";
 
 const apartment = (
   id: string,
@@ -52,5 +52,22 @@ describe("filterApartments", () => {
     };
     expect(filterApartments([mine, shared, lost], "shared", "").map((a) => a.id)).toEqual(["s"]);
     expect(filterApartments([mine, shared, lost], "all", "").map((a) => a.id)).toEqual(["s", "m"]);
+  });
+});
+
+describe("copyName", () => {
+  const label = (n: number) => (n === 1 ? "copy" : `copy ${n}`);
+
+  it("adds a copy suffix", () => {
+    expect(copyName("Flat", ["Flat"], label)).toBe("Flat (copy)");
+  });
+
+  it("counts up when the name is taken", () => {
+    expect(copyName("Flat", ["Flat", "Flat (copy)", "Flat (copy 2)"], label)).toBe("Flat (copy 3)");
+  });
+
+  it("copies of a copy count on from the original's name", () => {
+    expect(copyName("Flat (copy)", ["Flat", "Flat (copy)"], label)).toBe("Flat (copy 2)");
+    expect(copyName("Flat (copy 2)", ["Flat (copy)", "Flat (copy 2)"], label)).toBe("Flat (copy 3)");
   });
 });

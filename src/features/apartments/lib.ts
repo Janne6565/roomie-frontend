@@ -41,6 +41,26 @@ function matches(apartment: LocalApartment, filter: StorageFilter): boolean {
   return (filter === "synced") === apartment.syncEnabled;
 }
 
+/**
+ * "Flat (copy)", or "Flat (copy 2)" and up when that name is taken. Copying a copy counts on from
+ * the original's name instead of stacking suffixes. `label(n)` gives the suffix text, n = 1 first.
+ */
+export function copyName(name: string, taken: Iterable<string>, label: (n: number) => string): string {
+  const names = new Set(taken);
+  let base = name;
+  for (let n = 1; n < 1000; n++) {
+    const suffix = ` (${label(n)})`;
+    if (base.endsWith(suffix)) {
+      base = base.slice(0, -suffix.length);
+      break;
+    }
+  }
+  for (let n = 1; ; n++) {
+    const candidate = `${base} (${label(n)})`;
+    if (!names.has(candidate)) return candidate;
+  }
+}
+
 export const ROOM_HEIGHT_MIN = 1.8;
 export const ROOM_HEIGHT_MAX = 6;
 export const ROOM_HEIGHT_STEP = 0.05;
