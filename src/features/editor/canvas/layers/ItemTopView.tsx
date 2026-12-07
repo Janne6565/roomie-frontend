@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { doorCount, genericItem, type Shape, seatCount } from "@/domain/catalogue";
+import { doorCount, itemShape, type Shape, seatCount } from "@/domain/catalogue";
 import type { Item } from "@/domain/types";
 
 const ns = { vectorEffect: "non-scaling-stroke" as const };
@@ -12,11 +12,12 @@ interface Palette {
 
 /**
  * Plan symbol of one item in local coordinates: centred, width along x, depth along y, the back
- * (against the wall) at y = -depth/2. Generic pieces are redrawn from their dimensions, so a
- * stretched sofa gains cushions; IKEA products are drawn as their footprint.
+ * (against the wall) at y = -depth/2. Generic pieces (and IKEA products standing in as one) are
+ * redrawn from their dimensions, so a stretched sofa gains cushions; other IKEA products are
+ * drawn as their footprint.
  */
 export function ItemTopView({ item, palette }: { readonly item: Item; readonly palette: Palette }) {
-  const shape: Shape | "box" = item.source === "generic" ? (genericItem(item.type)?.shape ?? "box") : "box";
+  const shape: Shape | "box" = itemShape(item) ?? "box";
   const w = item.width;
   const d = item.depth;
   const x0 = -w / 2;

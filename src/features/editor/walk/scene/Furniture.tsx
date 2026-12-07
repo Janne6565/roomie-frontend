@@ -21,7 +21,7 @@ export function Furniture({ items }: { readonly items: readonly Item[] }) {
                   <IkeaModel item={item} path={item.modelPath} />
                 </Suspense>
               </ModelBoundary>
-            ) : item.source === "ikea" ? (
+            ) : item.source === "ikea" && !item.shape ? (
               <Placeholder item={item} solid />
             ) : (
               <GenericModel item={item} />
@@ -103,7 +103,7 @@ function IkeaModel({ item, path }: { readonly item: Item; readonly path: string 
   return <primitive object={model} />;
 }
 
-/** A box of the item's size: while a model loads, if it fails, or for IKEA items without one. */
+/** A box of the item's size: while a model loads, if it fails, or for IKEA items without model or shape. */
 function Placeholder({ item, solid = false }: { readonly item: Item; readonly solid?: boolean }) {
   return (
     <mesh position={[0, item.height / 2, 0]} castShadow={solid} receiveShadow={solid}>

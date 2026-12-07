@@ -1,3 +1,5 @@
+import type { Shape } from "./catalogue";
+
 /**
  * The apartment plan. Units are metres, x to the right, y downwards (screen orientation); the
  * 3D scene maps plan y onto world z. This is the document that syncs: keep it plain JSON.
@@ -70,6 +72,11 @@ export interface Item {
   readonly mirrored?: boolean;
   /** IKEA only: where the GLB comes from, relative to the API origin. */
   readonly modelPath?: string;
+  /**
+   * IKEA only, for products without a model: the procedural shape drawn in its place, guessed
+   * from the product type. Absent means a plain box (and for plans saved before it existed).
+   */
+  readonly shape?: Shape;
   readonly imageUrl?: string;
 }
 

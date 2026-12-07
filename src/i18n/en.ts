@@ -186,7 +186,7 @@ export const en = {
     offlineBody: "Changes are saved on this device and sync when you’re back.",
     traced: "Wall traced · {{length}}",
     modelMissing:
-      "IKEA has no 3D model for {{name}} available right now, so it is placed as a box at its listed size.",
+      "IKEA has no 3D model for {{name}} available right now, so a simple stand-in is placed at its listed size.",
     syncFailed: "Sync paused. Your changes are safe on this device.",
     conflictGeneric: "An apartment was changed on another device. The newer version was kept.",
     signedIn: "Signed in. Apartments you sync are backed up now.",
@@ -421,6 +421,8 @@ export const en = {
       ikeaNote: "IKEA products keep their real proportions; resizing stretches the 3D model.",
       ikeaNoModel:
         "No 3D model from IKEA, so this is a box at the listed size. Adjust the dimensions if they look off.",
+      ikeaStandIn:
+        "No 3D model from IKEA, so this is a simple stand-in at the listed size. Adjust the dimensions if they look off.",
       lock: "Lock item",
       unlock: "Unlock item",
       dimensions: "Dimensions",

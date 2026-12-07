@@ -1,4 +1,4 @@
-import { boardCount, doorCount, genericItem, type Shape, seatCount } from "@/domain/catalogue";
+import { boardCount, doorCount, itemShape, type Shape, seatCount } from "@/domain/catalogue";
 import type { Item } from "@/domain/types";
 
 /**
@@ -44,8 +44,11 @@ export function shade(hex: string, amount: number): string {
   return `#${[(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => c(v).toString(16).padStart(2, "0")).join("")}`;
 }
 
-export function genericParts(item: Pick<Item, "type" | "width" | "depth" | "height" | "color">): Part[] {
-  const shape: Shape = genericItem(item.type)?.shape ?? "sideboard";
+export function genericParts(
+  item: Pick<Item, "type" | "width" | "depth" | "height" | "color"> & Partial<Pick<Item, "source" | "shape">>,
+): Part[] {
+  const shape: Shape =
+    itemShape({ source: item.source ?? "generic", type: item.type, shape: item.shape }) ?? "sideboard";
   const w = item.width;
   const d = item.depth;
   const h = item.height;

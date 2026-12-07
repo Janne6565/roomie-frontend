@@ -136,9 +136,29 @@ export function genericItem(id: string): GenericItem | undefined {
   return GENERIC_ITEMS.find((g) => g.id === id);
 }
 
+interface ShapedItem {
+  readonly source: string;
+  readonly type: string;
+  readonly shape?: Shape;
+}
+
+/**
+ * The procedural model an item is drawn with: a generic item's catalogue shape, or the stand-in
+ * guessed for an IKEA product that came without a 3D model. Undefined means a plain box.
+ */
+export function itemShape(item: ShapedItem): Shape | undefined {
+  return item.source === "generic" ? genericItem(item.type)?.shape : item.shape;
+}
+
+/** The first catalogue entry drawn with a shape: its default size, elevation and flatness. */
+export function shapeDefaults(shape: Shape): GenericItem | undefined {
+  return GENERIC_ITEMS.find((g) => g.shape === shape);
+}
+
 /** Rugs: drawn under everything, walked over in 3D, never an obstacle. */
-export function isFlatItem(item: { readonly source: string; readonly type: string }): boolean {
-  return item.source === "generic" && genericItem(item.type)?.flat === true;
+export function isFlatItem(item: ShapedItem): boolean {
+  if (item.source === "generic") return genericItem(item.type)?.flat === true;
+  return item.shape === "rug" || item.shape === "roundRug";
 }
 
 /** What a sofa becomes at a given width; drives "at 220 cm it becomes a 3-seater". */

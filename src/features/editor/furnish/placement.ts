@@ -40,11 +40,12 @@ export function itemFor(
     width: p.width,
     depth: p.depth,
     height: p.height,
-    elevation: 0,
-    color: "#D8CDBB",
+    elevation: p.elevation,
+    color: p.color,
     material: "",
     locked: false,
     modelPath: p.modelPath ?? undefined,
+    shape: p.shape ?? undefined,
     imageUrl: p.imageUrl ?? undefined,
   };
 }

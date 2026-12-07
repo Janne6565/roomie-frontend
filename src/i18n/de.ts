@@ -187,7 +187,7 @@ export const de: CommonSchema = {
       "Änderungen werden auf diesem Gerät gespeichert und synchronisiert, sobald du wieder online bist.",
     traced: "Wand nachgezogen · {{length}}",
     modelMissing:
-      "Für {{name}} stellt IKEA gerade kein 3D-Modell bereit. Es wird als Quader in der angegebenen Größe platziert.",
+      "Für {{name}} stellt IKEA gerade kein 3D-Modell bereit. Es wird als einfacher Platzhalter in der angegebenen Größe platziert.",
     syncFailed: "Synchronisierung pausiert. Deine Änderungen sind auf diesem Gerät sicher.",
     conflictGeneric:
       "Eine Wohnung wurde auf einem anderen Gerät geändert. Die neuere Fassung wurde behalten.",
@@ -426,6 +426,8 @@ export const de: CommonSchema = {
       ikeaNote: "IKEA-Produkte behalten ihre echten Proportionen; eine andere Größe streckt das 3D-Modell.",
       ikeaNoModel:
         "Kein 3D-Modell von IKEA, daher ein Quader in der angegebenen Größe. Passe die Maße an, falls sie nicht stimmen.",
+      ikeaStandIn:
+        "Kein 3D-Modell von IKEA, daher ein einfacher Platzhalter in der angegebenen Größe. Passe die Maße an, falls sie nicht stimmen.",
       lock: "Möbel sperren",
       unlock: "Möbel entsperren",
       dimensions: "Maße",
