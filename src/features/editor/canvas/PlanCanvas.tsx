@@ -36,6 +36,24 @@ interface PlanCanvasProps {
   readonly onDropFile?: (file: File) => void;
 }
 
+/** Dot spacings in plan metres; the first one at least MIN_DOT_GAP px apart on screen is used. */
+const DOT_STEPS = [0.1, 0.25, 0.5, 1, 2.5, 5, 10, 25];
+const MIN_DOT_GAP = 14;
+
+/**
+ * Dots pinned to whole plan distances, so they zoom and pan with the drawing instead of sliding
+ * under it. Each dot sits in the middle of its tile, hence the half-tile shift.
+ */
+export function dotGrid(view: View): { backgroundSize: string; backgroundPosition: string } {
+  const step = DOT_STEPS.find((s) => s * view.zoom >= MIN_DOT_GAP) ?? (DOT_STEPS.at(-1) as number);
+  const size = step * view.zoom;
+  const offset = (coord: number) => -coord * view.zoom - size / 2;
+  return {
+    backgroundSize: `${size}px ${size}px`,
+    backgroundPosition: `${offset(view.x)}px ${offset(view.y)}px`,
+  };
+}
+
 /**
  * The dotted drawing surface. Owns the view: two-finger scroll or middle/space-drag pans, pinch
  * or ⌘/Ctrl-scroll zooms around the pointer. Tools only ever see plan coordinates.
@@ -48,7 +66,7 @@ export function PlanCanvas({ label, handlers, world, overlay, children, onDropFi
       aria-label={label}
       ref={c.hostRef}
       className="plan-canvas relative min-w-0 flex-[999_1_560px] overflow-hidden"
-      style={{ backgroundPosition: `${-view.x * view.zoom}px ${-view.y * view.zoom}px` }}
+      style={dotGrid(view)}
       onDragOver={c.onDragOver}
       onDrop={c.onDrop}
     >
