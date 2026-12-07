@@ -11,7 +11,7 @@ import type { Point } from "@/domain/types";
 import { viewChanged } from "@/store/editorSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import type { CanvasHandlers, CanvasPointerEvent } from "./PlanCanvas";
-import { canvasSize, fitView, type Pinch, pinchView, toPlan, zoomAround } from "./viewport";
+import { canvasSize, fitView, type Pinch, pinchView, toPlan, wheelZoomFactor, zoomAround } from "./viewport";
 
 /** How long a lone touch waits for a second finger before it reaches the tool. */
 const TOUCH_HOLD_MS = 90;
@@ -63,7 +63,7 @@ export function usePlanCanvas(handlers: CanvasHandlers, onDropFile?: (file: File
       const anchor = { x: e.clientX - rect.left, y: e.clientY - rect.top };
       const current = viewRef.current;
       if (e.ctrlKey || e.metaKey) {
-        dispatch(viewChanged(zoomAround(current, Math.exp(-e.deltaY * 0.01), anchor)));
+        dispatch(viewChanged(zoomAround(current, wheelZoomFactor(e.deltaY, e.deltaMode), anchor)));
       } else {
         const scale = e.deltaMode === 1 ? 16 : 1;
         dispatch(
