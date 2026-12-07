@@ -119,7 +119,8 @@ export const de: CommonSchema = {
     rooms_one: "{{count}} Raum",
     rooms_other: "{{count}} Räume",
     startSync: "Synchronisieren",
-    footer: "Grundrisse werden zuerst auf diesem Gerät gespeichert. Synchronisierte werden zusätzlich in deinem Konto gesichert.",
+    footer:
+      "Grundrisse werden zuerst auf diesem Gerät gespeichert. Synchronisierte werden zusätzlich in deinem Konto gesichert.",
     emptyTitle: "Noch keine Wohnungen",
     emptyBody:
       "Zeichne deinen ersten Grundriss von Grund auf, zieh ein Bild nach oder skizziere ihn über die Fläche. Er wird laufend auf diesem Gerät gespeichert.",
@@ -170,11 +171,13 @@ export const de: CommonSchema = {
   },
   toast: {
     offline: "Du bist offline.",
-    offlineBody: "Änderungen werden auf diesem Gerät gespeichert und synchronisiert, sobald du wieder online bist.",
+    offlineBody:
+      "Änderungen werden auf diesem Gerät gespeichert und synchronisiert, sobald du wieder online bist.",
     traced: "Wand nachgezogen · {{length}}",
     modelFailed: "Das 3D-Modell von {{name}} ließ sich nicht laden. Probier es noch einmal.",
     syncFailed: "Synchronisierung pausiert. Deine Änderungen sind auf diesem Gerät sicher.",
-    conflictGeneric: "Eine Wohnung wurde auf einem anderen Gerät geändert. Die neuere Fassung wurde behalten.",
+    conflictGeneric:
+      "Eine Wohnung wurde auf einem anderen Gerät geändert. Die neuere Fassung wurde behalten.",
     signedIn: "Angemeldet. Wohnungen, die du synchronisierst, werden jetzt gesichert.",
     signedOut: "Abgemeldet. Deine Wohnungen bleiben auf diesem Gerät.",
     deleted: "{{name}} gelöscht.",
@@ -182,7 +185,8 @@ export const de: CommonSchema = {
     imageTooLarge: "Das Bild ist zu groß. Nimm eins unter 20 MB.",
     imageUnsupported: "{{name}} wird noch nicht unterstützt. Nimm PNG oder JPG.",
     imageUnreadable: "{{name}} ließ sich nicht lesen. Exportier es noch einmal als PNG.",
-    traceMissed: "Dort wurde keine Linie gefunden. Klick direkt auf eine Wand oder erhöhe die Empfindlichkeit.",
+    traceMissed:
+      "Dort wurde keine Linie gefunden. Klick direkt auf eine Wand oder erhöhe die Empfindlichkeit.",
     placed: "{{name}} platziert",
   },
   floor: {
@@ -234,7 +238,13 @@ export const de: CommonSchema = {
     drawingHint: "Klick, um die nächste Ecke zu setzen",
     typeLength: "Länge",
     snap: { title: "Einrasten an", grid: "Raster 10 cm", ends: "Endpunkten", faces: "Wandflächen" },
-    keys: { click: "Klick", place: "Punkt setzen", typeLength: "Länge eingeben", free: "freier Winkel", finish: "beenden" },
+    keys: {
+      click: "Klick",
+      place: "Punkt setzen",
+      typeLength: "Länge eingeben",
+      free: "freier Winkel",
+      finish: "beenden",
+    },
     panel: { label: "Eigenschaften" },
     wall: {
       straight: "Wand",
@@ -258,7 +268,13 @@ export const de: CommonSchema = {
       exterior: "Außenwand",
       openings: "Öffnungen",
     },
-    corner: { title: "Ecke", walls_one: "Verbindet {{count}} Wand", walls_other: "Verbindet {{count}} Wände", position: "Position", delete: "Ecke löschen" },
+    corner: {
+      title: "Ecke",
+      walls_one: "Verbindet {{count}} Wand",
+      walls_other: "Verbindet {{count}} Wände",
+      position: "Position",
+      delete: "Ecke löschen",
+    },
     newWall: {
       title: "Neue Wand",
       roomTitle: "Neuer Raum",
@@ -344,7 +360,8 @@ export const de: CommonSchema = {
       enterArea: "m² eingeben",
       waiting: "Gib im Seitenfeld die Gesamtfläche ein, um den skalierten Grundriss zu sehen.",
       emptyTitle: "Erst die Form skizzieren",
-      emptyBody: "Zieh Räume auf oder zeichne Wände grob, ohne auf Längen zu achten. Komm dann hierher zurück und gib die Fläche ein.",
+      emptyBody:
+        "Zieh Räume auf oder zeichne Wände grob, ohne auf Längen zu achten. Komm dann hierher zurück und gib die Fläche ein.",
       panelSub: "Längen aus der Gesamtfläche",
       total: "Gesamtfläche",
       lengths: "Bekannte Längen",
@@ -352,16 +369,27 @@ export const de: CommonSchema = {
       unlock: "Diese Länge freigeben",
       wall: "Wand {{n}}",
       noteIdle: "Leg die Längen fest, die du kennst. Alles andere wird passend zur Fläche skaliert.",
-      noteExact_one: "Faktor ×{{scale}} · {{count}} Wand angepasst. Festgelegte Längen bleiben genau wie eingegeben.",
-      noteExact_other: "Faktor ×{{scale}} · {{count}} Wände angepasst. Festgelegte Längen bleiben genau wie eingegeben.",
-      noteClosest_one: "Beste Annäherung: ×{{scale}}, {{count}} Wand angepasst. Festgelegte Längen und Fläche passen nicht exakt zusammen.",
-      noteClosest_other: "Beste Annäherung: ×{{scale}}, {{count}} Wände angepasst. Festgelegte Längen und Fläche passen nicht exakt zusammen.",
+      noteExact_one:
+        "Faktor ×{{scale}} · {{count}} Wand angepasst. Festgelegte Längen bleiben genau wie eingegeben.",
+      noteExact_other:
+        "Faktor ×{{scale}} · {{count}} Wände angepasst. Festgelegte Längen bleiben genau wie eingegeben.",
+      noteClosest_one:
+        "Beste Annäherung: ×{{scale}}, {{count}} Wand angepasst. Festgelegte Längen und Fläche passen nicht exakt zusammen.",
+      noteClosest_other:
+        "Beste Annäherung: ×{{scale}}, {{count}} Wände angepasst. Festgelegte Längen und Fläche passen nicht exakt zusammen.",
       apply: "Längen übernehmen",
     },
   },
   furnish: {
     tools: "Einrichtungs-Werkzeuge",
-    tool: { select: "Auswahl", place: "Platzieren", rotate: "Drehen", floor: "Boden", rug: "Teppich", measure: "Messen" },
+    tool: {
+      select: "Auswahl",
+      place: "Platzieren",
+      rotate: "Drehen",
+      floor: "Boden",
+      rug: "Teppich",
+      measure: "Messen",
+    },
     summary_one: "{{count}} Möbelstück",
     summary_other: "{{count}} Möbelstücke",
     selected: "{{name}} ausgewählt",

@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { resources } from "./resources";
 
 const keys = (o: object, prefix = ""): string[] =>
-  Object.entries(o).flatMap(([k, v]) => (typeof v === "string" ? [`${prefix}${k}`] : keys(v as object, `${prefix}${k}.`)));
+  Object.entries(o).flatMap(([k, v]) =>
+    typeof v === "string" ? [`${prefix}${k}`] : keys(v as object, `${prefix}${k}.`),
+  );
 
 describe("translations", () => {
   it("have the same keys in every language", () => {
