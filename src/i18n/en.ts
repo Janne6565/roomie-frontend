@@ -69,6 +69,11 @@ export const en = {
       network: "You seem to be offline. Continue locally and sign in later.",
     },
   },
+  legal: {
+    privacy: "Privacy",
+    back: "Back to Roomie",
+    effective: "Effective {{date}}",
+  },
   account: {
     menu: "Account: {{name}}",
     signedInAs: "Signed in as",

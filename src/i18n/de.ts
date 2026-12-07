@@ -68,6 +68,11 @@ export const de: CommonSchema = {
       network: "Du scheinst offline zu sein. Mach lokal weiter und melde dich später an.",
     },
   },
+  legal: {
+    privacy: "Datenschutz",
+    back: "Zurück zu Roomie",
+    effective: "Gültig ab {{date}}",
+  },
   account: {
     menu: "Konto: {{name}}",
     signedInAs: "Angemeldet als",

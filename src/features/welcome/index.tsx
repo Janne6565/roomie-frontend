@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/Button";
 import { Icon } from "@/components/Icon";
@@ -29,7 +30,7 @@ export function WelcomePage() {
               size="xl"
               icon="device"
               onClick={continueLocally}
-              className="shadow-[0_1px_0_rgba(255,255,255,.2)_inset,0_6px_16px_rgba(168,86,26,.25)]"
+              className="shadow-[0_1px_0_rgba(255,255,255,.2)_inset,0_6px_16px_rgba(46,94,126,.25)]"
             >
               {t("welcome.continueLocally")}
             </Button>
@@ -48,6 +49,12 @@ export function WelcomePage() {
           <ProviderButtons />
           <AuthForm />
           <WhySignIn />
+          <Link
+            to="/privacy"
+            className="self-center text-[13px] text-muted underline-offset-2 hover:underline"
+          >
+            {t("legal.privacy")}
+          </Link>
         </div>
       </section>
     </div>

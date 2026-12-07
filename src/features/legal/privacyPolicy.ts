@@ -1,0 +1,176 @@
+/**
+ * Roomie's Datenschutzerklärung, in both languages.
+ *
+ * Legal text lives here rather than in the i18n resources: it is versioned as one document, and
+ * every sentence has to stay true of the app as built. If a section stops matching the code, one
+ * of the two is the bug; move `effective` whenever the text changes.
+ *
+ * What it rests on (checked against the code on 2026-12-07):
+ * - Local mode keeps apartments and plan images in IndexedDB; nothing is sent.
+ * - Imported plan images never sync, even with an account (db.underlays is local only).
+ * - IKEA search and GLB models go through our backend; product images are <img> tags pointing at
+ *   www.ikea.com, so the browser contacts IKEA directly.
+ * - Fonts are bundled (@fontsource), no third-party CDN.
+ * - Backend logs, metrics and sampled traces leave the cluster for Grafana Cloud via Alloy.
+ * - No mail is sent, no analytics in the browser, no ads.
+ */
+
+export type LegalLanguage = "de" | "en";
+
+type Text = Readonly<Record<LegalLanguage, string>>;
+
+export interface LegalSection {
+  readonly id: string;
+  readonly heading: Text;
+  readonly paragraphs: readonly Text[];
+}
+
+export interface LegalDocument {
+  readonly effective: string;
+  readonly title: Text;
+  readonly summary: Text;
+  readonly sections: readonly LegalSection[];
+}
+
+const OPERATOR = {
+  name: "Janne Keipert",
+  street: "Marchlewskistraße 102",
+  city: "10243 Berlin",
+  email: "jabbekeipert@gmail.com",
+} as const;
+
+const AUTHORITY =
+  "Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin";
+
+export const PRIVACY_POLICY: LegalDocument = {
+  effective: "2026-12-07",
+  title: { de: "Datenschutzerklärung", en: "Privacy policy" },
+  summary: {
+    de: "Kurz gefasst: Ohne Konto bleibt alles auf deinem Gerät. Mit Konto speichern wir deine E-Mail-Adresse, deinen Namen und deine Wohnungen, um sie zwischen deinen Geräten abzugleichen. Keine Werbung, kein Tracking im Browser, kein Verkauf von Daten.",
+    en: "In short: without an account everything stays on your device. With an account we store your e-mail address, your name and your apartments so they sync between your devices. No advertising, no tracking in the browser, no sale of data.",
+  },
+  sections: [
+    {
+      id: "controller",
+      heading: { de: "Verantwortlicher", en: "Controller" },
+      paragraphs: [
+        {
+          de: `${OPERATOR.name}, ${OPERATOR.street}, ${OPERATOR.city}, ${OPERATOR.email}. Roomie ist ein privat betriebenes, nicht kommerzielles Projekt. Ein Datenschutzbeauftragter ist nicht bestellt, da die Voraussetzungen des § 38 BDSG nicht vorliegen.`,
+          en: `${OPERATOR.name}, ${OPERATOR.street}, ${OPERATOR.city}, Germany, ${OPERATOR.email}. Roomie is a privately run, non-commercial project. No data protection officer has been appointed, as the conditions of § 38 BDSG are not met.`,
+        },
+      ],
+    },
+    {
+      id: "local",
+      heading: { de: "Nutzung ohne Konto", en: "Using Roomie without an account" },
+      paragraphs: [
+        {
+          de: "Deine Wohnungen, Grundrisse, Möbel und importierten Grundriss-Bilder werden im Speicher deines Browsers (IndexedDB) abgelegt und nicht an uns übertragen. Es gibt davon keine Kopie bei uns. Wenn du die Website-Daten im Browser löschst, sind sie weg.",
+          en: "Your apartments, floor plans, furniture and imported floor plan images are kept in your browser's storage (IndexedDB) and are not sent to us. We hold no copy of them. If you clear the site data in your browser, they are gone.",
+        },
+        {
+          de: "Importierte Grundriss-Bilder bleiben auch mit Konto ausschließlich auf deinem Gerät.",
+          en: "Imported floor plan images stay on your device alone, even when you have an account.",
+        },
+      ],
+    },
+    {
+      id: "account",
+      heading: { de: "Konto und Synchronisierung", en: "Account and sync" },
+      paragraphs: [
+        {
+          de: "Kontodaten: E-Mail-Adresse, Anzeigename, bei Registrierung mit Passwort ein Passwort-Hash (nie das Passwort selbst), Zeitpunkt der Registrierung und der letzten Nutzung. Bei Anmeldung über Google oder GitHub zusätzlich der Name des Anbieters und die von dort übermittelte Nutzerkennung.",
+          en: "Account data: e-mail address, display name, a password hash if you register with a password (never the password itself), when you registered and when you last used Roomie. If you sign in with Google or GitHub, additionally the provider's name and the user identifier it passes on.",
+        },
+        {
+          de: "Wohnungsdaten: Name, Symbol, Raumhöhe und der Grundriss mit Wänden, Türen, Fenstern, Böden und Möbeln jeder Wohnung, die du synchronisierst. Löschst du eine Wohnung, wird ihr Inhalt sofort entfernt; eine Markierung bleibt, damit deine anderen Geräte ihre Kopie ebenfalls entfernen.",
+          en: "Apartment data: the name, icon, room height and floor plan (walls, doors, windows, floors and furniture) of every apartment you sync. If you delete an apartment, its contents are removed at once; a marker remains so your other devices remove their copy as well.",
+        },
+      ],
+    },
+    {
+      id: "technical",
+      heading: { de: "Server-Logs und Betriebsdaten", en: "Server logs and operational data" },
+      paragraphs: [
+        {
+          de: "Beim Aufruf der Website verarbeitet unser Server technisch notwendige Daten: IP-Adresse, Zeitpunkt, angefragte Adresse und Browserkennung. Außerdem erfassen wir technische Messwerte und stichprobenartige Traces zu Fehlern und Antwortzeiten des Servers. Daraus bilden wir keine Nutzerprofile.",
+          en: "When you open the website our server processes technically necessary data: IP address, time, requested address and browser identifier. We also record technical metrics and sampled traces about the server's errors and response times. We build no user profiles from them.",
+        },
+      ],
+    },
+    {
+      id: "storage",
+      heading: { de: "Cookies und Speicher im Browser", en: "Cookies and browser storage" },
+      paragraphs: [
+        {
+          de: "Wenn du angemeldet bist, setzen wir ein httpOnly-Cookie, das deine Anmeldung erneuert. Während der Anmeldung über Google oder GitHub kommt ein kurzlebiges Cookie hinzu, das vor gefälschten Anmeldungen schützt. Im lokalen Speicher merken wir uns Sprache, Farbschema und ob du Roomie schon einmal geöffnet hast.",
+          en: "When you are signed in we set an httpOnly cookie that renews your sign-in. While you sign in with Google or GitHub a short-lived cookie is added that protects against forged sign-ins. In local storage we remember your language, colour scheme and whether you have opened Roomie before.",
+        },
+        {
+          de: "All das ist für den Betrieb unbedingt erforderlich und nach § 25 Abs. 2 Nr. 2 TDDDG einwilligungsfrei. Analyse-, Werbe- oder Tracking-Cookies setzen wir nicht ein.",
+          en: "All of this is strictly necessary for the app to work and needs no consent under § 25 (2) no. 2 TDDDG. We use no analytics, advertising or tracking cookies.",
+        },
+      ],
+    },
+    {
+      id: "recipients",
+      heading: { de: "Empfänger und Auftragsverarbeiter", en: "Recipients and processors" },
+      paragraphs: [
+        {
+          de: "Hosting: Roomie läuft auf Servern der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Deutschland, als Auftragsverarbeiter nach Art. 28 DSGVO. Schriften und alle Dateien der Website kommen von diesem Server, nicht von Drittanbietern.",
+          en: "Hosting: Roomie runs on servers of Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany, as a processor under Art. 28 GDPR. Fonts and every file of the website come from this server, not from third parties.",
+        },
+        {
+          de: "Monitoring: Server-Logs, Messwerte und Traces verarbeitet Raintank, Inc. (Grafana Labs), USA, als Auftragsverarbeiter nach Art. 28 DSGVO. Gespeichert wird in einem Rechenzentrum in Frankfurt am Main. Weil das Unternehmen in den USA sitzt, ist ein Zugriff von dort nicht ausgeschlossen; Grafana Labs ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO), ergänzend gelten die Standardvertragsklauseln.",
+          en: "Monitoring: server logs, metrics and traces are processed by Raintank, Inc. (Grafana Labs), USA, as a processor under Art. 28 GDPR. Storage is in a data centre in Frankfurt am Main. Because the company is based in the USA, access from there cannot be ruled out; Grafana Labs is certified under the EU-US Data Privacy Framework (Art. 45 GDPR), with the standard contractual clauses in addition.",
+        },
+        {
+          de: "IKEA-Katalog: Suchanfragen und 3D-Modelle laufen über unseren Server, IKEA sieht dabei nur unseren Server. Die Produktbilder in den Suchergebnissen lädt dein Browser jedoch direkt von www.ikea.com; dabei erhält IKEA deine IP-Adresse und Browserkennung. Das geschieht nur, wenn du im Einrichten-Modus die IKEA-Suche benutzt.",
+          en: "IKEA catalogue: searches and 3D models go through our server, so IKEA only sees our server. The product pictures in the search results, however, are loaded by your browser straight from www.ikea.com, which gives IKEA your IP address and browser identifier. This only happens when you use the IKEA search in Furnish mode.",
+        },
+        {
+          de: "Anmeldung über Google (Google Ireland Limited, Irland) oder GitHub (GitHub, Inc., USA): Nur wenn du diese Schaltfläche wählst, leitet dich Roomie zum Anbieter weiter. Er erfährt, dass du dich bei Roomie anmeldest, und übermittelt uns deine Nutzerkennung, E-Mail-Adresse und deinen Namen. Für die Verarbeitung beim Anbieter gelten dessen Datenschutzbestimmungen.",
+          en: "Signing in with Google (Google Ireland Limited, Ireland) or GitHub (GitHub, Inc., USA): only if you choose that button does Roomie send you to the provider. It learns that you are signing in to Roomie and passes us your user identifier, e-mail address and name. The provider's own privacy terms apply to what it processes.",
+        },
+        {
+          de: "Darüber hinaus geben wir keine Daten weiter. Keine Werbedienste, keine Werbeprofile, kein Verkauf von Daten.",
+          en: "Beyond that we pass on no data. No advertising services, no advertising profiles, no sale of data.",
+        },
+      ],
+    },
+    {
+      id: "bases",
+      heading: { de: "Rechtsgrundlagen", en: "Legal bases" },
+      paragraphs: [
+        {
+          de: "Konto und Synchronisierung, einschließlich der Anmeldung über Google oder GitHub: Art. 6 Abs. 1 lit. b DSGVO (Vertrag). Server-Logs, Messwerte, Traces und Missbrauchsabwehr: Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist ein sicherer und funktionierender Betrieb. Produktbilder von IKEA: Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist, dir die Produkte zu zeigen, die du suchst.",
+          en: "Account and sync, including signing in with Google or GitHub: Art. 6 (1) (b) GDPR (contract). Server logs, metrics, traces and abuse prevention: Art. 6 (1) (f) GDPR; our legitimate interest is running the service securely and reliably. IKEA product pictures: Art. 6 (1) (f) GDPR; our legitimate interest is showing you the products you search for.",
+        },
+      ],
+    },
+    {
+      id: "retention",
+      heading: { de: "Speicherdauer", en: "Retention" },
+      paragraphs: [
+        {
+          de: "Kontodaten und synchronisierte Wohnungen, bis du das Konto löschst (im Kontomenü unter „Konto löschen“); sie werden dann sofort aus der Datenbank entfernt. Server-Logs und Traces 14 Tage. Daten in deinem Browser, bis du sie dort löschst.",
+          en: "Account data and synced apartments until you delete the account (in the account menu under “Delete account”); they are then removed from the database at once. Server logs and traces for 14 days. Data in your browser until you delete it there.",
+        },
+      ],
+    },
+    {
+      id: "rights",
+      heading: { de: "Deine Rechte", en: "Your rights" },
+      paragraphs: [
+        {
+          de: `Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21), insbesondere gegen Verarbeitungen auf Grundlage berechtigter Interessen. Schreib dafür an ${OPERATOR.email}.`,
+          en: `You have the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21), in particular to processing based on legitimate interests. Write to ${OPERATOR.email} to use them.`,
+        },
+        {
+          de: `Beschwerderecht bei einer Aufsichtsbehörde (Art. 77 DSGVO), zuständig ist: ${AUTHORITY}.`,
+          en: `You may complain to a supervisory authority (Art. 77 GDPR); the one responsible is: ${AUTHORITY}.`,
+        },
+      ],
+    },
+  ],
+};
