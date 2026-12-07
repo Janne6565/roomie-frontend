@@ -60,7 +60,11 @@ function ToastCard({
           onClick={onAction}
           className="h-8 rounded-[9px] px-3 text-[13px] font-semibold text-accent-soft hover:bg-white/10"
         >
-          {toast.action === "undo" ? t("common.undo") : t("common.retry")}
+          {toast.action === "retry"
+            ? t("common.retry")
+            : toast.action === "open"
+              ? t("share.openCopy")
+              : t("common.undo")}
         </button>
       )}
       <IconButton

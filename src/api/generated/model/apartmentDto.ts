@@ -5,6 +5,8 @@
  * OpenAPI spec version: v1
  */
 import type { ApartmentDtoDocument } from './apartmentDtoDocument';
+import type { ApartmentDtoRole } from './apartmentDtoRole';
+import type { PersonDto } from './personDto';
 
 export interface ApartmentDto {
   id: string;
@@ -18,4 +20,8 @@ export interface ApartmentDto {
   deleted: boolean;
   clientUpdatedAt: string;
   updatedAt: string;
+  role: ApartmentDtoRole;
+  owner: PersonDto;
+  updatedBy?: PersonDto | null;
+  people: PersonDto[];
 }

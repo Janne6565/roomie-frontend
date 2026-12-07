@@ -5,17 +5,36 @@
  * OpenAPI spec version: v1
  */
 
+export * from './acceptedInviteDto';
+export * from './acceptedInviteDtoRole';
 export * from './accessTokenDto';
 export * from './apartmentDto';
 export * from './apartmentDtoDocument';
+export * from './apartmentDtoRole';
 export * from './apartmentSummaryDto';
+export * from './apartmentSummaryDtoRole';
 export * from './authProviderDto';
+export * from './changeRoleAction';
+export * from './changeRoleActionRole';
 export * from './ikeaModelDto';
 export * from './ikeaProductDto';
+export * from './inviteDto';
+export * from './inviteDtoRole';
+export * from './invitePreviewDto';
+export * from './invitePreviewDtoMyRole';
+export * from './invitePreviewDtoRole';
+export * from './invitePreviewDtoStatus';
+export * from './inviteSettingsAction';
+export * from './inviteSettingsActionRole';
 export * from './loginAction';
+export * from './memberDto';
+export * from './memberDtoRole';
 export * from './oauthCallbackParams';
+export * from './personDto';
 export * from './registerAction';
 export * from './saveApartmentAction';
 export * from './saveApartmentActionDocument';
 export * from './searchIkeaParams';
+export * from './sharingDto';
+export * from './sharingDtoRole';
 export * from './userDto';

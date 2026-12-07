@@ -2,6 +2,7 @@ import { Link, Outlet } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/Button";
 import { Icon } from "@/components/Icon";
+import { ConflictCard, LostAccessDialog, PulledNotice, ViewOnlyBanner } from "../collab";
 import { TopBar } from "./TopBar";
 import { useEditorShellLogic } from "./useEditorShellLogic";
 
@@ -27,9 +28,15 @@ export function EditorShell() {
   return (
     <div className="flex h-full flex-col overflow-hidden bg-bg">
       <TopBar apartment={shell.apartment} />
-      <div className="flex min-h-0 flex-1 flex-col">
+      <div className="relative flex min-h-0 flex-1 flex-col">
         <Outlet />
+        <div className="pointer-events-none absolute top-0 right-[300px] left-[76px] h-full max-md:right-0 [&>*]:pointer-events-auto">
+          <ViewOnlyBanner apartment={shell.apartment} />
+          <ConflictCard apartment={shell.apartment} />
+          <PulledNotice apartment={shell.apartment} />
+        </div>
       </div>
+      <LostAccessDialog apartment={shell.apartment} />
     </div>
   );
 }

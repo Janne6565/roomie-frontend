@@ -1,7 +1,8 @@
 import type { IconName } from "@/components/Icon";
+import { sharedWithMe } from "@/local/access";
 import type { LocalApartment } from "@/local/db";
 
-export type StorageFilter = "all" | "local" | "synced";
+export type StorageFilter = "all" | "local" | "synced" | "shared";
 
 export const APARTMENT_ICONS = [
   "house",
@@ -28,10 +29,16 @@ export function filterApartments(
 ): LocalApartment[] {
   const q = query.trim().toLowerCase();
   return list
-    .filter((a) => !a.deleted)
-    .filter((a) => filter === "all" || (filter === "synced") === a.syncEnabled)
+    .filter((a) => !a.deleted && !a.lostAccess)
+    .filter((a) => matches(a, filter))
     .filter((a) => q === "" || a.name.toLowerCase().includes(q))
     .sort((m, n) => n.updatedAt - m.updatedAt);
+}
+
+function matches(apartment: LocalApartment, filter: StorageFilter): boolean {
+  if (filter === "all") return true;
+  if (filter === "shared") return sharedWithMe(apartment);
+  return (filter === "synced") === apartment.syncEnabled;
 }
 
 export const ROOM_HEIGHT_MIN = 1.8;

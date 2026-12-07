@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { AvatarStack } from "@/components/Avatar";
 import { IconButton } from "@/components/Button";
 import { Icon, type IconName } from "@/components/Icon";
 import { LogoMark } from "@/components/Logo";
@@ -37,6 +38,12 @@ export function TopBar({ apartment }: { readonly apartment: LocalApartment }) {
             <Icon name="chevDown" size={16} className="text-muted" />
           </button>
         </ApartmentSettings>
+        {bar.viewer && (
+          <span className="flex h-[26px] items-center gap-[5px] rounded-full bg-ink px-2.5 text-xs font-semibold whitespace-nowrap text-surface">
+            <Icon name="eye" size={14} />
+            {t("collab.viewOnly")}
+          </span>
+        )}
       </div>
       <nav aria-label={t("editor.modeNav")} className="flex rounded-xl bg-sunken p-[3px]">
         {MODES.map((m) => (
@@ -59,25 +66,73 @@ export function TopBar({ apartment }: { readonly apartment: LocalApartment }) {
         ))}
       </nav>
       <div className="flex min-w-[260px] flex-1 items-center justify-end gap-1.5">
-        <IconButton
-          icon="undo"
-          label={`${t("common.undo")} (⌘Z)`}
-          disabled={!bar.canUndo}
-          onClick={bar.undo}
-        />
-        <IconButton
-          icon="redo"
-          label={`${t("common.redo")} (⇧⌘Z)`}
-          disabled={!bar.canRedo}
-          onClick={bar.redo}
-        />
-        <span className="mx-1.5 h-[22px] w-px bg-line" />
-        <span role="status" className="flex items-center gap-1.5 px-1.5 text-[13px] text-muted max-lg:hidden">
-          <Icon name={bar.statusIcon} size={16} strokeWidth={1.9} className="text-accent-ink" />
-          {bar.status}
-        </span>
+        {!bar.viewer && (
+          <>
+            <IconButton
+              icon="undo"
+              label={`${t("common.undo")} (⌘Z)`}
+              disabled={!bar.canUndo}
+              onClick={bar.undo}
+            />
+            <IconButton
+              icon="redo"
+              label={`${t("common.redo")} (⇧⌘Z)`}
+              disabled={!bar.canRedo}
+              onClick={bar.redo}
+            />
+            <span className="mx-1 h-[22px] w-px bg-line" />
+          </>
+        )}
+        <SaveStatusChip status={bar.status} />
+        {bar.people.length > 0 ? (
+          <button
+            type="button"
+            onClick={bar.openShare}
+            aria-label={t("share.peopleLabel", { count: bar.peopleCount })}
+            title={t("share.peopleLabel", { count: bar.peopleCount })}
+            className="flex h-9 items-center gap-1.5 rounded-[10px] border border-line bg-surface pr-2 pl-1.5 hover:bg-surface2"
+          >
+            <AvatarStack people={bar.people} />
+            <span className="font-mono text-xs font-medium text-ink2">{bar.peopleCount}</span>
+          </button>
+        ) : (
+          bar.owner && (
+            <button
+              type="button"
+              onClick={bar.openShare}
+              className="flex h-9 items-center gap-1.5 rounded-[10px] border border-line bg-surface px-3 text-[13px] font-semibold text-ink hover:bg-surface2"
+            >
+              <Icon name="users" size={16} />
+              {t("share.button")}
+            </button>
+          )
+        )}
         <AccountButton compact />
       </div>
     </header>
+  );
+}
+
+function SaveStatusChip({ status }: { readonly status: ReturnType<typeof useTopBarLogic>["status"] }) {
+  return (
+    <span
+      role="status"
+      className={cn(
+        "flex h-[30px] items-center gap-1.5 rounded-[9px] px-2.5 text-[13px] whitespace-nowrap max-xl:hidden",
+        status.alert ? "bg-sunken text-ink2" : "text-muted",
+      )}
+    >
+      <Icon
+        name={status.icon}
+        size={16}
+        strokeWidth={1.9}
+        className={
+          status.alert ? "text-ink" : status.icon === "cloudCheck" ? "text-accent-ink" : "text-muted"
+        }
+      />
+      <b className={cn(status.alert ? "font-bold text-ink" : "font-medium text-ink2")}>{status.lead}</b>
+      {status.rest}
+      {status.time && <span className="font-mono text-xs text-muted">{status.time}</span>}
+    </span>
   );
 }

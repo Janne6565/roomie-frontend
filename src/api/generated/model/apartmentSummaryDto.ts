@@ -4,6 +4,8 @@
  * Roomie API
  * OpenAPI spec version: v1
  */
+import type { ApartmentSummaryDtoRole } from './apartmentSummaryDtoRole';
+import type { PersonDto } from './personDto';
 
 export interface ApartmentSummaryDto {
   id: string;
@@ -16,4 +18,8 @@ export interface ApartmentSummaryDto {
   deleted: boolean;
   clientUpdatedAt: string;
   updatedAt: string;
+  role: ApartmentSummaryDtoRole;
+  owner: PersonDto;
+  updatedBy?: PersonDto | null;
+  people: PersonDto[];
 }

@@ -1,6 +1,12 @@
+import { useLiveQuery } from "dexie-react-hooks";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { Icon } from "@/components/Icon";
 import { NumberField } from "@/components/NumberField";
 import { cn } from "@/lib/utils";
+import { firstName } from "@/local/access";
+import { db } from "@/local/db";
+import { useAppSelector } from "@/store/hooks";
 
 /** The 300 px properties column: a title block, then sections split by hairlines. */
 export function Panel({
@@ -28,8 +34,34 @@ export function Panel({
         </div>
         {actions}
       </div>
-      {children}
+      <ReadOnlyFields>{children}</ReadOnlyFields>
     </aside>
+  );
+}
+
+/** For a viewer, or while previewing someone's version, every control in the panel is disabled. */
+function ReadOnlyFields({ children }: { readonly children: ReactNode }) {
+  const { t } = useTranslation();
+  const viewer = useAppSelector((s) => s.editor.readOnly);
+  const previewing = useAppSelector((s) => s.editor.preview !== null);
+  const apartmentId = useAppSelector((s) => s.editor.apartmentId);
+  const owner = useLiveQuery(
+    async () => (apartmentId ? (await db.apartments.get(apartmentId))?.owner?.name : undefined),
+    [apartmentId],
+  );
+  if (!viewer && !previewing) return <>{children}</>;
+  return (
+    <>
+      <fieldset disabled className="m-0 flex min-w-0 flex-col border-0 p-0">
+        {children}
+      </fieldset>
+      {viewer && (
+        <p className="mx-[18px] mt-auto mb-4 flex gap-2 rounded-xl border border-line bg-surface2 px-3 py-2.5 text-[12.5px] leading-[1.45] text-ink2">
+          <Icon name="eye" size={16} className="mt-px shrink-0 text-muted" />
+          {t("collab.viewOnlyPanel", { owner: firstName(owner ?? t("collab.someone")) })}
+        </p>
+      )}
+    </>
   );
 }
 

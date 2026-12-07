@@ -56,9 +56,16 @@ export interface EditorState {
   readonly savedAt: number | null;
   /** Area mode: the total floor area the user typed, m². */
   readonly areaTarget: number | null;
+  /** A viewer of a shared apartment: every plan edit is ignored. */
+  readonly readOnly: boolean;
+  /** Showing someone else's version during a conflict; `mine` is the plan put aside. */
+  readonly preview: { readonly mine: Plan } | null;
 }
 
 const HISTORY_LIMIT = 100;
+
+/** The tools a viewer keeps: looking and measuring change nothing. */
+export const READ_TOOLS: ReadonlySet<string> = new Set(["select", "measure"]);
 
 const initialState: EditorState = {
   apartmentId: null,
@@ -76,26 +83,60 @@ const initialState: EditorState = {
   placing: null,
   savedAt: null,
   areaTarget: null,
+  readOnly: false,
+  preview: null,
 };
 
 const editorSlice = createSlice({
   name: "editor",
   initialState,
   reducers: {
-    apartmentOpened(_state, action: PayloadAction<{ id: string; plan: Plan; view?: View }>): EditorState {
+    apartmentOpened(
+      _state,
+      action: PayloadAction<{ id: string; plan: Plan; view?: View; readOnly?: boolean }>,
+    ): EditorState {
+      const readOnly = action.payload.readOnly ?? false;
       return {
         ...initialState,
         apartmentId: action.payload.id,
         plan: action.payload.plan,
         view: action.payload.view ?? initialState.view,
+        readOnly,
       };
+    },
+    accessChanged(state, action: PayloadAction<{ readOnly: boolean }>) {
+      state.readOnly = action.payload.readOnly;
+      if (!state.readOnly) return;
+      state.placing = null;
+      if (!READ_TOOLS.has(state.layoutTool)) state.layoutTool = "select";
+      if (!READ_TOOLS.has(state.furnishTool)) state.furnishTool = "select";
+    },
+    /** A newer version arrived from the server; history belonged to the old one. */
+    planReplaced(state, action: PayloadAction<Plan>) {
+      state.plan = action.payload as typeof state.plan;
+      state.past = [];
+      state.future = [];
+      state.selection = null;
+      state.preview = null;
+    },
+    previewStarted(state, action: PayloadAction<Plan>) {
+      if (!state.preview) state.preview = { mine: state.plan } as unknown as typeof state.preview;
+      state.plan = action.payload as typeof state.plan;
+      state.selection = null;
+      state.placing = null;
+    },
+    previewEnded(state) {
+      if (!state.preview) return;
+      state.plan = state.preview.mine as typeof state.plan;
+      state.preview = null;
+      state.selection = null;
     },
     /**
      * `push` records the previous plan for undo; `replace` does not, for the frames of a drag after
      * its first. A whole drag is therefore one undo step.
      */
     planEdited(state, action: PayloadAction<{ plan: Plan; history?: "push" | "replace" }>) {
-      if (action.payload.plan === state.plan) return;
+      if (action.payload.plan === state.plan || state.readOnly || state.preview) return;
       if ((action.payload.history ?? "push") === "push") {
         state.past = [...state.past.slice(-HISTORY_LIMIT + 1), state.plan] as typeof state.past;
         state.future = [];
@@ -103,6 +144,7 @@ const editorSlice = createSlice({
       state.plan = action.payload.plan as typeof state.plan;
     },
     undone(state) {
+      if (state.readOnly || state.preview) return;
       const previous = state.past[state.past.length - 1];
       if (!previous) return;
       state.future = [state.plan, ...state.future] as typeof state.future;
@@ -111,6 +153,7 @@ const editorSlice = createSlice({
       state.selection = null;
     },
     redone(state) {
+      if (state.readOnly || state.preview) return;
       const next = state.future[0];
       if (!next) return;
       state.past = [...state.past, state.plan] as typeof state.past;
@@ -122,15 +165,18 @@ const editorSlice = createSlice({
       state.selection = action.payload;
     },
     layoutToolChosen(state, action: PayloadAction<LayoutTool>) {
+      if (state.readOnly && !READ_TOOLS.has(action.payload)) return;
       state.layoutTool = action.payload;
       state.selection =
         action.payload === "image" || action.payload === "trace" ? { kind: "underlay" } : null;
     },
     furnishToolChosen(state, action: PayloadAction<FurnishTool>) {
+      if (state.readOnly && !READ_TOOLS.has(action.payload)) return;
       state.furnishTool = action.payload;
       if (action.payload !== "place") state.placing = null;
     },
     placingArmed(state, action: PayloadAction<EditorState["placing"]>) {
+      if (state.readOnly && action.payload) return;
       state.placing = action.payload;
       state.furnishTool = action.payload ? "place" : "select";
     },
@@ -161,6 +207,10 @@ const editorSlice = createSlice({
 export const {
   apartmentOpened,
   planEdited,
+  accessChanged,
+  planReplaced,
+  previewStarted,
+  previewEnded,
   undone,
   redone,
   selected,

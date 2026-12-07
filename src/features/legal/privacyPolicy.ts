@@ -65,6 +65,10 @@ export const PRIVACY_POLICY: LegalDocument = {
           de: "Wohnungsdaten: Name, Symbol, Raumhöhe und der Grundriss mit Wänden, Türen, Fenstern, Böden und Möbeln jeder Wohnung, die du synchronisierst. Löschst du eine Wohnung, wird ihr Inhalt sofort entfernt; eine Markierung bleibt, damit deine anderen Geräte ihre Kopie ebenfalls entfernen.",
           en: "Apartment data: the name, icon, room height and floor plan (walls, doors, windows, floors and furniture) of every apartment you sync. If you delete an apartment, its contents are removed at once; a marker remains so your other devices remove their copy as well.",
         },
+        {
+          de: "Teilen: Teilst du eine Wohnung per Einladungslink, sehen alle, die beigetreten sind, deinen Anzeigenamen, deine E-Mail-Adresse und den Grundriss; umgekehrt siehst du ihre. Wir speichern, wer mit welcher Rolle Zugriff hat, wer den Link erstellt hat, wie lange er gilt und wer eine Wohnung zuletzt geändert hat. Wer einen gültigen Link öffnet, sieht schon vor der Anmeldung deinen Namen sowie Name, Fläche und Zimmerzahl der Wohnung. Eingefügte Grundriss-Bilder bleiben auf dem Gerät und werden nicht geteilt.",
+          en: "Sharing: if you share an apartment with an invite link, everyone who joins sees your display name, your e-mail address and the floor plan, and you see theirs. We store who has access with which role, who created the link, how long it is valid and who last changed an apartment. Anyone who opens a valid link sees your name and the apartment's name, area and room count before signing in. Imported floor plan images stay on the device and are not shared.",
+        },
       ],
     },
     {
@@ -82,8 +86,8 @@ export const PRIVACY_POLICY: LegalDocument = {
       heading: { de: "Cookies und Speicher im Browser", en: "Cookies and browser storage" },
       paragraphs: [
         {
-          de: "Wenn du angemeldet bist, setzen wir ein httpOnly-Cookie, das deine Anmeldung erneuert. Während der Anmeldung über Google oder GitHub kommt ein kurzlebiges Cookie hinzu, das vor gefälschten Anmeldungen schützt. Im lokalen Speicher merken wir uns Sprache, Farbschema und ob du Roomie schon einmal geöffnet hast.",
-          en: "When you are signed in we set an httpOnly cookie that renews your sign-in. While you sign in with Google or GitHub a short-lived cookie is added that protects against forged sign-ins. In local storage we remember your language, colour scheme and whether you have opened Roomie before.",
+          de: "Wenn du angemeldet bist, setzen wir ein httpOnly-Cookie, das deine Anmeldung erneuert. Während der Anmeldung über Google oder GitHub kommt ein kurzlebiges Cookie hinzu, das vor gefälschten Anmeldungen schützt. Im lokalen Speicher merken wir uns Sprache, Farbschema und ob du Roomie schon einmal geöffnet hast; meldest du dich von einer Einladung aus an, merkt sich der Sitzungsspeicher den Link, bis du zurück bist.",
+          en: "When you are signed in we set an httpOnly cookie that renews your sign-in. While you sign in with Google or GitHub a short-lived cookie is added that protects against forged sign-ins. In local storage we remember your language, colour scheme and whether you have opened Roomie before; if you sign in from an invite, session storage keeps the link until you are back.",
         },
         {
           de: "All das ist für den Betrieb unbedingt erforderlich und nach § 25 Abs. 2 Nr. 2 TDDDG einwilligungsfrei. Analyse-, Werbe- oder Tracking-Cookies setzen wir nicht ein.",

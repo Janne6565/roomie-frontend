@@ -77,6 +77,12 @@ export const ICON_PATHS = {
   ruler: "M4 12h16M4 9v6M20 9v6M8 11v2M12 10.5v3M16 11v2",
   wifiOff:
     "M3 3l18 18M8.5 16.5a5 5 0 017 0M5 12.5a10 10 0 015-2.6M14 10a10 10 0 015 2.5M2 8.8a15 15 0 014.5-2.6M12 20h.01",
+  users: "M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M16 3.5a4 4 0 010 7.5M18 14.5a6 6 0 014 6.5",
+  userMinus: "M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M16 11h6",
+  link: "M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1",
+  clock: "M12 3a9 9 0 110 18 9 9 0 010-18zM12 7v5l3 2",
+  pencil: "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4",
+  logout: "M10 4H5v16h5M15 8l4 4-4 4M19 12H9",
 } as const;
 
 export type IconName = keyof typeof ICON_PATHS;

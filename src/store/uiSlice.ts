@@ -11,13 +11,17 @@ export interface Toast {
   readonly message: string;
   readonly values?: Record<string, string | number>;
   /** An action button; the handler is looked up by `action` in the toast host. */
-  readonly action?: "undo" | "retry";
+  readonly action?: "undo" | "retry" | "restore" | "open";
 }
 
 export interface UiState {
   readonly theme: ThemePreference;
   readonly toasts: readonly Toast[];
   readonly online: boolean;
+  /** The apartment whose share dialog is open; opened from the editor, the list and the invite page. */
+  readonly sharing: string | null;
+  /** The shared apartment the user is about to leave. */
+  readonly leaving: string | null;
 }
 
 const THEME_KEY = "roomie-theme";
@@ -31,6 +35,8 @@ const initialState: UiState = {
   theme: storedTheme(),
   toasts: [],
   online: globalThis.navigator?.onLine ?? true,
+  sharing: null,
+  leaving: null,
 };
 
 let nextToast = 1;
@@ -60,8 +66,15 @@ const uiSlice = createSlice({
     onlineChanged(state, action: PayloadAction<boolean>) {
       state.online = action.payload;
     },
+    shareOpened(state, action: PayloadAction<string | null>) {
+      state.sharing = action.payload;
+    },
+    leaveOpened(state, action: PayloadAction<string | null>) {
+      state.leaving = action.payload;
+    },
   },
 });
 
-export const { themeChanged, toastShown, toastDismissed, onlineChanged } = uiSlice.actions;
+export const { themeChanged, toastShown, toastDismissed, onlineChanged, shareOpened, leaveOpened } =
+  uiSlice.actions;
 export const uiReducer = uiSlice.reducer;

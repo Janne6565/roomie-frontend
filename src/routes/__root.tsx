@@ -1,4 +1,6 @@
 import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
+import { PendingInviteRedirect } from "@/features/invite";
+import { LeaveDialog, ShareDialog } from "@/features/share";
 import { SyncRunner } from "@/features/sync/SyncRunner";
 import { ThemeSync } from "@/features/theme/ThemeSync";
 import { Toasts } from "@/features/toasts/Toasts";
@@ -13,7 +15,10 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     <div className="h-full bg-bg text-ink">
       <ThemeSync />
       <SyncRunner />
+      <PendingInviteRedirect />
       <Outlet />
+      <ShareDialog />
+      <LeaveDialog />
       <Toasts />
     </div>
   ),

@@ -7,6 +7,7 @@ import { ApartmentCard } from "./ApartmentCard";
 import { EmptyApartments } from "./EmptyApartments";
 import { NewApartmentModal } from "./NewApartmentModal";
 import { SearchBox } from "./SearchBox";
+import { SharedState } from "./SharedState";
 import { useApartmentsLogic } from "./useApartmentsLogic";
 
 export function ApartmentsPage() {
@@ -27,6 +28,7 @@ export function ApartmentsPage() {
                 local: a.counts.local,
                 synced: a.counts.synced,
               })}
+              {a.counts.shared > 0 && ` · ${t("collab.summaryShared", { count: a.counts.shared })}`}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -39,6 +41,7 @@ export function ApartmentsPage() {
                 { value: "all", label: t("apartments.filterAll") },
                 { value: "local", label: t("apartments.filterLocal") },
                 { value: "synced", label: t("apartments.filterSynced") },
+                { value: "shared", label: t("collab.filterShared") },
               ]}
             />
             <span className="flex h-10 items-center gap-1.5 rounded-xl border border-line bg-surface px-3 text-[13px] font-medium text-ink2">
@@ -49,7 +52,9 @@ export function ApartmentsPage() {
             </Button>
           </div>
         </div>
-        {a.loaded && a.counts.total === 0 ? (
+        {a.filter === "shared" && a.sharedState !== "ready" ? (
+          <SharedState state={a.sharedState} onRetry={a.retrySync} />
+        ) : a.loaded && a.counts.total === 0 ? (
           <EmptyApartments onNew={a.openNew} />
         ) : (
           <div
@@ -63,8 +68,11 @@ export function ApartmentsPage() {
                 apartment={apartment}
                 signedIn={a.signedIn}
                 syncing={a.syncing}
+                userId={a.userId}
                 onDelete={a.remove}
                 onToggleSync={a.toggleSync}
+                onShare={a.share}
+                onLeave={a.leave}
               />
             ))}
           </div>

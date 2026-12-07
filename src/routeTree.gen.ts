@@ -15,6 +15,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as ApartmentsIndexRouteImport } from './routes/apartments.index'
 import { Route as ApartmentsApartmentIdRouteImport } from './routes/apartments.$apartmentId'
+import { Route as InviteTokenRouteImport } from './routes/invite.$token'
 import { Route as ApartmentsApartmentIdIndexRouteImport } from './routes/apartments.$apartmentId.index'
 import { Route as ApartmentsApartmentIdFurnishRouteImport } from './routes/apartments.$apartmentId.furnish'
 import { Route as ApartmentsApartmentIdLayoutRouteImport } from './routes/apartments.$apartmentId.layout'
@@ -50,6 +51,11 @@ const ApartmentsApartmentIdRoute = ApartmentsApartmentIdRouteImport.update({
   path: '/apartments/$apartmentId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InviteTokenRoute = InviteTokenRouteImport.update({
+  id: '/invite/$token',
+  path: '/invite/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApartmentsApartmentIdIndexRoute =
   ApartmentsApartmentIdIndexRouteImport.update({
     id: '/',
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/welcome': typeof WelcomeRoute
   '/apartments/$apartmentId': typeof ApartmentsApartmentIdRouteWithChildren
+  '/invite/$token': typeof InviteTokenRoute
   '/apartments/': typeof ApartmentsIndexRoute
   '/apartments/$apartmentId/furnish': typeof ApartmentsApartmentIdFurnishRoute
   '/apartments/$apartmentId/layout': typeof ApartmentsApartmentIdLayoutRoute
@@ -92,6 +99,7 @@ export interface FileRoutesByTo {
   '/impressum': typeof ImpressumRoute
   '/privacy': typeof PrivacyRoute
   '/welcome': typeof WelcomeRoute
+  '/invite/$token': typeof InviteTokenRoute
   '/apartments': typeof ApartmentsIndexRoute
   '/apartments/$apartmentId/furnish': typeof ApartmentsApartmentIdFurnishRoute
   '/apartments/$apartmentId/layout': typeof ApartmentsApartmentIdLayoutRoute
@@ -105,6 +113,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/welcome': typeof WelcomeRoute
   '/apartments/$apartmentId': typeof ApartmentsApartmentIdRouteWithChildren
+  '/invite/$token': typeof InviteTokenRoute
   '/apartments/': typeof ApartmentsIndexRoute
   '/apartments/$apartmentId/furnish': typeof ApartmentsApartmentIdFurnishRoute
   '/apartments/$apartmentId/layout': typeof ApartmentsApartmentIdLayoutRoute
@@ -119,6 +128,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/welcome'
     | '/apartments/$apartmentId'
+    | '/invite/$token'
     | '/apartments/'
     | '/apartments/$apartmentId/furnish'
     | '/apartments/$apartmentId/layout'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/impressum'
     | '/privacy'
     | '/welcome'
+    | '/invite/$token'
     | '/apartments'
     | '/apartments/$apartmentId/furnish'
     | '/apartments/$apartmentId/layout'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/welcome'
     | '/apartments/$apartmentId'
+    | '/invite/$token'
     | '/apartments/'
     | '/apartments/$apartmentId/furnish'
     | '/apartments/$apartmentId/layout'
@@ -155,6 +167,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   WelcomeRoute: typeof WelcomeRoute
   ApartmentsApartmentIdRoute: typeof ApartmentsApartmentIdRouteWithChildren
+  InviteTokenRoute: typeof InviteTokenRoute
   ApartmentsIndexRoute: typeof ApartmentsIndexRoute
 }
 
@@ -200,6 +213,13 @@ declare module '@tanstack/react-router' {
       path: '/apartments/$apartmentId'
       fullPath: '/apartments/$apartmentId'
       preLoaderRoute: typeof ApartmentsApartmentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invite/$token': {
+      id: '/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/invite/$token'
+      preLoaderRoute: typeof InviteTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/apartments/$apartmentId/': {
@@ -258,6 +278,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   WelcomeRoute: WelcomeRoute,
   ApartmentsApartmentIdRoute: ApartmentsApartmentIdRouteWithChildren,
+  InviteTokenRoute: InviteTokenRoute,
   ApartmentsIndexRoute: ApartmentsIndexRoute,
 }
 export const routeTree = rootRouteImport

@@ -21,7 +21,7 @@ export function useToastsLogic() {
 
   const act = (toast: Toast) => {
     if (toast.action === "undo") dispatch(undone());
-    else if (toast.action === "retry") toastActions.retry?.();
+    else if (toast.action) toastActions[toast.action]?.();
     dispatch(toastDismissed(toast.id));
   };
 

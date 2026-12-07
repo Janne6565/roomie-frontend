@@ -22,6 +22,11 @@
   --on-accent: #ffffff;
   --accent-soft: #e1eaf0;
   --accent-ink: #234a64;
+  --av1: #dce8f0;
+  --av2: #f0e2d2;
+  --av3: #dde7d8;
+  --av4: #eedde6;
+  --av-ink: #2b2926;
   --canvas: #f7f5f1;
   --dot: #d9d4ca;
   --wall: #2b2926;
@@ -55,6 +60,11 @@
   --on-accent: #0c1820;
   --accent-soft: #1b2a34;
   --accent-ink: #a9cbe2;
+  --av1: #22323e;
+  --av2: #3a3026;
+  --av3: #28332a;
+  --av4: #382a34;
+  --av-ink: #eeebe6;
   --canvas: #181716;
   --dot: #34312d;
   --wall: #e7e2da;
@@ -75,6 +85,11 @@
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-av1: var(--av1);
+  --color-av2: var(--av2);
+  --color-av3: var(--av3);
+  --color-av4: var(--av4);
+  --color-av-ink: var(--av-ink);
   --color-surface: var(--surface);
   --color-surface2: var(--surface2);
   --color-sunken: var(--sunken);

@@ -1,16 +1,23 @@
 import { cn } from "@/lib/utils";
 import { Icon } from "./Icon";
 
-export type SyncBadgeState = "synced" | "local" | "syncing" | "paused";
+export type SyncBadgeState = "synced" | "local" | "syncing" | "paused" | "shared";
 
 const styles: Record<SyncBadgeState, string> = {
   synced: "bg-accent-soft text-accent-ink",
   local: "border border-line2 bg-surface text-ink2",
   syncing: "border border-line2 bg-surface text-muted",
   paused: "bg-danger-soft text-danger",
+  shared: "bg-accent-soft text-accent-ink",
 };
 
-const icons = { synced: "cloudCheck", local: "device", syncing: "refresh", paused: "cloudOff" } as const;
+const icons = {
+  synced: "cloudCheck",
+  local: "device",
+  syncing: "refresh",
+  paused: "cloudOff",
+  shared: "users",
+} as const;
 
 export function SyncBadge({
   state,

@@ -1,6 +1,8 @@
 import { Fragment } from "react";
 import { Icon, type IconName } from "@/components/Icon";
 import { cn } from "@/lib/utils";
+import { READ_TOOLS } from "@/store/editorSlice";
+import { useAppSelector } from "@/store/hooks";
 
 export interface RailTool<T extends string> {
   readonly id: T;
@@ -19,6 +21,7 @@ interface ToolRailProps<T extends string> {
 
 /** The 76 px tool column on the left of Layout and Furnish. */
 export function ToolRail<T extends string>({ label, tools, active, onChoose }: ToolRailProps<T>) {
+  const readOnly = useAppSelector((s) => s.editor.readOnly || s.editor.preview !== null);
   return (
     <aside
       aria-label={label}
@@ -33,8 +36,9 @@ export function ToolRail<T extends string>({ label, tools, active, onChoose }: T
             aria-pressed={tool.id === active}
             title={`${tool.label} · ${tool.shortcut}`}
             onClick={() => onChoose(tool.id)}
+            disabled={readOnly && !READ_TOOLS.has(tool.id)}
             className={cn(
-              "relative flex flex-col items-center gap-[3px] rounded-xl pt-2 pb-1.5 text-[11px] font-medium",
+              "relative flex flex-col items-center gap-[3px] rounded-xl pt-2 pb-1.5 text-[11px] font-medium disabled:opacity-35 disabled:hover:bg-transparent",
               tool.id === active ? "bg-accent-soft text-accent-ink" : "text-ink2 hover:bg-sunken",
             )}
           >

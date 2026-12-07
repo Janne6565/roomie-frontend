@@ -5,8 +5,11 @@ import { syncOnce } from "@/local/sync";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { syncFailed, syncFinished, syncStarted } from "@/store/syncSlice";
 import { onlineChanged, toastShown } from "@/store/uiSlice";
+import { onSyncRequested } from "./requestSync";
 
 const INTERVAL_MS = 30_000;
+/** With other people on an apartment, pull more often so their saves show up within seconds. */
+const SHARED_INTERVAL_MS = 8_000;
 const DEBOUNCE_MS = 1_500;
 
 export function useSyncRunner(): void {
@@ -27,6 +30,12 @@ export function useSyncRunner(): void {
         .join(","),
     [],
     "",
+  );
+
+  const shared = useLiveQuery(
+    async () => (await db.apartments.filter((a) => (a.people?.length ?? 0) > 1).count()) > 0,
+    [],
+    false,
   );
 
   const run = useCallback(async () => {
@@ -55,10 +64,14 @@ export function useSyncRunner(): void {
   }, [dispatch, userId, online]);
 
   useEffect(() => {
-    const id = globalThis.setInterval(() => void run(), INTERVAL_MS);
+    const id = globalThis.setInterval(() => void run(), shared ? SHARED_INTERVAL_MS : INTERVAL_MS);
     void run();
-    return () => globalThis.clearInterval(id);
-  }, [run]);
+    const off = onSyncRequested(() => void run());
+    return () => {
+      globalThis.clearInterval(id);
+      off();
+    };
+  }, [run, shared]);
 
   useEffect(() => {
     if (!pending) return;
