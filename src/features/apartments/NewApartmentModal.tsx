@@ -40,7 +40,7 @@ export function NewApartmentModal({ open, initialStart, onOpenChange }: NewApart
           <Button variant="secondary" onClick={() => onOpenChange(false)}>
             {t("common.cancel")}
           </Button>
-          <Button onClick={m.create} loading={m.pending} disabled={!m.canSubmit}>
+          <Button action="apartment.create" onClick={m.create} loading={m.pending} disabled={!m.canSubmit}>
             {t("newApartment.create")}
           </Button>
         </>

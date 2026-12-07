@@ -15,7 +15,11 @@
  *   for every placed Poly Pizza item.
  * - Fonts are bundled (@fontsource), no third-party CDN.
  * - Backend logs, metrics and sampled traces leave the cluster for Grafana Cloud via Alloy.
- * - No mail is sent, no analytics in the browser, no ads.
+ * - Browser diagnostics (Grafana Faro, src/diagnostics/faro.ts) start only after the consent slip is
+ *   answered ANONYMOUS or FULL; they go through our nginx at /faro/collect, which strips IP headers,
+ *   cookies and Referer. Invite tokens and URL query strings are removed at both levels; at
+ *   ANONYMOUS also the account and apartment ids. The answer sits in localStorage.
+ * - No mail is sent, no analytics or ads.
  */
 
 import { SUPERVISORY_AUTHORITY as AUTHORITY, OPERATOR } from "./operator";
@@ -28,8 +32,8 @@ export const PRIVACY_POLICY: LegalDocument = {
   lede: { de: "Informationen nach Art. 13 DSGVO", en: "Information under Art. 13 GDPR" },
   numbered: true,
   summary: {
-    de: "Kurz gefasst: Ohne Konto bleibt alles auf deinem Gerät. Mit Konto speichern wir deine E-Mail-Adresse, deinen Namen und deine Wohnungen, um sie zwischen deinen Geräten abzugleichen. Keine Werbung, kein Tracking im Browser, kein Verkauf von Daten.",
-    en: "In short: without an account everything stays on your device. With an account we store your e-mail address, your name and your apartments so they sync between your devices. No advertising, no tracking in the browser, no sale of data.",
+    de: "Kurz gefasst: Ohne Konto bleibt alles auf deinem Gerät. Mit Konto speichern wir deine E-Mail-Adresse, deinen Namen und deine Wohnungen, um sie zwischen deinen Geräten abzugleichen. Fehlerdiagnose im Browser nur, wenn du ausdrücklich zustimmst. Keine Werbung, kein Tracking, kein Verkauf von Daten.",
+    en: "In short: without an account everything stays on your device. With an account we store your e-mail address, your name and your apartments so they sync between your devices. Error diagnostics in the browser only if you explicitly agree. No advertising, no tracking, no sale of data.",
   },
   sections: [
     {
@@ -85,16 +89,38 @@ export const PRIVACY_POLICY: LegalDocument = {
       ],
     },
     {
+      id: "diagnostics",
+      heading: { de: "Fehlerdiagnose im Browser", en: "Error diagnostics in the browser" },
+      paragraphs: [
+        {
+          de: "Beim ersten Besuch fragt Roomie, ob und wie viel es uns melden darf, wenn im Browser etwas schiefgeht. Bevor du antwortest, und wenn du „Nichts“ wählst, wird nichts erfasst und das dafür nötige Programm (Grafana Faro) gar nicht erst geladen.",
+          en: "On your first visit Roomie asks whether, and how much, it may tell us when something goes wrong in the browser. Before you answer, and if you choose “Nothing”, nothing is collected and the software for it (Grafana Faro) is not even loaded.",
+        },
+        {
+          de: "„Nur anonym“: JavaScript-Fehler mit der Seite, auf der sie auftraten, Lade- und Reaktionszeiten sowie Browser- und Gerätetyp. Ohne Sitzungskennung, ohne Kontobezug und ohne Wohnungs-IDs; zwei Meldungen von dir lassen sich nicht miteinander verbinden.",
+          en: "“Anonymous only”: JavaScript errors with the page they happened on, load and responsiveness timings, and browser and device type. No session identifier, no account link and no apartment IDs; two reports from you cannot be connected to each other.",
+        },
+        {
+          de: "„Vollständig“ ergänzt: eine zufällige Sitzungskennung, die nur für den geöffneten Tab gilt und mit ihm verschwindet, die Kennung deines Kontos, die besuchten Seiten samt Wohnungs-IDs, welche der wichtigsten Schaltflächen du drückst und wie lange sie dauern, sowie die Verknüpfung mit dem zugehörigen Trace auf unserem Server.",
+          en: "“Full” adds: a random session identifier that only applies to the open tab and disappears with it, your account's identifier, the pages you visit including apartment IDs, which of the main buttons you press and how long they take, and the link to the matching trace on our server.",
+        },
+        {
+          de: "Auf beiden Stufen nie dabei: Namen und Inhalte deiner Wohnungen, Grundriss-Bilder, Suchbegriffe und Einladungslinks. Die Daten gehen zuerst an unseren eigenen Server, der IP-Adresse, Cookies und die aufgerufene Adresse entfernt, bevor er sie an Grafana Cloud weiterleitet. Deine Antwort merkt sich der lokale Speicher deines Browsers; ändern oder widerrufen kannst du sie jederzeit im Kontomenü unter „Diagnose“, mit Wirkung für die Zukunft.",
+          en: "Never included at either level: the names and contents of your apartments, floor plan images, search terms and invite links. The data first goes to our own server, which removes your IP address, cookies and the page address before forwarding it to Grafana Cloud. Your browser's local storage remembers your answer; you can change or withdraw it at any time in the account menu under “Diagnostics”, with effect for the future.",
+        },
+      ],
+    },
+    {
       id: "storage",
       heading: { de: "Cookies und Speicher im Browser", en: "Cookies and browser storage" },
       paragraphs: [
         {
-          de: "Wenn du angemeldet bist, setzen wir ein httpOnly-Cookie, das deine Anmeldung erneuert. Während der Anmeldung über Google oder GitHub kommt ein kurzlebiges Cookie hinzu, das vor gefälschten Anmeldungen schützt. Im lokalen Speicher merken wir uns Sprache, Farbschema und ob du Roomie schon einmal geöffnet hast; meldest du dich von einer Einladung aus an, merkt sich der Sitzungsspeicher den Link, bis du zurück bist.",
-          en: "When you are signed in we set an httpOnly cookie that renews your sign-in. While you sign in with Google or GitHub a short-lived cookie is added that protects against forged sign-ins. In local storage we remember your language, colour scheme and whether you have opened Roomie before; if you sign in from an invite, session storage keeps the link until you are back.",
+          de: "Wenn du angemeldet bist, setzen wir ein httpOnly-Cookie, das deine Anmeldung erneuert. Während der Anmeldung über Google oder GitHub kommt ein kurzlebiges Cookie hinzu, das vor gefälschten Anmeldungen schützt. Im lokalen Speicher merken wir uns Sprache, Farbschema, ob du Roomie schon einmal geöffnet hast und deine Antwort zur Fehlerdiagnose; meldest du dich von einer Einladung aus an, merkt sich der Sitzungsspeicher den Link, bis du zurück bist.",
+          en: "When you are signed in we set an httpOnly cookie that renews your sign-in. While you sign in with Google or GitHub a short-lived cookie is added that protects against forged sign-ins. In local storage we remember your language, colour scheme, whether you have opened Roomie before and your answer about error diagnostics; if you sign in from an invite, session storage keeps the link until you are back.",
         },
         {
-          de: "All das ist für den Betrieb unbedingt erforderlich und nach § 25 Abs. 2 Nr. 2 TDDDG einwilligungsfrei. Analyse-, Werbe- oder Tracking-Cookies setzen wir nicht ein.",
-          en: "All of this is strictly necessary for the app to work and needs no consent under § 25 (2) no. 2 TDDDG. We use no analytics, advertising or tracking cookies.",
+          de: "All das ist für den Betrieb unbedingt erforderlich und nach § 25 Abs. 2 Nr. 2 TDDDG einwilligungsfrei. Analyse-, Werbe- oder Tracking-Cookies setzen wir nicht ein. Die Fehlerdiagnose im Browser greift nur mit deiner Einwilligung nach § 25 Abs. 1 TDDDG auf dein Gerät zu.",
+          en: "All of this is strictly necessary for the app to work and needs no consent under § 25 (2) no. 2 TDDDG. We use no analytics, advertising or tracking cookies. Error diagnostics in the browser access your device only with your consent under § 25 (1) TDDDG.",
         },
       ],
     },
@@ -107,8 +133,8 @@ export const PRIVACY_POLICY: LegalDocument = {
           en: "Hosting: Roomie runs on servers of Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany, as a processor under Art. 28 GDPR. Fonts and every file of the website come from this server, not from third parties.",
         },
         {
-          de: "Monitoring: Server-Logs, Messwerte und Traces verarbeitet Raintank, Inc. (Grafana Labs), USA, als Auftragsverarbeiter nach Art. 28 DSGVO. Gespeichert wird in einem Rechenzentrum in Frankfurt am Main. Weil das Unternehmen in den USA sitzt, ist ein Zugriff von dort nicht ausgeschlossen; Grafana Labs ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO), ergänzend gelten die Standardvertragsklauseln.",
-          en: "Monitoring: server logs, metrics and traces are processed by Raintank, Inc. (Grafana Labs), USA, as a processor under Art. 28 GDPR. Storage is in a data centre in Frankfurt am Main. Because the company is based in the USA, access from there cannot be ruled out; Grafana Labs is certified under the EU-US Data Privacy Framework (Art. 45 GDPR), with the standard contractual clauses in addition.",
+          de: "Monitoring: Server-Logs, Messwerte und Traces sowie, wenn du zugestimmt hast, die Fehlerdiagnose aus dem Browser verarbeitet Raintank, Inc. (Grafana Labs), USA, als Auftragsverarbeiter nach Art. 28 DSGVO. Gespeichert wird in einem Rechenzentrum in Frankfurt am Main. Weil das Unternehmen in den USA sitzt, ist ein Zugriff von dort nicht ausgeschlossen; Grafana Labs ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO), ergänzend gelten die Standardvertragsklauseln.",
+          en: "Monitoring: server logs, metrics and traces, and browser error diagnostics if you have agreed to them, are processed by Raintank, Inc. (Grafana Labs), USA, as a processor under Art. 28 GDPR. Storage is in a data centre in Frankfurt am Main. Because the company is based in the USA, access from there cannot be ruled out; Grafana Labs is certified under the EU-US Data Privacy Framework (Art. 45 GDPR), with the standard contractual clauses in addition.",
         },
         {
           de: "IKEA-Katalog: Suchanfragen und 3D-Modelle laufen über unseren Server, IKEA sieht dabei nur unseren Server. Die Produktbilder in den Suchergebnissen lädt dein Browser jedoch direkt von www.ikea.com; dabei erhält IKEA deine IP-Adresse und Browserkennung. Das geschieht nur, wenn du im Einrichten-Modus die IKEA-Suche benutzt.",
@@ -133,8 +159,8 @@ export const PRIVACY_POLICY: LegalDocument = {
       heading: { de: "Rechtsgrundlagen", en: "Legal bases" },
       paragraphs: [
         {
-          de: "Konto und Synchronisierung, einschließlich der Anmeldung über Google oder GitHub: Art. 6 Abs. 1 lit. b DSGVO (Vertrag). Server-Logs, Messwerte, Traces und Missbrauchsabwehr: Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist ein sicherer und funktionierender Betrieb. Produktbilder von IKEA sowie Vorschaubilder und Modelle von Poly Pizza: Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist, dir die Produkte und Modelle zu zeigen, die du suchst und platzierst.",
-          en: "Account and sync, including signing in with Google or GitHub: Art. 6 (1) (b) GDPR (contract). Server logs, metrics, traces and abuse prevention: Art. 6 (1) (f) GDPR; our legitimate interest is running the service securely and reliably. IKEA product pictures and Poly Pizza thumbnails and models: Art. 6 (1) (f) GDPR; our legitimate interest is showing you the products and models you search for and place.",
+          de: "Konto und Synchronisierung, einschließlich der Anmeldung über Google oder GitHub: Art. 6 Abs. 1 lit. b DSGVO (Vertrag). Fehlerdiagnose im Browser: Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG (Einwilligung), jederzeit widerrufbar. Server-Logs, Messwerte, Traces und Missbrauchsabwehr: Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist ein sicherer und funktionierender Betrieb. Produktbilder von IKEA sowie Vorschaubilder und Modelle von Poly Pizza: Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist, dir die Produkte und Modelle zu zeigen, die du suchst und platzierst.",
+          en: "Account and sync, including signing in with Google or GitHub: Art. 6 (1) (b) GDPR (contract). Error diagnostics in the browser: Art. 6 (1) (a) GDPR and § 25 (1) TDDDG (consent), which you can withdraw at any time. Server logs, metrics, traces and abuse prevention: Art. 6 (1) (f) GDPR; our legitimate interest is running the service securely and reliably. IKEA product pictures and Poly Pizza thumbnails and models: Art. 6 (1) (f) GDPR; our legitimate interest is showing you the products and models you search for and place.",
         },
       ],
     },
@@ -143,8 +169,8 @@ export const PRIVACY_POLICY: LegalDocument = {
       heading: { de: "Speicherdauer", en: "Retention" },
       paragraphs: [
         {
-          de: "Kontodaten und synchronisierte Wohnungen, bis du das Konto löschst (im Kontomenü unter „Konto löschen“); sie werden dann sofort aus der Datenbank entfernt. Server-Logs und Traces 14 Tage. Daten in deinem Browser, bis du sie dort löschst.",
-          en: "Account data and synced apartments until you delete the account (in the account menu under “Delete account”); they are then removed from the database at once. Server logs and traces for 14 days. Data in your browser until you delete it there.",
+          de: "Kontodaten und synchronisierte Wohnungen, bis du das Konto löschst (im Kontomenü unter „Konto löschen“); sie werden dann sofort aus der Datenbank entfernt. Server-Logs, Traces und Fehlerdiagnose aus dem Browser 14 Tage. Daten in deinem Browser, bis du sie dort löschst.",
+          en: "Account data and synced apartments until you delete the account (in the account menu under “Delete account”); they are then removed from the database at once. Server logs, traces and browser error diagnostics for 14 days. Data in your browser until you delete it there.",
         },
       ],
     },

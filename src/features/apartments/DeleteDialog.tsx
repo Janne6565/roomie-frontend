@@ -56,6 +56,7 @@ export function DeleteDialog({
             {t("common.cancel")}
           </Button>
           <Button
+            action="apartment.delete"
             variant="danger"
             icon="trash"
             loading={deleting}

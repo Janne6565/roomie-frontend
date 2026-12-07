@@ -85,6 +85,7 @@ export const de: CommonSchema = {
     deleteConfirmBody:
       "Synchronisierte Kopien deiner Wohnungen werden vom Server entfernt. Alles auf diesem Gerät bleibt erhalten.",
     local: "Lokal unterwegs",
+    diagnostics: "Diagnose",
   },
   sync: {
     allSynced: "Alles synchronisiert",
@@ -801,5 +802,72 @@ export const de: CommonSchema = {
     closeAndGo: "Schließen und zu meinen Wohnungen",
     closeAndGoHint: "Die Wohnung und ungespeicherte Änderungen werden von diesem Gerät entfernt.",
     someone: "Jemand",
+  },
+  diagnostics: {
+    eyebrow: "Diagnose · deine Entscheidung",
+    title: "Wie viel darf Roomie uns melden, wenn etwas kaputtgeht?",
+    body: "Wähle eines. Vorher wird nichts erfasst, und im Kontomenü lässt es sich später ändern.",
+    save: "Auswahl speichern",
+    savePrompt: "Wähle eines der drei aus, um fortzufahren.",
+    detailLink: "Was die Stufen erfassen",
+    provider: "Grafana Cloud · EU",
+    privacyPolicy: "Datenschutzerklärung",
+    level: {
+      anonymous: {
+        title: "Nur anonym",
+        short: "Fehler und Zeiten, keine Sitzungskennung, kein Kontobezug.",
+        hint: "keine Sitzungskennung, kein Kontobezug",
+      },
+      full: {
+        title: "Vollständig",
+        short: "Ergänzt eine zufällige Sitzungskennung pro Tab, dein Konto und den Backend-Trace.",
+        hint: "ergänzt eine Sitzungskennung pro Tab, dein Konto, den Backend-Trace",
+      },
+      nothing: {
+        title: "Nichts",
+        short: "Es verlassen keine Diagnosedaten dein Gerät.",
+        hint: "keine Diagnosedaten verlassen dein Gerät",
+      },
+    },
+    detail: {
+      anonymousHeading: "Nur anonym",
+      anonymous1: "JavaScript-Fehler und Absturzberichte samt der Seite, auf der sie auftraten",
+      anonymous2: "Ladezeiten und Reaktionszeiten",
+      anonymous3: "Browser- und Gerätetyp",
+      anonymous4:
+        "Keine Sitzungskennung, kein Kontobezug und keine Wohnungs-IDs, sodass sich zwei Fehler von dir nicht miteinander verbinden lassen",
+      fullHeading: "Vollständig ergänzt",
+      full1:
+        "Eine Sitzungskennung, zufällig erzeugt für den Tab, in dem du bist, und gelöscht, sobald dieser Tab schließt",
+      full2: "Eine Verknüpfung mit deinem angemeldeten Roomie-Konto",
+      full3:
+        "Die Seiten, die du in dieser Sitzung besuchst, welche der wichtigsten Schaltflächen du drückst und wie lange sie jeweils dauern, und den Backend-Trace dahinter",
+      eitherHeading: "In beiden Fällen",
+      either1:
+        "Gesendet an Grafana Cloud in der EU-Region (Frankfurt) und dort 14 Tage gespeichert. Nicht verkauft und nie für Werbung genutzt.",
+      either2:
+        "Deine IP-Adresse wird nicht weitergegeben. Unser eigener Server leitet die Daten ohne sie weiter.",
+      either3:
+        "Keine Wohnungsnamen, keine Pläne, keine Möbel, keine Bilder, keine Suchbegriffe und keine Einladungslinks. Deine Wohnungen sind auf keiner Stufe Teil davon.",
+      back: "Zurück zur Auswahl",
+    },
+    ack: {
+      anonymousTitle: "Anonyme Diagnose ist aktiv. Danke.",
+      anonymousBody: "Keine Sitzungskennung, kein Kontobezug. Im Kontomenü änderst du die Stufe.",
+      fullTitle: "Vollständige Diagnose ist aktiv. Danke.",
+      fullBody: "Sitzungskennung und Kontobezug inbegriffen. Im Kontomenü änderst du die Stufe.",
+      nothingTitle: "Es wird nichts erfasst.",
+      nothingBody: "Wir fragen nicht noch einmal. Im Kontomenü, falls du es dir anders überlegst.",
+      undo: "Rückgängig",
+      dismiss: "Schließen",
+    },
+    dialog: {
+      title: "Diagnose",
+      body: "Was Roomie uns melden darf, wenn etwas kaputtgeht.",
+      receiptAnonymous: "Nur anonym seit {{date}}. Tippe eine andere Zeile an und es ändert sich sofort.",
+      receiptFull: "Vollständig seit {{date}}. Tippe eine andere Zeile an und es ändert sich sofort.",
+      receiptNothing: "Nichts, gewählt am {{date}}. Wir fragen nicht noch einmal.",
+      receiptUnset: "Noch nicht beantwortet.",
+    },
   },
 };

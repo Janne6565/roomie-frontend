@@ -83,6 +83,7 @@ export const ICON_PATHS = {
   clock: "M12 3a9 9 0 110 18 9 9 0 010-18zM12 7v5l3 2",
   pencil: "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4",
   logout: "M10 4H5v16h5M15 8l4 4-4 4M19 12H9",
+  shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
 } as const;
 
 export type IconName = keyof typeof ICON_PATHS;

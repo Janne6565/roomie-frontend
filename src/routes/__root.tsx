@@ -1,4 +1,5 @@
 import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
+import { ConsentSlip, DiagnosticsDialog, DiagnosticsUserSync } from "@/features/diagnostics";
 import { PendingInviteRedirect } from "@/features/invite";
 import { LeaveDialog, ShareDialog } from "@/features/share";
 import { SyncRunner } from "@/features/sync/SyncRunner";
@@ -19,6 +20,9 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       <Outlet />
       <ShareDialog />
       <LeaveDialog />
+      <DiagnosticsUserSync />
+      <DiagnosticsDialog />
+      <ConsentSlip />
       <Toasts />
     </div>
   ),

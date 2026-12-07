@@ -194,3 +194,24 @@ button:disabled {
   background: var(--surface);
   border: 2px solid var(--accent);
 }
+
+/* The consent slip's top rule runs out over the undo window, so the note visibly closes itself. */
+@keyframes roomie-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.roomie-countdown {
+  transform-origin: left;
+  animation-name: roomie-countdown;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .roomie-countdown {
+    animation: none;
+  }
+}

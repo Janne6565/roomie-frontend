@@ -22,6 +22,8 @@ export interface UiState {
   readonly sharing: string | null;
   /** The shared apartment the user is about to leave. */
   readonly leaving: string | null;
+  /** The diagnostics consent dialog, opened from the account menu. */
+  readonly diagnosticsOpen: boolean;
 }
 
 const THEME_KEY = "roomie-theme";
@@ -37,6 +39,7 @@ const initialState: UiState = {
   online: globalThis.navigator?.onLine ?? true,
   sharing: null,
   leaving: null,
+  diagnosticsOpen: false,
 };
 
 let nextToast = 1;
@@ -69,12 +72,22 @@ const uiSlice = createSlice({
     shareOpened(state, action: PayloadAction<string | null>) {
       state.sharing = action.payload;
     },
+    diagnosticsOpened(state, action: PayloadAction<boolean>) {
+      state.diagnosticsOpen = action.payload;
+    },
     leaveOpened(state, action: PayloadAction<string | null>) {
       state.leaving = action.payload;
     },
   },
 });
 
-export const { themeChanged, toastShown, toastDismissed, onlineChanged, shareOpened, leaveOpened } =
-  uiSlice.actions;
+export const {
+  themeChanged,
+  toastShown,
+  toastDismissed,
+  onlineChanged,
+  shareOpened,
+  leaveOpened,
+  diagnosticsOpened,
+} = uiSlice.actions;
 export const uiReducer = uiSlice.reducer;
