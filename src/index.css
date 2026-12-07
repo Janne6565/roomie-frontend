@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Roomie look, 1:1 from the Claude Design hand-off: warm paper ground, one burnt-orange accent,
+ * Roomie look, 1:1 from the Claude Design hand-off: warm paper ground, one slate-blue accent (#2E5E7E),
  * DM Sans for UI and DM Mono for every measurement. Radii 10 / 14 / 20. Dark mode follows the
  * system unless the user picked one (data-theme on <html>).
  */
@@ -16,10 +16,10 @@
   --muted: #6b675f;
   --line: #e3dfd7;
   --line2: #d3cec4;
-  --accent: #a8561a;
+  --accent: #2e5e7e;
   --on-accent: #ffffff;
-  --accent-soft: #f6e8db;
-  --accent-ink: #8a4410;
+  --accent-soft: #e1eaf0;
+  --accent-ink: #234a64;
   --canvas: #f7f5f1;
   --dot: #d9d4ca;
   --wall: #2b2926;
@@ -48,10 +48,10 @@
   --muted: #a39e95;
   --line: #2f2d2a;
   --line2: #3e3b37;
-  --accent: #e38b4c;
-  --on-accent: #1b1207;
-  --accent-soft: #3b2a1d;
-  --accent-ink: #f4b482;
+  --accent: #7aa8c7;
+  --on-accent: #0c1820;
+  --accent-soft: #1b2a34;
+  --accent-ink: #a9cbe2;
   --canvas: #181716;
   --dot: #34312d;
   --wall: #e7e2da;
