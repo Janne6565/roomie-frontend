@@ -76,7 +76,9 @@ export function ItemPanel({ itemId }: { readonly itemId: string }) {
             {t("furnish.item.seats", { width: cm(item.width), count: p.seats })}
           </p>
         )}
-        {item.source === "ikea" && <PanelNote>{t("furnish.item.ikeaNote")}</PanelNote>}
+        {item.source === "ikea" && (
+          <PanelNote>{t(item.modelPath ? "furnish.item.ikeaNote" : "furnish.item.ikeaNoModel")}</PanelNote>
+        )}
       </PanelSection>
       {item.source === "generic" && (
         <PanelSection title={t("furnish.item.colour")}>

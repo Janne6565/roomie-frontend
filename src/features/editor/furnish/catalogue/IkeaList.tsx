@@ -54,7 +54,7 @@ function IkeaCard({ product }: { readonly product: IkeaProductDto }) {
         armed || loading ? "border-[1.5px] border-accent" : "border border-line hover:border-line2",
       )}
     >
-      <span className="flex size-[92px] flex-none items-center justify-center overflow-hidden rounded-[10px] bg-sunken text-line2">
+      <span className="flex size-[92px] flex-none items-center justify-center overflow-hidden rounded-[10px] bg-photo-tile text-line2">
         {product.imageUrl ? (
           <img
             src={product.imageUrl}

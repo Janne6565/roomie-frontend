@@ -418,6 +418,8 @@ export const de: CommonSchema = {
       genericSub: "Standard · parametrisch",
       ikeaSub: "IKEA · {{itemNo}}",
       ikeaNote: "IKEA-Produkte behalten ihre echten Proportionen; eine andere Größe streckt das 3D-Modell.",
+      ikeaNoModel:
+        "Kein 3D-Modell von IKEA, daher ein Quader in der angegebenen Größe. Passe die Maße an, falls sie nicht stimmen.",
       lock: "Möbel sperren",
       unlock: "Möbel entsperren",
       dimensions: "Maße",

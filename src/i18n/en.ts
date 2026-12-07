@@ -413,6 +413,8 @@ export const en = {
       genericSub: "Generic · parametric",
       ikeaSub: "IKEA · {{itemNo}}",
       ikeaNote: "IKEA products keep their real proportions; resizing stretches the 3D model.",
+      ikeaNoModel:
+        "No 3D model from IKEA, so this is a box at the listed size. Adjust the dimensions if they look off.",
       lock: "Lock item",
       unlock: "Unlock item",
       dimensions: "Dimensions",
