@@ -1,6 +1,5 @@
 import { cornerMap, dist, pointOnWall, tangentOnWall } from "@/domain/geometry";
-import { OPENING_DEFAULTS } from "@/domain/operations";
-import type { OpeningKind, Plan, Point } from "@/domain/types";
+import type { Plan, Point } from "@/domain/types";
 import { formatLength } from "@/lib/format";
 import type { View } from "@/store/editorSlice";
 import { readableAngle } from "../../canvas/layers/Labels";
@@ -90,12 +89,10 @@ export function MeasureOverlay({
 export function OpeningPreviewOverlay({
   plan,
   preview,
-  kind,
   view,
 }: {
   readonly plan: Plan;
   readonly preview: OpeningPreview | null;
-  readonly kind: OpeningKind;
   readonly view: View;
 }) {
   if (!preview) return null;
@@ -107,7 +104,7 @@ export function OpeningPreviewOverlay({
   const c = toScreen(view, pointOnWall(a, b, wall.bulge, preview.t));
   const tangent = tangentOnWall(a, b, wall.bulge, preview.t);
   const angle = (Math.atan2(tangent.y, tangent.x) * 180) / Math.PI;
-  const w = OPENING_DEFAULTS[kind].width * view.zoom;
+  const w = preview.width * view.zoom;
   const h = wall.thickness * view.zoom + 10;
   const colour = preview.fits ? "var(--accent)" : "var(--danger)";
   return (

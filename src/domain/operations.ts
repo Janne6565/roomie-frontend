@@ -190,6 +190,7 @@ export function addOpening(
   wallId: string,
   t: number,
   kind: OpeningKind,
+  width: number = OPENING_DEFAULTS[kind].width,
 ): { plan: Plan; openingId: string } {
   const opening: Opening = {
     id: newId("o"),
@@ -199,6 +200,7 @@ export function addOpening(
     hinge: "a",
     swing: "left",
     ...OPENING_DEFAULTS[kind],
+    width,
   };
   return { plan: { ...plan, openings: [...plan.openings, opening] }, openingId: opening.id };
 }

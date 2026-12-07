@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import type { Room } from "@/domain/rooms";
-import type { OpeningKind, Plan } from "@/domain/types";
+import type { Plan } from "@/domain/types";
 import type { LayoutTool, Selection, View } from "@/store/editorSlice";
 import { wallShapes } from "../canvas/layers/geometryPaths";
 import { RoomLabels, WallDimensions } from "../canvas/layers/Labels";
@@ -26,7 +26,6 @@ interface LayoutOverlayProps {
   readonly wall: ReturnType<typeof useWallTool>;
   readonly room: ReturnType<typeof useRoomTool>;
   readonly opening: ReturnType<typeof useOpeningTool>;
-  readonly openingKind: OpeningKind;
   readonly measure: ReturnType<typeof useMeasureTool>;
 }
 
@@ -56,7 +55,7 @@ export function LayoutOverlay(p: LayoutOverlayProps) {
       )}
       {p.tool === "room" && <RectOverlay rect={p.room.rect} view={p.view} units={p.units} />}
       {(p.tool === "door" || p.tool === "window" || p.tool === "opening") && (
-        <OpeningPreviewOverlay plan={p.plan} preview={p.opening.preview} kind={p.openingKind} view={p.view} />
+        <OpeningPreviewOverlay plan={p.plan} preview={p.opening.preview} view={p.view} />
       )}
       {p.tool === "measure" && <MeasureOverlay line={p.measure.line} view={p.view} units={p.units} />}
       {p.tool === "image" && <ScaleOverlay view={p.view} units={p.units} />}

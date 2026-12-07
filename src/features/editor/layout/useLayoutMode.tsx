@@ -129,7 +129,6 @@ export function useLayoutMode(image: UnderlayImage) {
       wall={wall}
       room={room}
       opening={opening}
-      openingKind={openingKind}
       measure={measure}
     />
   );
