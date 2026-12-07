@@ -19,7 +19,10 @@ export function Items({
   return (
     <g opacity={dim ? 0.35 : 1}>
       {ordered.map((item) => (
-        <g key={item.id} transform={`translate(${item.x} ${item.y}) rotate(${item.rotation})`}>
+        <g
+          key={item.id}
+          transform={`translate(${item.x} ${item.y}) rotate(${item.rotation})${item.mirrored ? " scale(-1 1)" : ""}`}
+        >
           <ItemTopView item={item} palette={item.id === selectedId ? SELECTED : NORMAL} />
         </g>
       ))}

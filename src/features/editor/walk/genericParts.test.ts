@@ -32,4 +32,11 @@ describe("genericParts", () => {
       genericParts({ type: "sofa", width: w, depth: 0.95, height: 0.82, color: "#ccc" }).length;
     expect(count(3.0)).toBeGreaterThan(count(1.5));
   });
+  it("puts the corner sofa's chaise on the +x side, where the plan symbol draws it", () => {
+    const parts = genericParts({ type: "cornerSofa", width: 2.7, depth: 1.8, height: 0.82, color: "#ccc" });
+    // The chaise is the low seat block behind the main seat row (z beyond the seat depth).
+    const chaise = parts.find((p) => p.kind === "box" && p.y[1] <= 0.42 && p.z[0] > -0.9 + 0.1);
+    expect(chaise?.kind).toBe("box");
+    if (chaise?.kind === "box") expect(chaise.x[1]).toBeCloseTo(1.35);
+  });
 });

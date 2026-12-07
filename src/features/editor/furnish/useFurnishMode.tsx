@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { overlapsOf } from "@/domain/furnish";
-import { deleteItem, duplicateItem } from "@/domain/operations";
+import { deleteItem, duplicateItem, updateItem } from "@/domain/operations";
 import { detectRooms } from "@/domain/rooms";
 import type { Plan } from "@/domain/types";
 import {
@@ -68,7 +68,13 @@ export function useFurnishMode() {
         );
         return;
       }
-      if (e.key === "d" && e.shiftKey && item) {
+      // With Shift held, e.key is the capital letter, so compare lower-cased.
+      if (e.key.toLowerCase() === "h" && e.shiftKey && item && !item.locked) {
+        e.preventDefault();
+        dispatch(planEdited({ plan: updateItem(plan, item.id, { mirrored: !item.mirrored }) }));
+        return;
+      }
+      if (e.key.toLowerCase() === "d" && e.shiftKey && item) {
         const copy = duplicateItem(plan, item.id);
         dispatch(planEdited({ plan: copy.plan }));
         if (copy.itemId) dispatch(selected({ kind: "item", id: copy.itemId }));

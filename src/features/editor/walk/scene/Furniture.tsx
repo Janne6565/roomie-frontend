@@ -13,15 +13,18 @@ export function Furniture({ items }: { readonly items: readonly Item[] }) {
           position={[item.x, item.elevation, item.y]}
           rotation={[0, (-item.rotation * Math.PI) / 180, 0]}
         >
-          {item.source === "ikea" && item.modelPath ? (
-            <ModelBoundary fallback={<Placeholder item={item} />}>
-              <Suspense fallback={<Placeholder item={item} />}>
-                <IkeaModel item={item} path={item.modelPath} />
-              </Suspense>
-            </ModelBoundary>
-          ) : (
-            <GenericModel item={item} />
-          )}
+          {/* Mirroring flips local x (the width); three.js flips face winding for negative scale. */}
+          <group scale={[item.mirrored ? -1 : 1, 1, 1]}>
+            {item.source === "ikea" && item.modelPath ? (
+              <ModelBoundary fallback={<Placeholder item={item} />}>
+                <Suspense fallback={<Placeholder item={item} />}>
+                  <IkeaModel item={item} path={item.modelPath} />
+                </Suspense>
+              </ModelBoundary>
+            ) : (
+              <GenericModel item={item} />
+            )}
+          </group>
         </group>
       ))}
     </group>

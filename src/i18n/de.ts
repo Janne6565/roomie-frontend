@@ -431,6 +431,7 @@ export const de: CommonSchema = {
       dial: "Drehung auf {{degrees}} Grad",
       rotation: "Drehung",
       elevation: "Höhe über Boden",
+      mirror: "Links und rechts spiegeln (Umschalt+H)",
       snapToWalls: "An Wänden einrasten",
       clearance: "60 cm Bewegungsfläche zeigen",
       duplicate: "Duplizieren",

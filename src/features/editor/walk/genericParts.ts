@@ -94,15 +94,16 @@ export function genericParts(item: Pick<Item, "type" | "width" | "depth" | "heig
       ];
     }
     case "cornerSofa": {
+      // Chaise on the +x side, like the plan symbol in ItemTopView: back along the rear and
+      // the chaise's outer side, one arm on the open -x end. Mirroring flips both views alike.
       const back = 0.22;
       const seat = Math.min(0.95, d * 0.55);
-      const chaise = Math.min(1.0, w * 0.4);
       return [
         box(X, [0.06, 0.42], [Z[0], Z[0] + seat], shade(c, 0.02)),
-        box([X[0], X[0] + chaise], [0.06, 0.42], [Z[0] + seat, Z[1]], shade(c, 0.02)),
+        box([X[1] - seat, X[1]], [0.06, 0.42], [Z[0] + seat, Z[1]], shade(c, 0.02)),
         box(X, [0.06, h], [Z[0], Z[0] + back]),
-        box([X[0], X[0] + back], [0.06, h], Z),
-        box([X[1] - 0.18, X[1]], [0.06, 0.62], [Z[0], Z[0] + seat]),
+        box([X[1] - back, X[1]], [0.06, h], Z),
+        box([X[0], X[0] + 0.18], [0.06, 0.62], [Z[0], Z[0] + seat]),
       ];
     }
     case "chair": {

@@ -141,6 +141,11 @@ export function ItemPanel({ itemId }: { readonly itemId: string }) {
           </div>
         </div>
         <Switch
+          label={t("furnish.item.mirror")}
+          checked={item.mirrored ?? false}
+          onChange={(mirrored) => p.update({ mirrored })}
+        />
+        <Switch
           label={t("furnish.item.snapToWalls")}
           checked={p.ui.snapToWalls}
           onChange={p.ui.setSnapToWalls}

@@ -426,6 +426,7 @@ export const en = {
       dial: "Rotation dial at {{degrees}} degrees",
       rotation: "Rotation",
       elevation: "Elevation",
+      mirror: "Mirror left to right (Shift+H)",
       snapToWalls: "Snap to walls",
       clearance: "Show 60 cm clearance",
       duplicate: "Duplicate",

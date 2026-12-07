@@ -63,6 +63,11 @@ export interface Item {
   readonly color: string;
   readonly material: string;
   readonly locked: boolean;
+  /**
+   * Flipped left to right in the item's own frame (along its width), so a corner sofa or a
+   * kitchen run can face the other way. Optional: plans saved before it existed read as unmirrored.
+   */
+  readonly mirrored?: boolean;
   /** IKEA only: where the GLB comes from, relative to the API origin. */
   readonly modelPath?: string;
   readonly imageUrl?: string;
