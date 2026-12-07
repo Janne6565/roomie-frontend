@@ -13,7 +13,10 @@ export function useStatusBarLogic() {
   const pointer = useAppSelector((s) => s.editor.pointer);
   const apartmentId = useAppSelector((s) => s.editor.apartmentId);
   const signedIn = useAppSelector((s) => s.auth.status === "authenticated");
-  const syncEnabled = useLiveQuery(async () => (apartmentId ? (await db.apartments.get(apartmentId))?.syncEnabled : false), [apartmentId]);
+  const syncEnabled = useLiveQuery(
+    async () => (apartmentId ? (await db.apartments.get(apartmentId))?.syncEnabled : false),
+    [apartmentId],
+  );
 
   return {
     zoomPercent: Math.round((view.zoom / BASE_ZOOM) * 100),

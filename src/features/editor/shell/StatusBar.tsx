@@ -10,7 +10,12 @@ export function StatusBar({ info }: { readonly info?: string }) {
   const zoomButton = "flex h-full w-8 items-center justify-center text-ink2 hover:bg-sunken";
   return (
     <footer className="flex min-h-11 flex-wrap items-center gap-2 border-t border-line bg-surface px-3 py-[5px] text-[13px] text-ink2">
-      <div role="group" aria-label={t("editor.zoom")} className="flex h-8 items-center overflow-hidden rounded-[10px] border border-line">
+      {/* biome-ignore lint/a11y/useSemanticElements: a fieldset cannot be laid out as this inline button strip */}
+      <div
+        role="group"
+        aria-label={t("editor.zoom")}
+        className="flex h-8 items-center overflow-hidden rounded-[10px] border border-line"
+      >
         <button type="button" aria-label={t("editor.zoomOut")} className={zoomButton} onClick={s.zoomOut}>
           <Icon name="minus" size={16} />
         </button>
@@ -18,12 +23,30 @@ export function StatusBar({ info }: { readonly info?: string }) {
         <button type="button" aria-label={t("editor.zoomIn")} className={zoomButton} onClick={s.zoomIn}>
           <Icon name="plus" size={16} />
         </button>
-        <button type="button" aria-label={t("editor.zoomFit")} title={t("editor.zoomFit")} className={cn(zoomButton, "border-l border-line")} onClick={s.fit}>
+        <button
+          type="button"
+          aria-label={t("editor.zoomFit")}
+          title={t("editor.zoomFit")}
+          className={cn(zoomButton, "border-l border-line")}
+          onClick={s.fit}
+        >
           <Icon name="fit" size={16} />
         </button>
       </div>
-      <Toggle on={s.snapping.grid} onClick={s.toggleGrid} icon="grid" label={t("editor.grid")} detail="10 cm" />
-      <Toggle on={s.snapping.angle || s.snapping.ends} onClick={s.toggleSnap} icon="snap" label={t("editor.snap")} detail="15° · ends" />
+      <Toggle
+        on={s.snapping.grid}
+        onClick={s.toggleGrid}
+        icon="grid"
+        label={t("editor.grid")}
+        detail="10 cm"
+      />
+      <Toggle
+        on={s.snapping.angle || s.snapping.ends}
+        onClick={s.toggleSnap}
+        icon="snap"
+        label={t("editor.snap")}
+        detail="15° · ends"
+      />
       <Segmented
         label={t("editor.units")}
         mono
@@ -40,7 +63,7 @@ export function StatusBar({ info }: { readonly info?: string }) {
       {info && <span className="text-ink2">{info}</span>}
       {s.pointer && (
         <span className="border-l border-line px-2 font-mono text-xs whitespace-pre text-muted">
-          x {s.pointer.x.toFixed(2)}  y {s.pointer.y.toFixed(2)} m
+          x {s.pointer.x.toFixed(2)} y {s.pointer.y.toFixed(2)} m
         </span>
       )}
       <span className="flex items-center gap-1.5 border-l border-line pl-2 text-xs text-muted">
@@ -51,13 +74,28 @@ export function StatusBar({ info }: { readonly info?: string }) {
   );
 }
 
-function Toggle({ on, onClick, icon, label, detail }: { readonly on: boolean; readonly onClick: () => void; readonly icon: "grid" | "snap"; readonly label: string; readonly detail: string }) {
+function Toggle({
+  on,
+  onClick,
+  icon,
+  label,
+  detail,
+}: {
+  readonly on: boolean;
+  readonly onClick: () => void;
+  readonly icon: "grid" | "snap";
+  readonly label: string;
+  readonly detail: string;
+}) {
   return (
     <button
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={cn("flex h-8 items-center gap-1.5 rounded-[10px] px-2.5 text-xs font-semibold", on ? "bg-accent-soft text-accent-ink" : "text-muted hover:bg-sunken")}
+      className={cn(
+        "flex h-8 items-center gap-1.5 rounded-[10px] px-2.5 text-xs font-semibold",
+        on ? "bg-accent-soft text-accent-ink" : "text-muted hover:bg-sunken",
+      )}
     >
       <Icon name={icon} size={15} />
       {label} <span className="font-mono text-[11px] font-normal">{detail}</span>

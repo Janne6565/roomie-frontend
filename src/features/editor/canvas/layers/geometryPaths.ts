@@ -2,7 +2,8 @@ import { cornerMap, pointOnWall, tangentOnWall, wallPolyline } from "@/domain/ge
 import type { Opening, Plan, Point, Wall } from "@/domain/types";
 
 export const polyPath = (points: readonly Point[], close = false): string =>
-  points.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(4)} ${p.y.toFixed(4)}`).join("") + (close ? "Z" : "");
+  points.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(4)} ${p.y.toFixed(4)}`).join("") +
+  (close ? "Z" : "");
 
 export interface WallShape {
   readonly wall: Wall;
@@ -18,7 +19,9 @@ export function wallShapes(plan: Plan): WallShape[] {
     const a = corners.get(wall.a);
     const b = corners.get(wall.b);
     if (!a || !b) return [];
-    return [{ wall, a, b, d: polyPath(wallPolyline(a, b, wall.bulge, 32)), curved: Math.abs(wall.bulge) > 1e-4 }];
+    return [
+      { wall, a, b, d: polyPath(wallPolyline(a, b, wall.bulge, 32)), curved: Math.abs(wall.bulge) > 1e-4 },
+    ];
   });
 }
 

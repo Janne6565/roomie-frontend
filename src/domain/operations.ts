@@ -62,11 +62,25 @@ export function nearestWall(
   return best;
 }
 
-export function addWall(plan: Plan, a: string, b: string, thickness = DEFAULT_THICKNESS): { plan: Plan; wallId: string | null } {
+export function addWall(
+  plan: Plan,
+  a: string,
+  b: string,
+  thickness = DEFAULT_THICKNESS,
+): { plan: Plan; wallId: string | null } {
   if (a === b) return { plan, wallId: null };
   const duplicate = plan.walls.find((w) => (w.a === a && w.b === b) || (w.a === b && w.b === a));
   if (duplicate) return { plan, wallId: duplicate.id };
-  const wall: Wall = { id: newId("w"), a, b, thickness, height: null, bulge: 0, exterior: thickness >= EXTERIOR_THICKNESS, lockedLength: null };
+  const wall: Wall = {
+    id: newId("w"),
+    a,
+    b,
+    thickness,
+    height: null,
+    bulge: 0,
+    exterior: thickness >= EXTERIOR_THICKNESS,
+    lockedLength: null,
+  };
   return { plan: { ...plan, walls: [...plan.walls, wall] }, wallId: wall.id };
 }
 
@@ -83,7 +97,9 @@ export function splitWall(plan: Plan, wallId: string, t: number): { plan: Plan; 
   const second: Wall = { ...wall, id: newId("w"), a: corner.id, bulge: 0, lockedLength: null };
   const openings = plan.openings.map((o) => {
     if (o.wallId !== wallId) return o;
-    return o.t < t ? { ...o, wallId: first.id, t: o.t / t } : { ...o, wallId: second.id, t: (o.t - t) / (1 - t) };
+    return o.t < t
+      ? { ...o, wallId: first.id, t: o.t / t }
+      : { ...o, wallId: second.id, t: (o.t - t) / (1 - t) };
   });
   return {
     plan: {
@@ -106,7 +122,9 @@ export function mergeCorners(plan: Plan, from: string, into: string): Plan {
   const walls = plan.walls
     .map((w) => ({ ...w, a: w.a === from ? into : w.a, b: w.b === from ? into : w.b }))
     .filter((w) => w.a !== w.b)
-    .filter((w, i, all) => all.findIndex((o) => (o.a === w.a && o.b === w.b) || (o.a === w.b && o.b === w.a)) === i);
+    .filter(
+      (w, i, all) => all.findIndex((o) => (o.a === w.a && o.b === w.b) || (o.a === w.b && o.b === w.a)) === i,
+    );
   const wallIds = new Set(walls.map((w) => w.id));
   return {
     ...plan,
@@ -128,7 +146,10 @@ export function setWallLength(plan: Plan, wallId: string, length: number): Plan 
   const b = wall && corners.get(wall.b);
   if (!wall || !a || !b || length <= 0) return plan;
   const current = dist(a, b) || 1;
-  return moveCorner(plan, wall.b, { x: a.x + ((b.x - a.x) / current) * length, y: a.y + ((b.y - a.y) / current) * length });
+  return moveCorner(plan, wall.b, {
+    x: a.x + ((b.x - a.x) / current) * length,
+    y: a.y + ((b.y - a.y) / current) * length,
+  });
 }
 
 export function deleteWall(plan: Plan, wallId: string): Plan {
@@ -143,9 +164,9 @@ export function deleteWall(plan: Plan, wallId: string): Plan {
 }
 
 export function deleteCorner(plan: Plan, cornerId: string): Plan {
-  return plan.walls
-    .filter((w) => w.a === cornerId || w.b === cornerId)
-    .reduce((p, w) => deleteWall(p, w.id), { ...plan, corners: plan.corners.filter((c) => c.id !== cornerId) });
+  let next: Plan = { ...plan, corners: plan.corners.filter((c) => c.id !== cornerId) };
+  for (const w of plan.walls) if (w.a === cornerId || w.b === cornerId) next = deleteWall(next, w.id);
+  return next;
 }
 
 /** A closed rectangle of four walls between two opposite corners, joining walls it touches. */
@@ -159,12 +180,26 @@ export function addRoomRectangle(plan: Plan, p: Point, q: Point, thickness: numb
     next = found.plan;
     ids.push(found.cornerId);
   }
-  for (let i = 0; i < 4; i++) next = addWall(next, ids[i] as string, ids[(i + 1) % 4] as string, thickness).plan;
+  for (let i = 0; i < 4; i++)
+    next = addWall(next, ids[i] as string, ids[(i + 1) % 4] as string, thickness).plan;
   return next;
 }
 
-export function addOpening(plan: Plan, wallId: string, t: number, kind: OpeningKind): { plan: Plan; openingId: string } {
-  const opening: Opening = { id: newId("o"), wallId, kind, t, hinge: "a", swing: "left", ...OPENING_DEFAULTS[kind] };
+export function addOpening(
+  plan: Plan,
+  wallId: string,
+  t: number,
+  kind: OpeningKind,
+): { plan: Plan; openingId: string } {
+  const opening: Opening = {
+    id: newId("o"),
+    wallId,
+    kind,
+    t,
+    hinge: "a",
+    swing: "left",
+    ...OPENING_DEFAULTS[kind],
+  };
   return { plan: { ...plan, openings: [...plan.openings, opening] }, openingId: opening.id };
 }
 
@@ -204,7 +239,14 @@ export function updateRoom(plan: Plan, at: Point, patch: Partial<Pick<RoomMeta, 
     const metaId = room.meta.id;
     return { ...plan, rooms: plan.rooms.map((m) => (m.id === metaId ? { ...m, ...patch } : m)) };
   }
-  const meta: RoomMeta = { id: newId("r"), x: room.label.x, y: room.label.y, name: room.name, floor: room.floor, ...patch };
+  const meta: RoomMeta = {
+    id: newId("r"),
+    x: room.label.x,
+    y: room.label.y,
+    name: room.name,
+    floor: room.floor,
+    ...patch,
+  };
   return { ...plan, rooms: [...plan.rooms, meta] };
 }
 

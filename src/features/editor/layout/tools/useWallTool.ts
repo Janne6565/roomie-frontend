@@ -39,7 +39,11 @@ export function useWallTool(ctx: ToolContext): ToolBehaviour & {
   const place = (target: SnapResult, finishOnCorner: boolean) => {
     const current = draftRef.current;
     if (!current) {
-      setDraft({ from: { point: target.point, cornerId: target.cornerId ?? null }, preview: null, typed: null });
+      setDraft({
+        from: { point: target.point, cornerId: target.cornerId ?? null },
+        preview: null,
+        typed: null,
+      });
       return;
     }
     if (dist(current.from.point, target.point) < 0.05) return;
@@ -50,7 +54,9 @@ export function useWallTool(ctx: ToolContext): ToolBehaviour & {
       next = made.plan;
       fromId = made.cornerId;
     }
-    const end = target.cornerId ? { plan: next, cornerId: target.cornerId } : cornerAt(next, target.point, target.kind === "wall" ? 0.02 : 0.001);
+    const end = target.cornerId
+      ? { plan: next, cornerId: target.cornerId }
+      : cornerAt(next, target.point, target.kind === "wall" ? 0.02 : 0.001);
     const joinedExisting = target.cornerId !== undefined || target.kind === "wall";
     const added = addWall(end.plan, fromId, end.cornerId, thickness);
     ctx.edit(added.plan);
@@ -58,7 +64,11 @@ export function useWallTool(ctx: ToolContext): ToolBehaviour & {
       setDraft(null);
       if (added.wallId) ctx.select({ kind: "wall", id: added.wallId });
     } else {
-      setDraft({ from: { point: cornerMap(added.plan).get(end.cornerId) ?? target.point, cornerId: end.cornerId }, preview: null, typed: null });
+      setDraft({
+        from: { point: cornerMap(added.plan).get(end.cornerId) ?? target.point, cornerId: end.cornerId },
+        preview: null,
+        typed: null,
+      });
     }
   };
 
@@ -71,7 +81,10 @@ export function useWallTool(ctx: ToolContext): ToolBehaviour & {
     const from = current.from.point;
     const to = current.preview.point;
     const length = dist(from, to) || 1;
-    const point = { x: from.x + ((to.x - from.x) / length) * metres, y: from.y + ((to.y - from.y) / length) * metres };
+    const point = {
+      x: from.x + ((to.x - from.x) / length) * metres,
+      y: from.y + ((to.y - from.y) / length) * metres,
+    };
     place({ point, kind: "none" }, false);
   };
 

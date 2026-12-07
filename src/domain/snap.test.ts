@@ -8,17 +8,26 @@ const plan: Plan = {
     { id: "a", x: 0, y: 0 },
     { id: "b", x: 4, y: 0 },
   ],
-  walls: [{ id: "w", a: "a", b: "b", thickness: 0.2, height: null, bulge: 0, exterior: true, lockedLength: null }],
+  walls: [
+    { id: "w", a: "a", b: "b", thickness: 0.2, height: null, bulge: 0, exterior: true, lockedLength: null },
+  ],
 };
 const all = { grid: true, angle: true, ends: true, faces: true, tolerance: 0.15 };
 
 describe("snapPoint", () => {
   it("prefers an existing corner", () => {
-    expect(snapPoint(plan, { x: 3.93, y: 0.08 }, all)).toMatchObject({ kind: "corner", cornerId: "b", point: { x: 4, y: 0 } });
+    expect(snapPoint(plan, { x: 3.93, y: 0.08 }, all)).toMatchObject({
+      kind: "corner",
+      cornerId: "b",
+      point: { x: 4, y: 0 },
+    });
   });
 
   it("lands on a wall", () => {
-    expect(snapPoint(plan, { x: 2.03, y: 0.1 }, { ...all, grid: false })).toMatchObject({ kind: "wall", point: { x: 2.03, y: 0 } });
+    expect(snapPoint(plan, { x: 2.03, y: 0.1 }, { ...all, grid: false })).toMatchObject({
+      kind: "wall",
+      point: { x: 2.03, y: 0 },
+    });
   });
 
   it("locks the drawing angle to 15° steps and rounds the length", () => {
@@ -34,6 +43,8 @@ describe("snapPoint", () => {
   });
 
   it("does nothing but hard targets when free", () => {
-    expect(snapPoint(plan, { x: 1.234, y: 2.876 }, { ...all, free: true, from: { x: 0, y: 0 } }).point).toEqual({ x: 1.234, y: 2.876 });
+    expect(
+      snapPoint(plan, { x: 1.234, y: 2.876 }, { ...all, free: true, from: { x: 0, y: 0 } }).point,
+    ).toEqual({ x: 1.234, y: 2.876 });
   });
 });

@@ -60,7 +60,12 @@ export function inkThreshold(luma: Luma): number {
  * ends in image pixels. `sensitivity` (0..1) loosens the ink threshold and tolerates longer gaps,
  * which helps with faint scans and dashed door arcs at the price of running into furniture.
  */
-export function traceLineAt(luma: Luma, click: Point, sensitivity = 0.5, threshold = inkThreshold(luma)): TracedLine | null {
+export function traceLineAt(
+  luma: Luma,
+  click: Point,
+  sensitivity = 0.5,
+  threshold = inkThreshold(luma),
+): TracedLine | null {
   const limit = threshold + (sensitivity - 0.5) * 60;
   const ink = (x: number, y: number): boolean => {
     const xi = Math.round(x);

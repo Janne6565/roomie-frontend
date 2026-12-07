@@ -12,6 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as ApartmentsIndexRouteImport } from './routes/apartments.index'
+import { Route as ApartmentsApartmentIdRouteImport } from './routes/apartments.$apartmentId'
+import { Route as ApartmentsApartmentIdIndexRouteImport } from './routes/apartments.$apartmentId.index'
+import { Route as ApartmentsApartmentIdFurnishRouteImport } from './routes/apartments.$apartmentId.furnish'
+import { Route as ApartmentsApartmentIdLayoutRouteImport } from './routes/apartments.$apartmentId.layout'
+import { Route as ApartmentsApartmentIdWalkRouteImport } from './routes/apartments.$apartmentId.walk'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,34 +33,102 @@ const ApartmentsIndexRoute = ApartmentsIndexRouteImport.update({
   path: '/apartments/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApartmentsApartmentIdRoute = ApartmentsApartmentIdRouteImport.update({
+  id: '/apartments/$apartmentId',
+  path: '/apartments/$apartmentId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApartmentsApartmentIdIndexRoute =
+  ApartmentsApartmentIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => ApartmentsApartmentIdRoute,
+  } as any)
+const ApartmentsApartmentIdFurnishRoute =
+  ApartmentsApartmentIdFurnishRouteImport.update({
+    id: '/furnish',
+    path: '/furnish',
+    getParentRoute: () => ApartmentsApartmentIdRoute,
+  } as any)
+const ApartmentsApartmentIdLayoutRoute =
+  ApartmentsApartmentIdLayoutRouteImport.update({
+    id: '/layout',
+    path: '/layout',
+    getParentRoute: () => ApartmentsApartmentIdRoute,
+  } as any)
+const ApartmentsApartmentIdWalkRoute =
+  ApartmentsApartmentIdWalkRouteImport.update({
+    id: '/walk',
+    path: '/walk',
+    getParentRoute: () => ApartmentsApartmentIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/welcome': typeof WelcomeRoute
+  '/apartments/$apartmentId': typeof ApartmentsApartmentIdRouteWithChildren
   '/apartments/': typeof ApartmentsIndexRoute
+  '/apartments/$apartmentId/furnish': typeof ApartmentsApartmentIdFurnishRoute
+  '/apartments/$apartmentId/layout': typeof ApartmentsApartmentIdLayoutRoute
+  '/apartments/$apartmentId/walk': typeof ApartmentsApartmentIdWalkRoute
+  '/apartments/$apartmentId/': typeof ApartmentsApartmentIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/welcome': typeof WelcomeRoute
   '/apartments': typeof ApartmentsIndexRoute
+  '/apartments/$apartmentId/furnish': typeof ApartmentsApartmentIdFurnishRoute
+  '/apartments/$apartmentId/layout': typeof ApartmentsApartmentIdLayoutRoute
+  '/apartments/$apartmentId/walk': typeof ApartmentsApartmentIdWalkRoute
+  '/apartments/$apartmentId': typeof ApartmentsApartmentIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/welcome': typeof WelcomeRoute
+  '/apartments/$apartmentId': typeof ApartmentsApartmentIdRouteWithChildren
   '/apartments/': typeof ApartmentsIndexRoute
+  '/apartments/$apartmentId/furnish': typeof ApartmentsApartmentIdFurnishRoute
+  '/apartments/$apartmentId/layout': typeof ApartmentsApartmentIdLayoutRoute
+  '/apartments/$apartmentId/walk': typeof ApartmentsApartmentIdWalkRoute
+  '/apartments/$apartmentId/': typeof ApartmentsApartmentIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/welcome' | '/apartments/'
+  fullPaths:
+    | '/'
+    | '/welcome'
+    | '/apartments/$apartmentId'
+    | '/apartments/'
+    | '/apartments/$apartmentId/furnish'
+    | '/apartments/$apartmentId/layout'
+    | '/apartments/$apartmentId/walk'
+    | '/apartments/$apartmentId/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/welcome' | '/apartments'
-  id: '__root__' | '/' | '/welcome' | '/apartments/'
+  to:
+    | '/'
+    | '/welcome'
+    | '/apartments'
+    | '/apartments/$apartmentId/furnish'
+    | '/apartments/$apartmentId/layout'
+    | '/apartments/$apartmentId/walk'
+    | '/apartments/$apartmentId'
+  id:
+    | '__root__'
+    | '/'
+    | '/welcome'
+    | '/apartments/$apartmentId'
+    | '/apartments/'
+    | '/apartments/$apartmentId/furnish'
+    | '/apartments/$apartmentId/layout'
+    | '/apartments/$apartmentId/walk'
+    | '/apartments/$apartmentId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   WelcomeRoute: typeof WelcomeRoute
+  ApartmentsApartmentIdRoute: typeof ApartmentsApartmentIdRouteWithChildren
   ApartmentsIndexRoute: typeof ApartmentsIndexRoute
 }
 
@@ -82,12 +155,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApartmentsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/apartments/$apartmentId': {
+      id: '/apartments/$apartmentId'
+      path: '/apartments/$apartmentId'
+      fullPath: '/apartments/$apartmentId'
+      preLoaderRoute: typeof ApartmentsApartmentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/apartments/$apartmentId/': {
+      id: '/apartments/$apartmentId/'
+      path: '/'
+      fullPath: '/apartments/$apartmentId/'
+      preLoaderRoute: typeof ApartmentsApartmentIdIndexRouteImport
+      parentRoute: typeof ApartmentsApartmentIdRoute
+    }
+    '/apartments/$apartmentId/furnish': {
+      id: '/apartments/$apartmentId/furnish'
+      path: '/furnish'
+      fullPath: '/apartments/$apartmentId/furnish'
+      preLoaderRoute: typeof ApartmentsApartmentIdFurnishRouteImport
+      parentRoute: typeof ApartmentsApartmentIdRoute
+    }
+    '/apartments/$apartmentId/layout': {
+      id: '/apartments/$apartmentId/layout'
+      path: '/layout'
+      fullPath: '/apartments/$apartmentId/layout'
+      preLoaderRoute: typeof ApartmentsApartmentIdLayoutRouteImport
+      parentRoute: typeof ApartmentsApartmentIdRoute
+    }
+    '/apartments/$apartmentId/walk': {
+      id: '/apartments/$apartmentId/walk'
+      path: '/walk'
+      fullPath: '/apartments/$apartmentId/walk'
+      preLoaderRoute: typeof ApartmentsApartmentIdWalkRouteImport
+      parentRoute: typeof ApartmentsApartmentIdRoute
+    }
   }
 }
+
+interface ApartmentsApartmentIdRouteChildren {
+  ApartmentsApartmentIdFurnishRoute: typeof ApartmentsApartmentIdFurnishRoute
+  ApartmentsApartmentIdLayoutRoute: typeof ApartmentsApartmentIdLayoutRoute
+  ApartmentsApartmentIdWalkRoute: typeof ApartmentsApartmentIdWalkRoute
+  ApartmentsApartmentIdIndexRoute: typeof ApartmentsApartmentIdIndexRoute
+}
+
+const ApartmentsApartmentIdRouteChildren: ApartmentsApartmentIdRouteChildren = {
+  ApartmentsApartmentIdFurnishRoute: ApartmentsApartmentIdFurnishRoute,
+  ApartmentsApartmentIdLayoutRoute: ApartmentsApartmentIdLayoutRoute,
+  ApartmentsApartmentIdWalkRoute: ApartmentsApartmentIdWalkRoute,
+  ApartmentsApartmentIdIndexRoute: ApartmentsApartmentIdIndexRoute,
+}
+
+const ApartmentsApartmentIdRouteWithChildren =
+  ApartmentsApartmentIdRoute._addFileChildren(
+    ApartmentsApartmentIdRouteChildren,
+  )
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   WelcomeRoute: WelcomeRoute,
+  ApartmentsApartmentIdRoute: ApartmentsApartmentIdRouteWithChildren,
   ApartmentsIndexRoute: ApartmentsIndexRoute,
 }
 export const routeTree = rootRouteImport

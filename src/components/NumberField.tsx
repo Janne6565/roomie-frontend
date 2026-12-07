@@ -19,7 +19,18 @@ interface NumberFieldProps {
  * A measurement input: free typing, committed on Enter or blur, reverted when not a number or out
  * of range. Accepts a comma as decimal separator, since half the users type "3,80".
  */
-export function NumberField({ label, value, unit, onCommit, min, max, decimals = 2, disabled, compact, className }: NumberFieldProps) {
+export function NumberField({
+  label,
+  value,
+  unit,
+  onCommit,
+  min,
+  max,
+  decimals = 2,
+  disabled,
+  compact,
+  className,
+}: NumberFieldProps) {
   const id = useId();
   const shown = value.toFixed(decimals);
   const [draft, setDraft] = useState(shown);
@@ -27,7 +38,8 @@ export function NumberField({ label, value, unit, onCommit, min, max, decimals =
 
   const commit = () => {
     const parsed = Number(draft.replace(",", ".").trim());
-    const ok = Number.isFinite(parsed) && (min === undefined || parsed >= min) && (max === undefined || parsed <= max);
+    const ok =
+      Number.isFinite(parsed) && (min === undefined || parsed >= min) && (max === undefined || parsed <= max);
     if (ok && parsed.toFixed(decimals) !== shown) onCommit(parsed);
     else setDraft(shown);
   };

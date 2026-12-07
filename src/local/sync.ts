@@ -26,7 +26,9 @@ export interface SyncReport {
 export async function syncOnce(userId: string): Promise<SyncReport> {
   let pushed = 0;
   let conflicts = 0;
-  const pending = await db.apartments.filter((a) => a.syncEnabled && a.dirty && (a.ownerId === null || a.ownerId === userId)).toArray();
+  const pending = await db.apartments
+    .filter((a) => a.syncEnabled && a.dirty && (a.ownerId === null || a.ownerId === userId))
+    .toArray();
   for (const local of pending) {
     const result = await push(local, userId);
     if (result === "pushed") pushed++;
@@ -83,7 +85,11 @@ async function markPushed(sent: LocalApartment, revision: number, userId: string
   await db.transaction("rw", db.apartments, async () => {
     const current = await db.apartments.get(sent.id);
     if (!current) return;
-    await db.apartments.update(sent.id, { revision, ownerId: userId, dirty: current.updatedAt !== sent.updatedAt });
+    await db.apartments.update(sent.id, {
+      revision,
+      ownerId: userId,
+      dirty: current.updatedAt !== sent.updatedAt,
+    });
   });
 }
 

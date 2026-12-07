@@ -48,7 +48,10 @@ export function snapPoint(plan: Plan, raw: Point, options: SnapOptions): SnapRes
       const snapped = Math.round(degrees / ANGLE_STEP) * ANGLE_STEP;
       const radians = (snapped * Math.PI) / 180;
       const snappedLength = options.grid ? Math.max(GRID_STEP, roundTo(length, GRID_STEP / 2)) : length;
-      const point = { x: from.x + Math.cos(radians) * snappedLength, y: from.y + Math.sin(radians) * snappedLength };
+      const point = {
+        x: from.x + Math.cos(radians) * snappedLength,
+        y: from.y + Math.sin(radians) * snappedLength,
+      };
       const onWall = options.faces ? wallTarget(plan, point, options) : null;
       // A wall within reach of the angle-snapped point wins only if it lies along the same ray.
       if (onWall && Math.abs(angleTo(from, onWall) - snapped) < 1) return { point: onWall, kind: "wall" };
@@ -61,7 +64,8 @@ export function snapPoint(plan: Plan, raw: Point, options: SnapOptions): SnapRes
     if (onWall) return { point: onWall, kind: "wall" };
   }
 
-  if (options.grid && !options.free) return { point: { x: roundTo(raw.x, GRID_STEP), y: roundTo(raw.y, GRID_STEP) }, kind: "grid" };
+  if (options.grid && !options.free)
+    return { point: { x: roundTo(raw.x, GRID_STEP), y: roundTo(raw.y, GRID_STEP) }, kind: "grid" };
   return { point: raw, kind: "none" };
 }
 
@@ -74,7 +78,8 @@ function wallTarget(plan: Plan, p: Point, options: SnapOptions): Point | null {
     const b = corners.get(w.b);
     if (!a || !b) continue;
     const hit = projectOnWall(p, a, b, w.bulge);
-    if (hit.distance <= options.tolerance && (!best || hit.distance < best.d)) best = { d: hit.distance, p: hit.point };
+    if (hit.distance <= options.tolerance && (!best || hit.distance < best.d))
+      best = { d: hit.distance, p: hit.point };
   }
   return best?.p ?? null;
 }

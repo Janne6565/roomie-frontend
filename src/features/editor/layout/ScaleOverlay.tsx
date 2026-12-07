@@ -13,9 +13,39 @@ export function ScaleOverlay({ view, units }: { readonly view: View; readonly un
   const b = scale.b ? toScreen(view, scale.b) : null;
   return (
     <g pointerEvents="none">
-      {b && <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--accent)" strokeWidth={2.5} strokeDasharray="6 5" />}
-      {[a, b].map((p, i) => p && <circle key={i === 0 ? "a" : "b"} cx={p.x} cy={p.y} r={7} fill="var(--surface)" stroke="var(--accent)" strokeWidth={3} />)}
-      {b && scale.a && scale.b && <Pill x={(a.x + b.x) / 2} y={(a.y + b.y) / 2 - 18} text={formatLength(dist(scale.a, scale.b), units)} tone="soft" />}
+      {b && (
+        <line
+          x1={a.x}
+          y1={a.y}
+          x2={b.x}
+          y2={b.y}
+          stroke="var(--accent)"
+          strokeWidth={2.5}
+          strokeDasharray="6 5"
+        />
+      )}
+      {[a, b].map(
+        (p, i) =>
+          p && (
+            <circle
+              key={i === 0 ? "a" : "b"}
+              cx={p.x}
+              cy={p.y}
+              r={7}
+              fill="var(--surface)"
+              stroke="var(--accent)"
+              strokeWidth={3}
+            />
+          ),
+      )}
+      {b && scale.a && scale.b && (
+        <Pill
+          x={(a.x + b.x) / 2}
+          y={(a.y + b.y) / 2 - 18}
+          text={formatLength(dist(scale.a, scale.b), units)}
+          tone="soft"
+        />
+      )}
     </g>
   );
 }

@@ -75,7 +75,8 @@ export const ICON_PATHS = {
   filter: "M4 6h16M7 12h10M10 18h4",
   drag: "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01",
   ruler: "M4 12h16M4 9v6M20 9v6M8 11v2M12 10.5v3M16 11v2",
-  wifiOff: "M3 3l18 18M8.5 16.5a5 5 0 017 0M5 12.5a10 10 0 015-2.6M14 10a10 10 0 015 2.5M2 8.8a15 15 0 014.5-2.6M12 20h.01",
+  wifiOff:
+    "M3 3l18 18M8.5 16.5a5 5 0 017 0M5 12.5a10 10 0 015-2.6M14 10a10 10 0 015 2.5M2 8.8a15 15 0 014.5-2.6M12 20h.01",
 } as const;
 
 export type IconName = keyof typeof ICON_PATHS;

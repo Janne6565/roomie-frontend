@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
-import { logout } from "@/api/generated/auth/auth";
 import { signOutEverywhere } from "@/api/generated/account/account";
+import { logout } from "@/api/generated/auth/auth";
 import type { IconName } from "@/components/Icon";
 import { signedOut } from "@/store/authSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
@@ -14,7 +14,10 @@ export function useAccountLogic() {
   const online = useAppSelector((s) => s.ui.online);
   const signedIn = claims !== null;
 
-  const status: { statusKey: "sync.allSynced" | "sync.syncing" | "sync.paused" | "sync.offline"; statusIcon: IconName } = !online
+  const status: {
+    statusKey: "sync.allSynced" | "sync.syncing" | "sync.paused" | "sync.offline";
+    statusIcon: IconName;
+  } = !online
     ? { statusKey: "sync.offline", statusIcon: "wifiOff" }
     : sync === "syncing"
       ? { statusKey: "sync.syncing", statusIcon: "refresh" }

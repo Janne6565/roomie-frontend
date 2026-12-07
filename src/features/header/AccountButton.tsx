@@ -23,7 +23,11 @@ export function AccountButton({ compact = false }: { readonly compact?: boolean 
         >
           {!compact && (
             <>
-              <Icon name={a.statusIcon} size={16} className={cn(a.statusIcon === "refresh" && "animate-spin", a.signedIn && "text-accent-ink")} />
+              <Icon
+                name={a.statusIcon}
+                size={16}
+                className={cn(a.statusIcon === "refresh" && "animate-spin", a.signedIn && "text-accent-ink")}
+              />
               {label}
             </>
           )}
@@ -33,7 +37,11 @@ export function AccountButton({ compact = false }: { readonly compact?: boolean 
         </button>
       </Menu.Trigger>
       <Menu.Portal>
-        <Menu.Content align="end" sideOffset={8} className="z-50 min-w-[240px] rounded-[14px] border border-line bg-surface p-1.5 text-[13px] text-ink shadow-pop">
+        <Menu.Content
+          align="end"
+          sideOffset={8}
+          className="z-50 min-w-[240px] rounded-[14px] border border-line bg-surface p-1.5 text-[13px] text-ink shadow-pop"
+        >
           {a.signedIn ? (
             <>
               <div className="px-2.5 py-2">
@@ -59,9 +67,20 @@ export function AccountButton({ compact = false }: { readonly compact?: boolean 
   );
 }
 
-function Item({ icon, onSelect, children }: { readonly icon: "exit" | "lock" | "cloud"; readonly onSelect: () => void; readonly children: string }) {
+function Item({
+  icon,
+  onSelect,
+  children,
+}: {
+  readonly icon: "exit" | "lock" | "cloud";
+  readonly onSelect: () => void;
+  readonly children: string;
+}) {
   return (
-    <Menu.Item onSelect={onSelect} className="flex h-9 cursor-pointer items-center gap-2.5 rounded-[9px] px-2.5 outline-none data-[highlighted]:bg-sunken">
+    <Menu.Item
+      onSelect={onSelect}
+      className="flex h-9 cursor-pointer items-center gap-2.5 rounded-[9px] px-2.5 outline-none data-[highlighted]:bg-sunken"
+    >
       <Icon name={icon} size={16} className="text-muted" />
       {children}
     </Menu.Item>

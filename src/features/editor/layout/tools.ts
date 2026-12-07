@@ -1,5 +1,5 @@
-import type { RailTool } from "../shell/ToolRail";
 import type { LayoutTool } from "@/store/editorSlice";
+import type { RailTool } from "../shell/ToolRail";
 
 export const LAYOUT_SHORTCUTS: Record<string, LayoutTool> = {
   v: "select",
@@ -15,7 +15,12 @@ export const LAYOUT_SHORTCUTS: Record<string, LayoutTool> = {
 };
 
 export function layoutTools(label: (tool: LayoutTool) => string): RailTool<LayoutTool>[] {
-  const tool = (id: LayoutTool, icon: RailTool<LayoutTool>["icon"], shortcut: string, dividerBefore = false): RailTool<LayoutTool> => ({
+  const tool = (
+    id: LayoutTool,
+    icon: RailTool<LayoutTool>["icon"],
+    shortcut: string,
+    dividerBefore = false,
+  ): RailTool<LayoutTool> => ({
     id,
     icon,
     label: label(id),

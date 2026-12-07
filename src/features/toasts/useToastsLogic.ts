@@ -11,7 +11,9 @@ export function useToastsLogic() {
   const toasts = useAppSelector((s) => s.ui.toasts);
 
   useEffect(() => {
-    const timers = toasts.map((toast) => globalThis.setTimeout(() => dispatch(toastDismissed(toast.id)), LIFETIME_MS));
+    const timers = toasts.map((toast) =>
+      globalThis.setTimeout(() => dispatch(toastDismissed(toast.id)), LIFETIME_MS),
+    );
     return () => {
       for (const timer of timers) globalThis.clearTimeout(timer);
     };

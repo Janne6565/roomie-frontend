@@ -11,7 +11,9 @@ const DEBOUNCE_MS = 1_500;
 
 export function useSyncRunner(): void {
   const dispatch = useAppDispatch();
-  const userId = useAppSelector((s) => (s.auth.status === "authenticated" ? (s.auth.claims?.sub ?? null) : null));
+  const userId = useAppSelector((s) =>
+    s.auth.status === "authenticated" ? (s.auth.claims?.sub ?? null) : null,
+  );
   const online = useAppSelector((s) => s.ui.online);
   const running = useRef(false);
   const again = useRef(false);
@@ -20,7 +22,9 @@ export function useSyncRunner(): void {
   // A cheap fingerprint of unsynced work; changes whenever an edit lands in IndexedDB.
   const pending = useLiveQuery(
     async () =>
-      (await db.apartments.filter((a) => a.syncEnabled && a.dirty).toArray()).map((a) => `${a.id}:${a.updatedAt}`).join(","),
+      (await db.apartments.filter((a) => a.syncEnabled && a.dirty).toArray())
+        .map((a) => `${a.id}:${a.updatedAt}`)
+        .join(","),
     [],
     "",
   );

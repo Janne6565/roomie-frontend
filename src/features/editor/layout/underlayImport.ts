@@ -4,7 +4,9 @@ import { db } from "@/local/db";
 export const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
 const ACCEPTED = ["image/png", "image/jpeg", "image/webp"];
 
-export type ImportProblem = { readonly kind: "unsupported"; readonly name: string } | { readonly kind: "tooLarge" };
+export type ImportProblem =
+  | { readonly kind: "unsupported"; readonly name: string }
+  | { readonly kind: "tooLarge" };
 
 export function checkImage(file: File): ImportProblem | null {
   if (!ACCEPTED.includes(file.type)) return { kind: "unsupported", name: file.name };
@@ -16,7 +18,11 @@ export function checkImage(file: File): ImportProblem | null {
  * Stores the image on this device and places it so its long side spans about 12 m around
  * `centre`: a sensible guess for a flat until the user sets the real scale.
  */
-export async function importUnderlay(apartmentId: string, file: File, centre: { x: number; y: number }): Promise<Underlay> {
+export async function importUnderlay(
+  apartmentId: string,
+  file: File,
+  centre: { x: number; y: number },
+): Promise<Underlay> {
   const bitmap = await createImageBitmap(file);
   await db.underlays.put({ apartmentId, blob: file });
   const metresPerPixel = 12 / Math.max(bitmap.width, bitmap.height);

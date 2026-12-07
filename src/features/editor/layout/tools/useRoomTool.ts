@@ -7,7 +7,8 @@ import type { ToolBehaviour, ToolContext } from "./context";
 /** Drag a rectangle; it becomes four walls that join whatever they touch. */
 export function useRoomTool(ctx: ToolContext): ToolBehaviour & { rect: { a: Point; b: Point } | null } {
   const [rect, setRect] = useState<{ a: Point; b: Point } | null>(null);
-  const snap = (p: Point, free: boolean) => snapPoint(ctx.plan, p, { ...ctx.snapping, angle: false, tolerance: ctx.tolerance, free }).point;
+  const snap = (p: Point, free: boolean) =>
+    snapPoint(ctx.plan, p, { ...ctx.snapping, angle: false, tolerance: ctx.tolerance, free }).point;
   return {
     rect,
     handlers: {

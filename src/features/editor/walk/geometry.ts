@@ -1,0 +1,141 @@
+import { isFlatItem } from "@/domain/catalogue";
+import { itemCorners } from "@/domain/furnish";
+import { cornerMap, dist, projectOnSegment, wallPolyline } from "@/domain/geometry";
+import type { Opening, Plan, Point } from "@/domain/types";
+
+/** One solid block of wall in plan metres: a segment, extruded from y0 to y1. */
+export interface WallPiece {
+  readonly key: string;
+  readonly a: Point;
+  readonly b: Point;
+  readonly thickness: number;
+  readonly y0: number;
+  readonly y1: number;
+}
+
+/** A window pane to draw as glass. */
+export interface Pane {
+  readonly key: string;
+  readonly a: Point;
+  readonly b: Point;
+  readonly y0: number;
+  readonly y1: number;
+}
+
+const lerp = (a: Point, b: Point, t: number): Point => ({
+  x: a.x + (b.x - a.x) * t,
+  y: a.y + (b.y - a.y) * t,
+});
+
+/**
+ * Walls become boxes with their doors and windows cut out: full-height pieces between openings,
+ * a lintel above each opening and, for windows, a parapet below. Curved walls are split into
+ * short straight pieces first, and an opening is cut from whichever piece it falls on.
+ */
+export function wallPieces(plan: Plan, roomHeight: number): { pieces: WallPiece[]; panes: Pane[] } {
+  const corners = cornerMap(plan);
+  const pieces: WallPiece[] = [];
+  const panes: Pane[] = [];
+  for (const wall of plan.walls) {
+    const a = corners.get(wall.a);
+    const b = corners.get(wall.b);
+    if (!a || !b) continue;
+    const height = wall.height ?? roomHeight;
+    const line = wallPolyline(a, b, wall.bulge, 16);
+    const lengths = line.slice(1).map((p, i) => dist(line[i] as Point, p));
+    const total = lengths.reduce((s, l) => s + l, 0);
+    if (total < 1e-3) continue;
+    const openings = plan.openings.filter((o) => o.wallId === wall.id);
+    let start = 0;
+    lengths.forEach((len, i) => {
+      const p = line[i] as Point;
+      const q = line[i + 1] as Point;
+      const here = openings
+        .map((o) => ({ o, from: o.t * total - o.width / 2 - start, to: o.t * total + o.width / 2 - start }))
+        .filter(({ from, to }) => to > 0 && from < len)
+        .map(({ o, from, to }) => ({ o, from: Math.max(0, from), to: Math.min(len, to) }))
+        .sort((x, y) => x.from - y.from);
+      let cursor = 0;
+      const solid = (from: number, to: number, y0: number, y1: number, tag: string) => {
+        if (to - from < 1e-3 || y1 - y0 < 1e-3) return;
+        pieces.push({
+          key: `${wall.id}:${i}:${tag}`,
+          a: lerp(p, q, from / len),
+          b: lerp(p, q, to / len),
+          thickness: wall.thickness,
+          y0,
+          y1,
+        });
+      };
+      here.forEach(({ o, from, to }, k) => {
+        solid(cursor, from, 0, height, `s${k}`);
+        cutOpening(o, height, (y0, y1, tag) => solid(from, to, y0, y1, `${o.id}${tag}`));
+        if (o.kind === "window")
+          panes.push({
+            key: `${o.id}:${i}`,
+            a: lerp(p, q, from / len),
+            b: lerp(p, q, to / len),
+            y0: o.sill,
+            y1: Math.min(height, o.sill + o.height),
+          });
+        cursor = Math.max(cursor, to);
+      });
+      solid(cursor, len, 0, height, "end");
+      start += len;
+    });
+  }
+  return { pieces, panes };
+}
+
+function cutOpening(o: Opening, height: number, add: (y0: number, y1: number, tag: string) => void) {
+  const sill = o.kind === "window" ? o.sill : 0;
+  const top = Math.min(height, sill + o.height);
+  if (sill > 0) add(0, sill, "below");
+  if (top < height) add(top, height, "above");
+}
+
+/** Things the walker bumps into: wall pieces that reach the knees, and standing furniture. */
+export interface Obstacles {
+  readonly segments: readonly { a: Point; b: Point; half: number }[];
+  readonly boxes: readonly Point[][];
+}
+
+export const KNEE = 0.6;
+
+export function obstaclesOf(plan: Plan, pieces: readonly WallPiece[]): Obstacles {
+  return {
+    segments: pieces.filter((p) => p.y0 < KNEE).map((p) => ({ a: p.a, b: p.b, half: p.thickness / 2 })),
+    boxes: plan.items
+      .filter((i) => !isFlatItem(i) && i.elevation < KNEE && i.height > 0.1)
+      .map((i) => itemCorners(i)),
+  };
+}
+
+/** Whether a walker of `radius` can stand at `p`. */
+export function canStand(p: Point, radius: number, o: Obstacles): boolean {
+  for (const s of o.segments) if (projectOnSegment(p, s.a, s.b).distance < s.half + radius) return false;
+  for (const box of o.boxes) if (circleHitsPolygon(p, radius, box)) return false;
+  return true;
+}
+
+function circleHitsPolygon(p: Point, r: number, poly: readonly Point[]): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i] as Point;
+    const b = poly[j] as Point;
+    if (projectOnSegment(p, a, b).distance < r) return true;
+    if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) inside = !inside;
+  }
+  return inside;
+}
+
+/** Moves as far as possible, sliding along whatever is in the way. */
+export function slide(from: Point, delta: Point, radius: number, o: Obstacles): Point {
+  const full = { x: from.x + delta.x, y: from.y + delta.y };
+  if (canStand(full, radius, o)) return full;
+  const xOnly = { x: from.x + delta.x, y: from.y };
+  if (canStand(xOnly, radius, o)) return xOnly;
+  const yOnly = { x: from.x, y: from.y + delta.y };
+  if (canStand(yOnly, radius, o)) return yOnly;
+  return from;
+}

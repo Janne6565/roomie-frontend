@@ -19,11 +19,18 @@ export function WelcomePage() {
       <section className="flex min-w-0 flex-[1_1_440px] flex-col items-center justify-center px-14 py-10 max-sm:px-5">
         <div className="flex w-full max-w-[400px] flex-col gap-6">
           <div className="flex flex-col gap-2.5">
-            <h1 className="m-0 text-[40px] leading-[1.08] font-bold tracking-[-0.025em]">{t("welcome.title")}</h1>
+            <h1 className="m-0 text-[40px] leading-[1.08] font-bold tracking-[-0.025em]">
+              {t("welcome.title")}
+            </h1>
             <p className="m-0 text-base leading-normal text-muted">{t("welcome.lead")}</p>
           </div>
           <div className="flex flex-col gap-2">
-            <Button size="xl" icon="device" onClick={continueLocally} className="shadow-[0_1px_0_rgba(255,255,255,.2)_inset,0_6px_16px_rgba(168,86,26,.25)]">
+            <Button
+              size="xl"
+              icon="device"
+              onClick={continueLocally}
+              className="shadow-[0_1px_0_rgba(255,255,255,.2)_inset,0_6px_16px_rgba(168,86,26,.25)]"
+            >
               {t("welcome.continueLocally")}
             </Button>
             <span className="text-center text-[13px] text-muted">{t("welcome.continueLocallyHint")}</span>

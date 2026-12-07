@@ -1,7 +1,17 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { EMPTY_PLAN, type Plan } from "@/domain/types";
 
-export type LayoutTool = "select" | "wall" | "room" | "door" | "window" | "opening" | "measure" | "image" | "trace" | "area";
+export type LayoutTool =
+  | "select"
+  | "wall"
+  | "room"
+  | "door"
+  | "window"
+  | "opening"
+  | "measure"
+  | "image"
+  | "trace"
+  | "area";
 export type FurnishTool = "select" | "place" | "rotate" | "floor" | "rug" | "measure";
 
 export type Selection =
@@ -44,6 +54,8 @@ export interface EditorState {
   /** Generic catalogue id or IKEA item number armed for placing. */
   readonly placing: { readonly source: "generic" | "ikea"; readonly id: string } | null;
   readonly savedAt: number | null;
+  /** Area mode: the total floor area the user typed, m². */
+  readonly areaTarget: number | null;
 }
 
 const HISTORY_LIMIT = 100;
@@ -63,6 +75,7 @@ const initialState: EditorState = {
   pointer: null,
   placing: null,
   savedAt: null,
+  areaTarget: null,
 };
 
 const editorSlice = createSlice({
@@ -70,7 +83,12 @@ const editorSlice = createSlice({
   initialState,
   reducers: {
     apartmentOpened(_state, action: PayloadAction<{ id: string; plan: Plan; view?: View }>): EditorState {
-      return { ...initialState, apartmentId: action.payload.id, plan: action.payload.plan, view: action.payload.view ?? initialState.view };
+      return {
+        ...initialState,
+        apartmentId: action.payload.id,
+        plan: action.payload.plan,
+        view: action.payload.view ?? initialState.view,
+      };
     },
     /**
      * `push` records the previous plan for undo; `replace` does not, for the frames of a drag after
@@ -105,7 +123,8 @@ const editorSlice = createSlice({
     },
     layoutToolChosen(state, action: PayloadAction<LayoutTool>) {
       state.layoutTool = action.payload;
-      state.selection = action.payload === "image" || action.payload === "trace" ? { kind: "underlay" } : null;
+      state.selection =
+        action.payload === "image" || action.payload === "trace" ? { kind: "underlay" } : null;
     },
     furnishToolChosen(state, action: PayloadAction<FurnishTool>) {
       state.furnishTool = action.payload;
@@ -130,6 +149,9 @@ const editorSlice = createSlice({
     pointerMoved(state, action: PayloadAction<EditorState["pointer"]>) {
       state.pointer = action.payload;
     },
+    areaTargetChanged(state, action: PayloadAction<number | null>) {
+      state.areaTarget = action.payload;
+    },
     saved(state, action: PayloadAction<number>) {
       state.savedAt = action.payload;
     },
@@ -151,5 +173,6 @@ export const {
   newWallThicknessChanged,
   pointerMoved,
   saved,
+  areaTargetChanged,
 } = editorSlice.actions;
 export const editorReducer = editorSlice.reducer;

@@ -25,7 +25,13 @@ export function useNewApartmentLogic(open: boolean, initialStart: StartFrom, clo
 
   const mutation = useMutation({
     mutationFn: () =>
-      createApartment({ name: name.trim(), icon, roomHeight, syncEnabled: saveTo === "sync" && userId !== null, ownerId: userId }),
+      createApartment({
+        name: name.trim(),
+        icon,
+        roomHeight,
+        syncEnabled: saveTo === "sync" && userId !== null,
+        ownerId: userId,
+      }),
     onSuccess: (apartment) => {
       close();
       void navigate({
@@ -48,7 +54,8 @@ export function useNewApartmentLogic(open: boolean, initialStart: StartFrom, clo
     setRoomHeight,
     saveTo,
     // Choosing Sync while signed out leads to sign-in rather than silently staying local.
-    setSaveTo: (value: "device" | "sync") => (value === "sync" && !userId ? void navigate({ to: "/welcome" }) : setSaveToState(value)),
+    setSaveTo: (value: "device" | "sync") =>
+      value === "sync" && !userId ? void navigate({ to: "/welcome" }) : setSaveToState(value),
     start,
     setStart,
     signedIn: userId !== null,

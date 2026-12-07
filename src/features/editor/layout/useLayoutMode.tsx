@@ -3,9 +3,16 @@ import { type ReactNode, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { detectRooms } from "@/domain/rooms";
 import type { OpeningKind, Plan } from "@/domain/types";
-import { type LayoutTool, layoutToolChosen, planEdited, pointerMoved, type Selection, selected } from "@/store/editorSlice";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import type { View } from "@/store/editorSlice";
+import {
+  type LayoutTool,
+  layoutToolChosen,
+  planEdited,
+  pointerMoved,
+  type Selection,
+  selected,
+} from "@/store/editorSlice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { isTyping } from "../shell/keyboard";
 import { HIT_PX } from "./hitTest";
 import { LayoutOverlay } from "./LayoutOverlay";
@@ -21,7 +28,11 @@ import { useTraceTool } from "./tools/useTraceTool";
 import { useWallTool } from "./tools/useWallTool";
 import type { UnderlayImage } from "./useUnderlayImage";
 
-const OPENING_TOOLS: Partial<Record<LayoutTool, OpeningKind>> = { door: "door", window: "window", opening: "opening" };
+const OPENING_TOOLS: Partial<Record<LayoutTool, OpeningKind>> = {
+  door: "door",
+  window: "window",
+  opening: "opening",
+};
 
 export function useLayoutMode(image: UnderlayImage) {
   const { t } = useTranslation();
@@ -59,7 +70,19 @@ export function useLayoutMode(image: UnderlayImage) {
   const trace = useTraceTool(ctx, image);
 
   const active: ToolBehaviour =
-    tool === "wall" ? wall : tool === "room" ? room : OPENING_TOOLS[tool] ? opening : tool === "measure" ? measure : tool === "image" ? imageTool : tool === "trace" ? trace : select;
+    tool === "wall"
+      ? wall
+      : tool === "room"
+        ? room
+        : OPENING_TOOLS[tool]
+          ? opening
+          : tool === "measure"
+            ? measure
+            : tool === "image"
+              ? imageTool
+              : tool === "trace"
+                ? trace
+                : select;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -90,7 +113,9 @@ export function useLayoutMode(image: UnderlayImage) {
     },
   };
 
-  const world: ReactNode = <LayoutWorld plan={plan} rooms={rooms} imageUrl={image.url} selection={selection} />;
+  const world: ReactNode = (
+    <LayoutWorld plan={plan} rooms={rooms} imageUrl={image.url} selection={selection} />
+  );
   const overlay = (v: View) => (
     <LayoutOverlay
       view={v}
@@ -115,5 +140,13 @@ export function useLayoutMode(image: UnderlayImage) {
       ? t("layout.drawingHint")
       : t("layout.summary", { walls: plan.walls.length, rooms: rooms.length });
 
-  return { tool, chooseTool: (next: LayoutTool) => dispatch(layoutToolChosen(next)), handlers, world, overlay, info, wall };
+  return {
+    tool,
+    chooseTool: (next: LayoutTool) => dispatch(layoutToolChosen(next)),
+    handlers,
+    world,
+    overlay,
+    info,
+    wall,
+  };
 }

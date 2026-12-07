@@ -1,6 +1,15 @@
 import type { IconName } from "@/components/Icon";
 
-export type CategoryId = "seating" | "beds" | "tables" | "storage" | "rugs" | "lighting" | "kitchen" | "bath" | "decor";
+export type CategoryId =
+  | "seating"
+  | "beds"
+  | "tables"
+  | "storage"
+  | "rugs"
+  | "lighting"
+  | "kitchen"
+  | "bath"
+  | "decor";
 
 export const CATEGORIES: readonly { id: CategoryId; icon: IconName }[] = [
   { id: "seating", icon: "sofa" },
@@ -73,7 +82,19 @@ const item = (
   color: string,
   material: string,
   extra: Partial<GenericItem> = {},
-): GenericItem => ({ id, category, shape, width, depth, height, minWidth, maxWidth, color, material, ...extra });
+): GenericItem => ({
+  id,
+  category,
+  shape,
+  width,
+  depth,
+  height,
+  minWidth,
+  maxWidth,
+  color,
+  material,
+  ...extra,
+});
 
 export const GENERIC_ITEMS: readonly GenericItem[] = [
   item("sofa", "seating", "sofa", [2.2, 0.95, 0.82], [1.4, 3.2], "#D8CDBB", "linen"),
@@ -96,7 +117,9 @@ export const GENERIC_ITEMS: readonly GenericItem[] = [
   item("roundRug", "rugs", "roundRug", [1.6, 1.6, 0.01], [0.8, 3.0], "#A3ABA3", "wool", { flat: true }),
   item("runner", "rugs", "rug", [2.4, 0.8, 0.01], [1.2, 4.0], "#9C5A3C", "wool", { flat: true }),
   item("floorLamp", "lighting", "floorLamp", [0.4, 0.4, 1.6], [0.3, 0.6], "#E8DCC4", "linen"),
-  item("pendant", "lighting", "pendant", [0.45, 0.45, 0.3], [0.2, 0.9], "#E8DCC4", "linen", { elevation: 1.9 }),
+  item("pendant", "lighting", "pendant", [0.45, 0.45, 0.3], [0.2, 0.9], "#E8DCC4", "linen", {
+    elevation: 1.9,
+  }),
   item("counter", "kitchen", "counter", [2.4, 0.62, 0.9], [0.6, 4.8], "#F2EFE9", "lacquer"),
   item("fridge", "kitchen", "fridge", [0.6, 0.65, 1.85], [0.55, 0.9], "#E3E3E0", "metal"),
   item("stove", "kitchen", "stove", [0.6, 0.62, 0.9], [0.6, 0.9], "#E3E3E0", "metal"),

@@ -3,14 +3,20 @@ import { type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FormField } from "@/components/FormField";
 import { Icon } from "@/components/Icon";
-import { apartmentIcon, APARTMENT_ICONS } from "@/features/apartments/lib";
+import { APARTMENT_ICONS, apartmentIcon } from "@/features/apartments/lib";
 import { RoomHeightStepper } from "@/features/apartments/RoomHeightStepper";
+import { cn } from "@/lib/utils";
 import { updateApartmentMeta } from "@/local/apartments";
 import type { LocalApartment } from "@/local/db";
-import { cn } from "@/lib/utils";
 
 /** Name, icon and room height, editable from the editor's title button. */
-export function ApartmentSettings({ apartment, children }: { readonly apartment: LocalApartment; readonly children: ReactNode }) {
+export function ApartmentSettings({
+  apartment,
+  children,
+}: {
+  readonly apartment: LocalApartment;
+  readonly children: ReactNode;
+}) {
   const { t } = useTranslation();
   const [name, setName] = useState(apartment.name);
   useEffect(() => setName(apartment.name), [apartment.name]);
@@ -28,7 +34,13 @@ export function ApartmentSettings({ apartment, children }: { readonly apartment:
           sideOffset={6}
           className="z-50 flex w-[360px] flex-col gap-4 rounded-[18px] border border-line bg-surface p-4 text-ink shadow-pop"
         >
-          <FormField label={t("newApartment.name")} value={name} onChange={(e) => setName(e.target.value)} onBlur={commitName} onKeyDown={(e) => e.key === "Enter" && commitName()} />
+          <FormField
+            label={t("newApartment.name")}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            onBlur={commitName}
+            onKeyDown={(e) => e.key === "Enter" && commitName()}
+          />
           <div className="grid grid-cols-5 gap-1.5">
             {APARTMENT_ICONS.map((icon) => (
               <button
@@ -39,14 +51,19 @@ export function ApartmentSettings({ apartment, children }: { readonly apartment:
                 onClick={() => void updateApartmentMeta(apartment.id, { icon })}
                 className={cn(
                   "flex h-10 items-center justify-center rounded-xl",
-                  apartment.icon === icon ? "border-[1.5px] border-accent bg-accent-soft text-accent-ink" : "border border-line text-ink2 hover:bg-surface2",
+                  apartment.icon === icon
+                    ? "border-[1.5px] border-accent bg-accent-soft text-accent-ink"
+                    : "border border-line text-ink2 hover:bg-surface2",
                 )}
               >
                 <Icon name={icon} size={18} />
               </button>
             ))}
           </div>
-          <RoomHeightStepper value={apartment.roomHeight} onChange={(roomHeight) => void updateApartmentMeta(apartment.id, { roomHeight })} />
+          <RoomHeightStepper
+            value={apartment.roomHeight}
+            onChange={(roomHeight) => void updateApartmentMeta(apartment.id, { roomHeight })}
+          />
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>

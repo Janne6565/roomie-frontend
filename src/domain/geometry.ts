@@ -3,7 +3,10 @@ import type { Corner, Plan, Point, Wall } from "./types";
 export const EPS = 1e-9;
 
 export const dist = (p: Point, q: Point): number => Math.hypot(q.x - p.x, q.y - p.y);
-export const lerp = (p: Point, q: Point, t: number): Point => ({ x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t });
+export const lerp = (p: Point, q: Point, t: number): Point => ({
+  x: p.x + (q.x - p.x) * t,
+  y: p.y + (q.y - p.y) * t,
+});
 
 export function cornerMap(plan: Plan): Map<string, Corner> {
   return new Map(plan.corners.map((c) => [c.id, c]));
@@ -93,7 +96,11 @@ export function wallEnds(plan: Plan, wall: Wall): [Point, Point] | null {
 }
 
 /** Closest point on a segment, with its parameter. */
-export function projectOnSegment(p: Point, a: Point, b: Point): { point: Point; t: number; distance: number } {
+export function projectOnSegment(
+  p: Point,
+  a: Point,
+  b: Point,
+): { point: Point; t: number; distance: number } {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const lengthSq = dx * dx + dy * dy;
@@ -103,13 +110,19 @@ export function projectOnSegment(p: Point, a: Point, b: Point): { point: Point; 
 }
 
 /** Closest point on a (possibly curved) wall, t measured along its length. */
-export function projectOnWall(p: Point, a: Point, b: Point, bulge: number): { point: Point; t: number; distance: number } {
+export function projectOnWall(
+  p: Point,
+  a: Point,
+  b: Point,
+  bulge: number,
+): { point: Point; t: number; distance: number } {
   const line = wallPolyline(a, b, bulge, 48);
   let best = { point: a, t: 0, distance: Number.POSITIVE_INFINITY };
   const steps = line.length - 1;
   for (let i = 0; i < steps; i++) {
     const hit = projectOnSegment(p, line[i] as Point, line[i + 1] as Point);
-    if (hit.distance < best.distance) best = { point: hit.point, t: (i + hit.t) / steps, distance: hit.distance };
+    if (hit.distance < best.distance)
+      best = { point: hit.point, t: (i + hit.t) / steps, distance: hit.distance };
   }
   return best;
 }
@@ -178,8 +191,12 @@ export function rotate(p: Point, degrees: number, origin: Point = { x: 0, y: 0 }
   const r = (degrees * Math.PI) / 180;
   const dx = p.x - origin.x;
   const dy = p.y - origin.y;
-  return { x: origin.x + dx * Math.cos(r) - dy * Math.sin(r), y: origin.y + dx * Math.sin(r) + dy * Math.cos(r) };
+  return {
+    x: origin.x + dx * Math.cos(r) - dy * Math.sin(r),
+    y: origin.y + dx * Math.sin(r) + dy * Math.cos(r),
+  };
 }
 
 /** Rounds to a multiple of `step`, then to µm so 0.1 steps give 1.2 rather than 1.2000000000000002. */
-export const snap = (value: number, step: number): number => Math.round(Math.round(value / step) * step * 1e6) / 1e6;
+export const snap = (value: number, step: number): number =>
+  Math.round(Math.round(value / step) * step * 1e6) / 1e6;

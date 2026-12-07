@@ -20,7 +20,10 @@ interface ToolRailProps<T extends string> {
 /** The 76 px tool column on the left of Layout and Furnish. */
 export function ToolRail<T extends string>({ label, tools, active, onChoose }: ToolRailProps<T>) {
   return (
-    <aside aria-label={label} className="flex w-[76px] shrink-0 flex-col gap-1 overflow-auto border-r border-line bg-surface px-2 py-2.5">
+    <aside
+      aria-label={label}
+      className="flex w-[76px] shrink-0 flex-col gap-1 overflow-auto border-r border-line bg-surface px-2 py-2.5"
+    >
       {tools.map((tool) => (
         <Fragment key={tool.id}>
           {tool.dividerBefore && <div className="mx-1.5 my-1.5 h-px bg-line" />}
@@ -37,7 +40,9 @@ export function ToolRail<T extends string>({ label, tools, active, onChoose }: T
           >
             <Icon name={tool.icon} size={20} strokeWidth={1.7} />
             {tool.label}
-            <span className="absolute top-[5px] right-[7px] font-mono text-[9px] text-muted">{tool.shortcut}</span>
+            <span className="absolute top-[5px] right-[7px] font-mono text-[9px] text-muted">
+              {tool.shortcut}
+            </span>
           </button>
         </Fragment>
       ))}

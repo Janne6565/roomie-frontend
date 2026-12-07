@@ -17,7 +17,9 @@ export function EmptyCanvas() {
         </span>
         <h2 className="m-0 text-xl font-bold">{t("layout.empty.title")}</h2>
         <p className="m-0 text-sm leading-normal text-muted">
-          {t("layout.empty.press")} <kbd className="rounded-md border border-line2 bg-surface px-1.5 font-mono text-xs">W</kbd> {t("layout.empty.body")}
+          {t("layout.empty.press")}{" "}
+          <kbd className="rounded-md border border-line2 bg-surface px-1.5 font-mono text-xs">W</kbd>{" "}
+          {t("layout.empty.body")}
         </p>
         <div className="flex flex-wrap justify-center gap-2">
           <Button size="md" icon="wall" onClick={() => dispatch(layoutToolChosen("wall"))}>
@@ -26,7 +28,12 @@ export function EmptyCanvas() {
           <Button size="md" variant="secondary" icon="image" onClick={ui.pickImage}>
             {t("layout.empty.image")}
           </Button>
-          <Button size="md" variant="secondary" icon="area" onClick={() => dispatch(layoutToolChosen("area"))}>
+          <Button
+            size="md"
+            variant="secondary"
+            icon="area"
+            onClick={() => dispatch(layoutToolChosen("area"))}
+          >
             {t("layout.empty.area")}
           </Button>
         </div>

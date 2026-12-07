@@ -22,7 +22,11 @@ export function useApartmentsLogic() {
   const live = useMemo(() => (all ?? []).filter((a) => !a.deleted), [all]);
   const visible = useMemo(() => filterApartments(live, filter, query), [live, filter, query]);
   const counts = useMemo(
-    () => ({ total: live.length, local: live.filter((a) => !a.syncEnabled).length, synced: live.filter((a) => a.syncEnabled).length }),
+    () => ({
+      total: live.length,
+      local: live.filter((a) => !a.syncEnabled).length,
+      synced: live.filter((a) => a.syncEnabled).length,
+    }),
     [live],
   );
 

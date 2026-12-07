@@ -15,7 +15,12 @@ interface NewApartmentModalProps {
   readonly onOpenChange: (open: boolean) => void;
 }
 
-const STARTS: readonly { value: StartFrom; icon: IconName; title: "blank" | "image" | "area"; body: "blankHint" | "imageHint" | "areaHint" }[] = [
+const STARTS: readonly {
+  value: StartFrom;
+  icon: IconName;
+  title: "blank" | "image" | "area";
+  body: "blankHint" | "imageHint" | "areaHint";
+}[] = [
   { value: "blank", icon: "wall", title: "blank", body: "blankHint" },
   { value: "image", icon: "image", title: "image", body: "imageHint" },
   { value: "area", icon: "area", title: "area", body: "areaHint" },
@@ -47,7 +52,6 @@ export function NewApartmentModal({ open, initialStart, onOpenChange }: NewApart
           placeholder={t("newApartment.namePlaceholder")}
           value={m.name}
           onChange={(e) => m.setName(e.target.value)}
-          // biome-ignore lint/a11y/noAutofocus: the dialog's only required field
           autoFocus
         />
       </form>
@@ -63,7 +67,9 @@ export function NewApartmentModal({ open, initialStart, onOpenChange }: NewApart
               onClick={() => m.setIcon(icon)}
               className={cn(
                 "flex aspect-square items-center justify-center rounded-xl",
-                m.icon === icon ? "border-[1.5px] border-accent bg-accent-soft text-accent-ink" : "border border-line bg-surface text-ink2 hover:bg-surface2",
+                m.icon === icon
+                  ? "border-[1.5px] border-accent bg-accent-soft text-accent-ink"
+                  : "border border-line bg-surface text-ink2 hover:bg-surface2",
               )}
             >
               <Icon name={icon} size={20} />
@@ -85,11 +91,15 @@ export function NewApartmentModal({ open, initialStart, onOpenChange }: NewApart
               { value: "sync", label: t("newApartment.sync"), icon: "cloud" },
             ]}
           />
-          <span className="font-normal text-muted">{m.signedIn ? t("newApartment.syncHint") : t("newApartment.syncNeedsAccount")}</span>
+          <span className="font-normal text-muted">
+            {m.signedIn ? t("newApartment.syncHint") : t("newApartment.syncNeedsAccount")}
+          </span>
         </div>
       </div>
       <fieldset className="m-0 border-0 p-0">
-        <legend className="mb-2 p-0 text-[13px] font-semibold text-ink2">{t("newApartment.startFrom")}</legend>
+        <legend className="mb-2 p-0 text-[13px] font-semibold text-ink2">
+          {t("newApartment.startFrom")}
+        </legend>
         <div role="radiogroup" className="grid grid-cols-3 gap-2 max-sm:grid-cols-1">
           {STARTS.map((s) => (
             // biome-ignore lint/a11y/useSemanticElements: card-style radio from the design
@@ -101,10 +111,16 @@ export function NewApartmentModal({ open, initialStart, onOpenChange }: NewApart
               onClick={() => m.setStart(s.value)}
               className={cn(
                 "flex flex-col items-start gap-2 rounded-[14px] p-3.5 text-left text-ink",
-                m.start === s.value ? "border-[1.5px] border-accent bg-accent-soft" : "border border-line bg-surface hover:bg-surface2",
+                m.start === s.value
+                  ? "border-[1.5px] border-accent bg-accent-soft"
+                  : "border border-line bg-surface hover:bg-surface2",
               )}
             >
-              <Icon name={s.icon} size={20} className={m.start === s.value ? "text-accent-ink" : "text-ink2"} />
+              <Icon
+                name={s.icon}
+                size={20}
+                className={m.start === s.value ? "text-accent-ink" : "text-ink2"}
+              />
               <span className="text-sm font-semibold">{t(`newApartment.${s.title}`)}</span>
               <span className="text-xs leading-[1.35] text-muted">{t(`newApartment.${s.body}`)}</span>
             </button>

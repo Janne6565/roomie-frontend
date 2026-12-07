@@ -23,13 +23,19 @@ describe("traceLineAt", () => {
   });
 
   it("stops at a doorway gap wider than the tolerance", () => {
-    const luma = canvas(300, 100, [[10, 40, 100, 44], [160, 40, 290, 44]]);
+    const luma = canvas(300, 100, [
+      [10, 40, 100, 44],
+      [160, 40, 290, 44],
+    ]);
     const line = traceLineAt(luma, { x: 50, y: 42 });
     expect(Math.max(line?.a.x ?? 0, line?.b.x ?? 0)).toBeLessThan(110);
   });
 
   it("follows a vertical wall through a T junction", () => {
-    const luma = canvas(100, 200, [[40, 10, 44, 190], [44, 100, 95, 104]]);
+    const luma = canvas(100, 200, [
+      [40, 10, 44, 190],
+      [44, 100, 95, 104],
+    ]);
     const line = traceLineAt(luma, { x: 42, y: 50 });
     const ys = [line?.a.y ?? 0, line?.b.y ?? 0].sort((m, n) => m - n);
     expect(ys[0]).toBeLessThan(15);

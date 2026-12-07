@@ -21,7 +21,12 @@ export function useUnderlayImage(apartmentId: string | null): UnderlayImage {
 
   useEffect(() => {
     if (!record) {
-      setState({ url: null, luma: null, traceScale: 1, missing: record === undefined && apartmentId !== null });
+      setState({
+        url: null,
+        luma: null,
+        traceScale: 1,
+        missing: record === undefined && apartmentId !== null,
+      });
       return;
     }
     const url = URL.createObjectURL(record.blob);

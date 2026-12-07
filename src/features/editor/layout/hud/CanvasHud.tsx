@@ -8,7 +8,13 @@ import { TraceSteps } from "./TraceSteps";
 import { WallToolbar } from "./WallToolbar";
 
 /** Everything that floats over the Layout canvas, by tool. */
-export function CanvasHud({ wall, image }: { readonly wall: ReturnType<typeof useWallTool>; readonly image: UnderlayImage }) {
+export function CanvasHud({
+  wall,
+  image,
+}: {
+  readonly wall: ReturnType<typeof useWallTool>;
+  readonly image: UnderlayImage;
+}) {
   const tool = useAppSelector((s) => s.editor.layoutTool);
   const selection = useAppSelector((s) => s.editor.selection);
   const plan = useAppSelector((s) => s.editor.plan);

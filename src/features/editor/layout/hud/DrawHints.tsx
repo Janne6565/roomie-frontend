@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
+import { cn } from "@/lib/utils";
 import { snappingChanged } from "@/store/editorSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { cn } from "@/lib/utils";
 import type { useWallTool } from "../tools/useWallTool";
 
 /** Snap chips top left, keyboard hints bottom centre, and the typed-length field after Tab. */
@@ -26,7 +26,10 @@ export function DrawHints({ wall }: { readonly wall: ReturnType<typeof useWallTo
             type="button"
             aria-pressed={snapping[c.key]}
             onClick={() => dispatch(snappingChanged({ [c.key]: !snapping[c.key] }))}
-            className={cn("flex h-[26px] items-center rounded-lg px-2.5", snapping[c.key] ? "bg-accent-soft font-semibold text-accent-ink" : "bg-sunken text-muted")}
+            className={cn(
+              "flex h-[26px] items-center rounded-lg px-2.5",
+              snapping[c.key] ? "bg-accent-soft font-semibold text-accent-ink" : "bg-sunken text-muted",
+            )}
           >
             {c.label}
           </button>

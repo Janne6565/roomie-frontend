@@ -10,18 +10,23 @@ interface FormFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   readonly unit?: string;
 }
 
-const box = "flex h-11 items-center rounded-xl border bg-surface transition-shadow focus-within:border-accent focus-within:shadow-[0_0_0_4px_var(--accent-soft)]";
+const box =
+  "flex h-11 items-center rounded-xl border bg-surface transition-shadow focus-within:border-accent focus-within:shadow-[0_0_0_4px_var(--accent-soft)]";
 
 export function FormField({ label, aside, error, unit, className, ...input }: FormFieldProps) {
   const id = useId();
   const errorId = `${id}-error`;
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <span className={cn("flex justify-between text-[13px] font-semibold", error ? "text-danger" : "text-ink2")}>
+      <span
+        className={cn("flex justify-between text-[13px] font-semibold", error ? "text-danger" : "text-ink2")}
+      >
         <label htmlFor={id}>{label}</label>
         {aside}
       </span>
-      <span className={cn(box, error ? "border-[1.5px] border-danger" : "border-line2", unit && "bg-surface2")}>
+      <span
+        className={cn(box, error ? "border-[1.5px] border-danger" : "border-line2", unit && "bg-surface2")}
+      >
         <input
           id={id}
           aria-invalid={error ? true : undefined}

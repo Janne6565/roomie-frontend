@@ -38,10 +38,26 @@ export function LayoutOverlay(p: LayoutOverlayProps) {
     <>
       <RoomLabels rooms={p.rooms} view={p.view} />
       <WallDimensions walls={walls} rooms={p.rooms} view={p.view} units={p.units} skip={selectedWall} />
-      <SelectionOverlay plan={p.plan} selection={p.selection} hover={p.tool === "select" ? p.select.hover : null} view={p.view} units={p.units} />
-      {p.tool === "wall" && <WallDraftOverlay draft={p.wall.draft} cursor={p.wall.cursor} view={p.view} thickness={p.thickness} units={p.units} />}
+      <SelectionOverlay
+        plan={p.plan}
+        selection={p.selection}
+        hover={p.tool === "select" ? p.select.hover : null}
+        view={p.view}
+        units={p.units}
+      />
+      {p.tool === "wall" && (
+        <WallDraftOverlay
+          draft={p.wall.draft}
+          cursor={p.wall.cursor}
+          view={p.view}
+          thickness={p.thickness}
+          units={p.units}
+        />
+      )}
       {p.tool === "room" && <RectOverlay rect={p.room.rect} view={p.view} units={p.units} />}
-      {(p.tool === "door" || p.tool === "window" || p.tool === "opening") && <OpeningPreviewOverlay plan={p.plan} preview={p.opening.preview} kind={p.openingKind} view={p.view} />}
+      {(p.tool === "door" || p.tool === "window" || p.tool === "opening") && (
+        <OpeningPreviewOverlay plan={p.plan} preview={p.opening.preview} kind={p.openingKind} view={p.view} />
+      )}
       {p.tool === "measure" && <MeasureOverlay line={p.measure.line} view={p.view} units={p.units} />}
       {p.tool === "image" && <ScaleOverlay view={p.view} units={p.units} />}
     </>

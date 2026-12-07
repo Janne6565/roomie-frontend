@@ -3,7 +3,13 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/Icon";
 
 /** The header search; ⌘K / Ctrl+K focuses it from anywhere on the page. */
-export function SearchBox({ value, onChange }: { readonly value: string; readonly onChange: (value: string) => void }) {
+export function SearchBox({
+  value,
+  onChange,
+}: {
+  readonly value: string;
+  readonly onChange: (value: string) => void;
+}) {
   const { t } = useTranslation();
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {

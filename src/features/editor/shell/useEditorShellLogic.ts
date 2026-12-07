@@ -68,7 +68,8 @@ export function useEditorShellLogic() {
         dispatch(redone());
       } else if (!mod && !e.altKey && ["1", "2", "3"].includes(e.key)) {
         const to = e.key === "1" ? "layout" : e.key === "2" ? "furnish" : "walk";
-        if (!path.endsWith(`/${to}`)) void navigate({ to: `/apartments/$apartmentId/${to}`, params: { apartmentId } });
+        if (!path.endsWith(`/${to}`))
+          void navigate({ to: `/apartments/$apartmentId/${to}`, params: { apartmentId } });
       }
     };
     globalThis.addEventListener("keydown", onKey);

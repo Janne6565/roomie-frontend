@@ -16,7 +16,11 @@ export function WallPanel({ wallId }: { readonly wallId: string }) {
   const { t } = useTranslation();
   const { plan, units, edit, select } = usePlanEdit();
   const apartmentId = useAppSelector((s) => s.editor.apartmentId);
-  const roomHeight = useLiveQuery(async () => (apartmentId ? (await db.apartments.get(apartmentId))?.roomHeight : 2.5), [apartmentId]) ?? 2.5;
+  const roomHeight =
+    useLiveQuery(
+      async () => (apartmentId ? (await db.apartments.get(apartmentId))?.roomHeight : 2.5),
+      [apartmentId],
+    ) ?? 2.5;
   const wall = plan.walls.find((w) => w.id === wallId);
   const corners = cornerMap(plan);
   const a = wall && corners.get(wall.a);
@@ -35,7 +39,11 @@ export function WallPanel({ wallId }: { readonly wallId: string }) {
   };
 
   return (
-    <Panel label={t("layout.panel.label")} title={arc ? t("layout.wall.bay") : t("layout.wall.straight")} sub={formatLength(wallLength(a, b, wall.bulge), units)}>
+    <Panel
+      label={t("layout.panel.label")}
+      title={arc ? t("layout.wall.bay") : t("layout.wall.straight")}
+      sub={formatLength(wallLength(a, b, wall.bulge), units)}
+    >
       <PanelSection title={t("layout.wall.shape")}>
         <Segmented
           label={t("layout.wall.shape")}
@@ -57,13 +65,35 @@ export function WallPanel({ wallId }: { readonly wallId: string }) {
         />
         {arc && (
           <>
-            <PropertyNumber label={t("layout.wall.radius")} value={f.show(arc.r)} unit={f.unit} decimals={f.decimals} min={f.show(chord / 2)} onCommit={(v) => setRadius(f.read(v))} />
-            <PropertyNumber label={t("layout.wall.sweep")} value={Math.abs((arc.sweep * 180) / Math.PI)} unit="°" decimals={0} onCommit={() => undefined} disabled />
+            <PropertyNumber
+              label={t("layout.wall.radius")}
+              value={f.show(arc.r)}
+              unit={f.unit}
+              decimals={f.decimals}
+              min={f.show(chord / 2)}
+              onCommit={(v) => setRadius(f.read(v))}
+            />
+            <PropertyNumber
+              label={t("layout.wall.sweep")}
+              value={Math.abs((arc.sweep * 180) / Math.PI)}
+              unit="°"
+              decimals={0}
+              onCommit={() => undefined}
+              disabled
+            />
           </>
         )}
       </PanelSection>
       <PanelSection title={t("layout.wall.build")}>
-        <PropertyNumber label={t("layout.wall.thickness")} value={f.show(wall.thickness)} unit={f.unit} decimals={f.decimals} min={f.show(0.05)} max={f.show(1)} onCommit={(v) => update({ thickness: f.read(v) })} />
+        <PropertyNumber
+          label={t("layout.wall.thickness")}
+          value={f.show(wall.thickness)}
+          unit={f.unit}
+          decimals={f.decimals}
+          min={f.show(0.05)}
+          max={f.show(1)}
+          onCommit={(v) => update({ thickness: f.read(v) })}
+        />
         <PropertyNumber
           label={t("layout.wall.height")}
           value={f.show(wall.height ?? roomHeight)}
@@ -74,21 +104,38 @@ export function WallPanel({ wallId }: { readonly wallId: string }) {
           max={f.show(10)}
           onCommit={(v) => update({ height: f.read(v) })}
         />
-        <Switch label={t("layout.wall.useRoomHeight")} checked={wall.height === null} onChange={(on) => update({ height: on ? null : roomHeight })} />
-        <Switch label={t("layout.wall.exterior")} checked={wall.exterior} onChange={(exterior) => update({ exterior })} />
+        <Switch
+          label={t("layout.wall.useRoomHeight")}
+          checked={wall.height === null}
+          onChange={(on) => update({ height: on ? null : roomHeight })}
+        />
+        <Switch
+          label={t("layout.wall.exterior")}
+          checked={wall.exterior}
+          onChange={(exterior) => update({ exterior })}
+        />
       </PanelSection>
       {openings.length > 0 && (
         <PanelSection title={t("layout.wall.openings")}>
           {openings.map((o) => (
             <div key={o.id} className="flex items-center gap-2.5 rounded-xl border border-line px-2.5 py-2">
               <Icon name={o.kind} size={18} className="text-ink2" />
-              <button type="button" className="flex flex-1 flex-col text-left" onClick={() => select({ kind: "opening", id: o.id })}>
+              <button
+                type="button"
+                className="flex flex-1 flex-col text-left"
+                onClick={() => select({ kind: "opening", id: o.id })}
+              >
                 <span className="text-[13px] font-semibold">{t(`layout.opening.${o.kind}`)}</span>
                 <span className="font-mono text-[11px] text-muted">
                   {formatLength(o.width, units)} × {formatLength(o.height, units)}
                 </span>
               </button>
-              <button type="button" aria-label={t("common.delete")} className="text-muted hover:text-danger" onClick={() => edit(deleteOpening(plan, o.id))}>
+              <button
+                type="button"
+                aria-label={t("common.delete")}
+                className="text-muted hover:text-danger"
+                onClick={() => edit(deleteOpening(plan, o.id))}
+              >
                 <Icon name="x" size={16} />
               </button>
             </div>

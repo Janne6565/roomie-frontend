@@ -38,7 +38,12 @@ export function ApartmentCard({ apartment, signedIn, syncing, onDelete, onToggle
         />
       </div>
       <div className="pointer-events-none flex items-center gap-3 px-4 pt-4 pb-1.5">
-        <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl", synced ? "bg-accent-soft text-accent-ink" : "bg-sunken text-ink2")}>
+        <span
+          className={cn(
+            "flex size-10 shrink-0 items-center justify-center rounded-xl",
+            synced ? "bg-accent-soft text-accent-ink" : "bg-sunken text-ink2",
+          )}
+        >
           <Icon name={apartmentIcon(apartment.icon)} size={20} />
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -48,7 +53,12 @@ export function ApartmentCard({ apartment, signedIn, syncing, onDelete, onToggle
           </span>
         </span>
         <span className="pointer-events-auto relative z-10">
-          <CardMenu apartment={apartment} signedIn={signedIn} onDelete={onDelete} onToggleSync={onToggleSync} />
+          <CardMenu
+            apartment={apartment}
+            signedIn={signedIn}
+            onDelete={onDelete}
+            onToggleSync={onToggleSync}
+          />
         </span>
       </div>
       <div className="pointer-events-none flex items-center justify-between pt-1.5 pr-4 pb-3.5 pl-[68px] text-[13px] text-muted">

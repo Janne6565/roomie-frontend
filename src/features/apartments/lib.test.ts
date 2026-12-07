@@ -3,7 +3,13 @@ import { EMPTY_PLAN } from "@/domain/types";
 import type { LocalApartment } from "@/local/db";
 import { filterApartments } from "./lib";
 
-const apartment = (id: string, name: string, syncEnabled: boolean, updatedAt: number, deleted = false): LocalApartment => ({
+const apartment = (
+  id: string,
+  name: string,
+  syncEnabled: boolean,
+  updatedAt: number,
+  deleted = false,
+): LocalApartment => ({
   id,
   name,
   icon: "house",
@@ -21,7 +27,11 @@ const apartment = (id: string, name: string, syncEnabled: boolean, updatedAt: nu
 });
 
 describe("filterApartments", () => {
-  const list = [apartment("a", "Kastanienallee", true, 3), apartment("b", "Studio", false, 5), apartment("c", "Gone", false, 9, true)];
+  const list = [
+    apartment("a", "Kastanienallee", true, 3),
+    apartment("b", "Studio", false, 5),
+    apartment("c", "Gone", false, 9, true),
+  ];
 
   it("hides tombstones and sorts by last edit", () => {
     expect(filterApartments(list, "all", "").map((a) => a.id)).toEqual(["b", "a"]);

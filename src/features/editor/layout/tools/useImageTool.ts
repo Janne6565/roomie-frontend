@@ -23,7 +23,11 @@ export function useImageTool(ctx: ToolContext): ToolBehaviour {
       onMove: (e) => {
         const d = drag.current;
         if (!d) return;
-        const moved = { ...d.origin, x: d.origin.x + e.point.x - d.start.x, y: d.origin.y + e.point.y - d.start.y };
+        const moved = {
+          ...d.origin,
+          x: d.origin.x + e.point.x - d.start.x,
+          y: d.origin.y + e.point.y - d.start.y,
+        };
         ctx.edit({ ...ctx.plan, underlay: moved }, d.moved ? "replace" : "push");
         d.moved = true;
       },

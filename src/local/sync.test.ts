@@ -45,7 +45,13 @@ describe("syncOnce", () => {
   });
 
   it("pushes a new synced apartment and leaves local-only ones alone", async () => {
-    const synced = await createApartment({ name: "A", icon: "house", roomHeight: 2.5, syncEnabled: true, ownerId: USER });
+    const synced = await createApartment({
+      name: "A",
+      icon: "house",
+      roomHeight: 2.5,
+      syncEnabled: true,
+      ownerId: USER,
+    });
     await createApartment({ name: "B", icon: "house", roomHeight: 2.5, syncEnabled: false, ownerId: null });
     vi.mocked(api.saveApartment).mockResolvedValue(serverCopy(synced.id, 1, Date.now(), "A"));
 
@@ -60,7 +66,13 @@ describe("syncOnce", () => {
   });
 
   it("takes the server copy when the other device edited later", async () => {
-    const local = await createApartment({ name: "Mine", icon: "house", roomHeight: 2.5, syncEnabled: true, ownerId: USER });
+    const local = await createApartment({
+      name: "Mine",
+      icon: "house",
+      roomHeight: 2.5,
+      syncEnabled: true,
+      ownerId: USER,
+    });
     await db.apartments.update(local.id, { revision: 1, updatedAt: 1_000 });
     vi.mocked(api.saveApartment).mockRejectedValueOnce(conflict());
     vi.mocked(api.getApartment).mockResolvedValue(serverCopy(local.id, 2, 5_000, "Theirs"));
@@ -73,7 +85,13 @@ describe("syncOnce", () => {
   });
 
   it("overwrites the server when this device edited later", async () => {
-    const local = await createApartment({ name: "Mine", icon: "house", roomHeight: 2.5, syncEnabled: true, ownerId: USER });
+    const local = await createApartment({
+      name: "Mine",
+      icon: "house",
+      roomHeight: 2.5,
+      syncEnabled: true,
+      ownerId: USER,
+    });
     await db.apartments.update(local.id, { revision: 1, updatedAt: 9_000 });
     vi.mocked(api.saveApartment)
       .mockRejectedValueOnce(conflict())
@@ -97,7 +115,13 @@ describe("syncOnce", () => {
   });
 
   it("keeps an edit made while the push was in flight dirty", async () => {
-    const local = await createApartment({ name: "A", icon: "house", roomHeight: 2.5, syncEnabled: true, ownerId: USER });
+    const local = await createApartment({
+      name: "A",
+      icon: "house",
+      roomHeight: 2.5,
+      syncEnabled: true,
+      ownerId: USER,
+    });
     vi.mocked(api.saveApartment).mockImplementation(async () => {
       await savePlan(local.id, { ...EMPTY_PLAN, defaultFloor: "walnut" });
       return serverCopy(local.id, 1, Date.now());
@@ -109,7 +133,13 @@ describe("syncOnce", () => {
   });
 
   it("does not push another account's apartment", async () => {
-    await createApartment({ name: "A", icon: "house", roomHeight: 2.5, syncEnabled: true, ownerId: "someone-else" });
+    await createApartment({
+      name: "A",
+      icon: "house",
+      roomHeight: 2.5,
+      syncEnabled: true,
+      ownerId: "someone-else",
+    });
     await syncOnce(USER);
     expect(api.saveApartment).not.toHaveBeenCalled();
   });

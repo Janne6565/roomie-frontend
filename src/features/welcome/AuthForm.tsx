@@ -35,7 +35,11 @@ export function AuthForm() {
         onChange={(e) => f.setPassword(e.target.value)}
         aside={
           !register && (
-            <button type="button" className="font-medium text-accent-ink hover:underline" onClick={f.toggleForgot}>
+            <button
+              type="button"
+              className="font-medium text-accent-ink hover:underline"
+              onClick={f.toggleForgot}
+            >
               {t("welcome.forgot")}
             </button>
           )
@@ -52,7 +56,11 @@ export function AuthForm() {
       </Button>
       <span className="text-center text-[13px] text-muted">
         {register ? t("welcome.haveAccount") : t("welcome.newHere")}{" "}
-        <button type="button" className="font-semibold text-accent-ink hover:underline" onClick={f.toggleMode}>
+        <button
+          type="button"
+          className="font-semibold text-accent-ink hover:underline"
+          onClick={f.toggleMode}
+        >
           {register ? t("welcome.signInLink") : t("welcome.createAccountLink")}
         </button>
       </span>

@@ -13,7 +13,12 @@ function plan(corners: [string, number, number][], walls: Wall[]): Plan {
 describe("detectRooms", () => {
   it("finds one room in a closed rectangle and ignores the outside", () => {
     const p = plan(
-      [["a", 0, 0], ["b", 4, 0], ["c", 4, 3], ["d", 0, 3]],
+      [
+        ["a", 0, 0],
+        ["b", 4, 0],
+        ["c", 4, 3],
+        ["d", 0, 3],
+      ],
       [wall("1", "a", "b"), wall("2", "b", "c"), wall("3", "c", "d"), wall("4", "d", "a")],
     );
     const rooms = detectRooms(p);
@@ -23,7 +28,14 @@ describe("detectRooms", () => {
 
   it("splits a rectangle by an inner wall into two rooms", () => {
     const p = plan(
-      [["a", 0, 0], ["m", 2, 0], ["b", 4, 0], ["c", 4, 3], ["n", 2, 3], ["d", 0, 3]],
+      [
+        ["a", 0, 0],
+        ["m", 2, 0],
+        ["b", 4, 0],
+        ["c", 4, 3],
+        ["n", 2, 3],
+        ["d", 0, 3],
+      ],
       [
         wall("1", "a", "m"),
         wall("2", "m", "b"),
@@ -40,28 +52,52 @@ describe("detectRooms", () => {
   });
 
   it("finds nothing in an open chain", () => {
-    const p = plan([["a", 0, 0], ["b", 4, 0], ["c", 4, 3]], [wall("1", "a", "b"), wall("2", "b", "c")]);
+    const p = plan(
+      [
+        ["a", 0, 0],
+        ["b", 4, 0],
+        ["c", 4, 3],
+      ],
+      [wall("1", "a", "b"), wall("2", "b", "c")],
+    );
     expect(detectRooms(p)).toHaveLength(0);
   });
 
   it("counts the bay of a curved wall", () => {
     const straight = plan(
-      [["a", 0, 0], ["b", 4, 0], ["c", 4, 4], ["d", 0, 4]],
+      [
+        ["a", 0, 0],
+        ["b", 4, 0],
+        ["c", 4, 4],
+        ["d", 0, 4],
+      ],
       [wall("1", "a", "b"), wall("2", "b", "c"), wall("3", "c", "d"), wall("4", "d", "a")],
     );
     // A semicircle bulging outwards (up, above y=0) adds half a circle of radius 2.
     const bay = { ...straight, walls: [wall("1", "a", "b", -2), ...straight.walls.slice(1)] };
     const outward = detectRooms(bay)[0]?.area ?? 0;
-    const inward = detectRooms({ ...straight, walls: [wall("1", "a", "b", 2), ...straight.walls.slice(1)] })[0]
-      ?.area ?? 0;
+    const inward =
+      detectRooms({ ...straight, walls: [wall("1", "a", "b", 2), ...straight.walls.slice(1)] })[0]?.area ?? 0;
     expect(Math.max(outward, inward)).toBeCloseTo(16 + Math.PI * 2, 1);
     expect(Math.min(outward, inward)).toBeCloseTo(16 - Math.PI * 2, 1);
   });
 
   it("keeps a dangling wall inside a room from breaking it", () => {
     const p = plan(
-      [["a", 0, 0], ["b", 4, 0], ["c", 4, 3], ["d", 0, 3], ["e", 2, 1]],
-      [wall("1", "a", "b"), wall("2", "b", "c"), wall("3", "c", "d"), wall("4", "d", "a"), wall("5", "b", "e")],
+      [
+        ["a", 0, 0],
+        ["b", 4, 0],
+        ["c", 4, 3],
+        ["d", 0, 3],
+        ["e", 2, 1],
+      ],
+      [
+        wall("1", "a", "b"),
+        wall("2", "b", "c"),
+        wall("3", "c", "d"),
+        wall("4", "d", "a"),
+        wall("5", "b", "e"),
+      ],
     );
     const rooms = detectRooms(p);
     expect(rooms).toHaveLength(1);

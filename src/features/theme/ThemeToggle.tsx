@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { IconButton } from "@/components/Button";
-import { themeChanged } from "@/store/uiSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { themeChanged } from "@/store/uiSlice";
 import { resolvedTheme } from "./ThemeSync";
 
 export function ThemeToggle() {

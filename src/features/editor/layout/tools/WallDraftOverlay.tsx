@@ -19,7 +19,17 @@ export function WallDraftOverlay({ draft, cursor, view, thickness, units }: Wall
   if (!draft) {
     if (!cursor) return null;
     const p = toScreen(view, cursor.point);
-    return <circle cx={p.x} cy={p.y} r={cursor.kind === "corner" || cursor.kind === "wall" ? 8 : 5} fill="var(--surface)" stroke="var(--accent)" strokeWidth={2.5} pointerEvents="none" />;
+    return (
+      <circle
+        cx={p.x}
+        cy={p.y}
+        r={cursor.kind === "corner" || cursor.kind === "wall" ? 8 : 5}
+        fill="var(--surface)"
+        stroke="var(--accent)"
+        strokeWidth={2.5}
+        pointerEvents="none"
+      />
+    );
   }
   const from = toScreen(view, draft.from.point);
   const preview = draft.preview;
@@ -38,7 +48,9 @@ export function WallDraftOverlay({ draft, cursor, view, thickness, units }: Wall
             strokeWidth={Math.max(2, thickness * view.zoom)}
             strokeLinecap="square"
           />
-          {preview.kind === "angle" && <Guide view={view} from={draft.from.point} angle={preview.angle ?? 0} />}
+          {preview.kind === "angle" && (
+            <Guide view={view} from={draft.from.point} angle={preview.angle ?? 0} />
+          )}
           <circle
             cx={toScreen(view, preview.point).x}
             cy={toScreen(view, preview.point).y}
@@ -59,10 +71,29 @@ export function WallDraftOverlay({ draft, cursor, view, thickness, units }: Wall
   );
 }
 
-function Guide({ view, from, angle }: { readonly view: View; readonly from: { x: number; y: number }; readonly angle: number }) {
+function Guide({
+  view,
+  from,
+  angle,
+}: {
+  readonly view: View;
+  readonly from: { x: number; y: number };
+  readonly angle: number;
+}) {
   const r = (angle * Math.PI) / 180;
   const far = 4000 / view.zoom;
   const a = toScreen(view, { x: from.x - Math.cos(r) * far, y: from.y - Math.sin(r) * far });
   const b = toScreen(view, { x: from.x + Math.cos(r) * far, y: from.y + Math.sin(r) * far });
-  return <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--accent)" strokeWidth={1.2} strokeDasharray="4 6" opacity={0.7} />;
+  return (
+    <line
+      x1={a.x}
+      y1={a.y}
+      x2={b.x}
+      y2={b.y}
+      stroke="var(--accent)"
+      strokeWidth={1.2}
+      strokeDasharray="4 6"
+      opacity={0.7}
+    />
+  );
 }

@@ -18,9 +18,21 @@ interface SegmentedProps<T extends string> {
 }
 
 /** Radio group drawn as the design's sunken pill with a raised current segment. */
-export function Segmented<T extends string>({ options, value, onChange, label, mono, size = "md", className }: SegmentedProps<T>) {
+export function Segmented<T extends string>({
+  options,
+  value,
+  onChange,
+  label,
+  mono,
+  size = "md",
+  className,
+}: SegmentedProps<T>) {
   return (
-    <div role="radiogroup" aria-label={label} className={cn("flex rounded-[11px] bg-sunken p-[3px]", className)}>
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className={cn("flex rounded-[11px] bg-sunken p-[3px]", className)}
+    >
       {options.map((option) => {
         const on = option.value === value;
         return (

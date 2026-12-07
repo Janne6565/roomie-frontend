@@ -33,5 +33,14 @@ export function useTopBarLogic(apartment: LocalApartment) {
     statusIcon = "cloudCheck";
   }
 
-  return { mode, area, canUndo, canRedo, undo: () => dispatch(undone()), redo: () => dispatch(redone()), status, statusIcon };
+  return {
+    mode,
+    area,
+    canUndo,
+    canRedo,
+    undo: () => dispatch(undone()),
+    redo: () => dispatch(redone()),
+    status,
+    statusIcon,
+  };
 }

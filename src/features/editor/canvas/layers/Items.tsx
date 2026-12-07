@@ -6,7 +6,15 @@ const NORMAL = { fill: "var(--furn)", line: "var(--furn-line)", inner: "var(--su
 const SELECTED = { fill: "var(--accent-soft)", line: "var(--accent)", inner: "var(--accent-soft)" };
 
 /** Rugs first so everything else stands on them. */
-export function Items({ items, selectedId, dim = false }: { readonly items: readonly Item[]; readonly selectedId?: string | null; readonly dim?: boolean }) {
+export function Items({
+  items,
+  selectedId,
+  dim = false,
+}: {
+  readonly items: readonly Item[];
+  readonly selectedId?: string | null;
+  readonly dim?: boolean;
+}) {
   const ordered = [...items].sort((a, b) => Number(isFlatItem(b)) - Number(isFlatItem(a)));
   return (
     <g opacity={dim ? 0.35 : 1}>

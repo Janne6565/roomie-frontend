@@ -14,7 +14,16 @@ interface ModalProps {
   readonly width?: number;
 }
 
-export function Modal({ open, onOpenChange, title, description, closeLabel, children, footer, width = 560 }: ModalProps) {
+export function Modal({
+  open,
+  onOpenChange,
+  title,
+  description,
+  closeLabel,
+  children,
+  footer,
+  width = 560,
+}: ModalProps) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>

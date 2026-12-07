@@ -24,9 +24,20 @@ export function CardMenu({ apartment, signedIn, onDelete, onToggleSync }: CardMe
           <IconButton icon="more" label={t("apartments.actions", { name: apartment.name })} />
         </Menu.Trigger>
         <Menu.Portal>
-          <Menu.Content align="end" sideOffset={6} className="z-50 min-w-[230px] rounded-[14px] border border-line bg-surface p-1.5 text-[13px] text-ink shadow-pop">
-            <Item icon={apartment.syncEnabled ? "device" : "cloud"} onSelect={() => void onToggleSync(apartment)}>
-              {apartment.syncEnabled ? t("apartments.stopSync") : signedIn ? t("apartments.startSync") : t("account.signIn")}
+          <Menu.Content
+            align="end"
+            sideOffset={6}
+            className="z-50 min-w-[230px] rounded-[14px] border border-line bg-surface p-1.5 text-[13px] text-ink shadow-pop"
+          >
+            <Item
+              icon={apartment.syncEnabled ? "device" : "cloud"}
+              onSelect={() => void onToggleSync(apartment)}
+            >
+              {apartment.syncEnabled
+                ? t("apartments.stopSync")
+                : signedIn
+                  ? t("apartments.startSync")
+                  : t("account.signIn")}
             </Item>
             <Item icon="trash" danger onSelect={() => setConfirming(true)}>
               {t("common.delete")}
@@ -68,7 +79,17 @@ export function CardMenu({ apartment, signedIn, onDelete, onToggleSync }: CardMe
   );
 }
 
-function Item({ icon, danger, onSelect, children }: { readonly icon: IconName; readonly danger?: boolean; readonly onSelect: () => void; readonly children: string }) {
+function Item({
+  icon,
+  danger,
+  onSelect,
+  children,
+}: {
+  readonly icon: IconName;
+  readonly danger?: boolean;
+  readonly onSelect: () => void;
+  readonly children: string;
+}) {
   return (
     <Menu.Item
       onSelect={onSelect}

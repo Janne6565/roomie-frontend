@@ -87,7 +87,8 @@ export function solveForArea(plan: Plan, targetArea: number): AreaSolution | nul
 
 function scaleAbout(positions: Map<string, Point>, factor: number): void {
   const c = centre([...positions.values()]);
-  for (const [id, p] of positions) positions.set(id, { x: c.x + (p.x - c.x) * factor, y: c.y + (p.y - c.y) * factor });
+  for (const [id, p] of positions)
+    positions.set(id, { x: c.x + (p.x - c.x) * factor, y: c.y + (p.y - c.y) * factor });
 }
 
 /** Rotates every wall back onto its sketched direction, moving both ends by half the error. */

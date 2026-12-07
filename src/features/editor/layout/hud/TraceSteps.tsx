@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/Icon";
+import { cn } from "@/lib/utils";
 import { layoutToolChosen } from "@/store/editorSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { cn } from "@/lib/utils";
 import { useLayoutUi } from "../layoutUi";
 import type { UnderlayImage } from "../useUnderlayImage";
 
@@ -19,7 +19,10 @@ export function TraceSteps({ image }: { readonly image: UnderlayImage }) {
         type="button"
         onClick={onClick}
         aria-current={current ? "step" : undefined}
-        className={cn("flex h-8 items-center gap-1.5 rounded-[9px] px-2.5", current ? "bg-accent-soft font-semibold text-accent-ink" : "text-muted hover:bg-sunken")}
+        className={cn(
+          "flex h-8 items-center gap-1.5 rounded-[9px] px-2.5",
+          current ? "bg-accent-soft font-semibold text-accent-ink" : "text-muted hover:bg-sunken",
+        )}
       >
         {done && !current && <Icon name="check" size={15} />}
         {label}
@@ -29,15 +32,28 @@ export function TraceSteps({ image }: { readonly image: UnderlayImage }) {
   );
   return (
     <>
-      <ol aria-label={t("layout.trace.steps")} className="absolute top-3.5 left-1/2 m-0 flex -translate-x-1/2 list-none items-center gap-1.5 rounded-[14px] bg-surface p-1.5 text-[13px] whitespace-nowrap shadow-pop">
+      <ol
+        aria-label={t("layout.trace.steps")}
+        className="absolute top-3.5 left-1/2 m-0 flex -translate-x-1/2 list-none items-center gap-1.5 rounded-[14px] bg-surface p-1.5 text-[13px] whitespace-nowrap shadow-pop"
+      >
         {step(true, false, t("layout.trace.import"), ui.pickImage)}
         {step(scaled, tool === "image", t("layout.trace.scale"), () => {
           dispatch(layoutToolChosen("image"));
           ui.setScale({ picking: true, a: null, b: null });
         })}
-        {step(ui.trace.traced > 0, tool === "trace", t("layout.trace.trace"), () => dispatch(layoutToolChosen("trace")), ui.trace.traced > 0 ? String(ui.trace.traced) : undefined)}
+        {step(
+          ui.trace.traced > 0,
+          tool === "trace",
+          t("layout.trace.trace"),
+          () => dispatch(layoutToolChosen("trace")),
+          ui.trace.traced > 0 ? String(ui.trace.traced) : undefined,
+        )}
         <li>
-          <button type="button" onClick={() => dispatch(layoutToolChosen("select"))} className="h-8 rounded-[9px] bg-ink px-3 text-[13px] font-semibold text-surface">
+          <button
+            type="button"
+            onClick={() => dispatch(layoutToolChosen("select"))}
+            className="h-8 rounded-[9px] bg-ink px-3 text-[13px] font-semibold text-surface"
+          >
             {t("common.done")}
           </button>
         </li>
@@ -48,10 +64,14 @@ export function TraceSteps({ image }: { readonly image: UnderlayImage }) {
         </div>
       )}
       {tool === "trace" && !image.luma && image.url && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-xl bg-surface px-3.5 py-2 text-[13px] text-muted shadow-card">{t("layout.trace.preparing")}</div>
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-xl bg-surface px-3.5 py-2 text-[13px] text-muted shadow-card">
+          {t("layout.trace.preparing")}
+        </div>
       )}
       {image.missing && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-xl bg-surface px-3.5 py-2 text-[13px] text-muted shadow-card">{t("layout.trace.otherDevice")}</div>
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-xl bg-surface px-3.5 py-2 text-[13px] text-muted shadow-card">
+          {t("layout.trace.otherDevice")}
+        </div>
       )}
     </>
   );

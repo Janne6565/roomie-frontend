@@ -22,11 +22,19 @@ export function WallToolbar({ wallId }: { readonly wallId: string }) {
         {curved ? t("layout.wall.bay") : t("layout.wall.straight")}
       </span>
       {curved ? (
-        <button type="button" className={`${button} bg-sunken text-ink`} onClick={() => edit(updateWall(plan, wallId, { bulge: 0 }))}>
+        <button
+          type="button"
+          className={`${button} bg-sunken text-ink`}
+          onClick={() => edit(updateWall(plan, wallId, { bulge: 0 }))}
+        >
           {t("layout.wall.straighten")}
         </button>
       ) : (
-        <button type="button" className={button} onClick={() => edit(updateWall(plan, wallId, { bulge: 0.5 }))}>
+        <button
+          type="button"
+          className={button}
+          onClick={() => edit(updateWall(plan, wallId, { bulge: 0.5 }))}
+        >
           {t("layout.wall.curve")}
         </button>
       )}

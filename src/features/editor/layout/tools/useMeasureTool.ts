@@ -4,10 +4,14 @@ import type { Point } from "@/domain/types";
 import type { ToolBehaviour, ToolContext } from "./context";
 
 /** Drag to measure; the last measurement stays until the next drag or Esc. */
-export function useMeasureTool(ctx: Pick<ToolContext, "plan" | "snapping" | "tolerance">): ToolBehaviour & { line: { a: Point; b: Point } | null } {
+export function useMeasureTool(
+  ctx: Pick<ToolContext, "plan" | "snapping" | "tolerance">,
+): ToolBehaviour & { line: { a: Point; b: Point } | null } {
   const [line, setLine] = useState<{ a: Point; b: Point } | null>(null);
   const [active, setActive] = useState(false);
-  const snap = (p: Point, free: boolean) => snapPoint(ctx.plan, p, { ...ctx.snapping, grid: false, angle: false, tolerance: ctx.tolerance, free }).point;
+  const snap = (p: Point, free: boolean) =>
+    snapPoint(ctx.plan, p, { ...ctx.snapping, grid: false, angle: false, tolerance: ctx.tolerance, free })
+      .point;
   return {
     line,
     handlers: {

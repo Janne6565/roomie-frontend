@@ -21,7 +21,13 @@ export function ApartmentsPage() {
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div className="flex flex-col gap-1.5">
             <h1 className="m-0 text-[34px] font-bold tracking-[-0.02em]">{t("apartments.title")}</h1>
-            <p className="m-0 text-[15px] text-muted">{t("apartments.summary", { count: a.counts.total, local: a.counts.local, synced: a.counts.synced })}</p>
+            <p className="m-0 text-[15px] text-muted">
+              {t("apartments.summary", {
+                count: a.counts.total,
+                local: a.counts.local,
+                synced: a.counts.synced,
+              })}
+            </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
             <Segmented
@@ -46,14 +52,26 @@ export function ApartmentsPage() {
         {a.loaded && a.counts.total === 0 ? (
           <EmptyApartments onNew={a.openNew} />
         ) : (
-          <div className="grid gap-5" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))" }}>
+          <div
+            className="grid gap-5"
+            style={{ gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))" }}
+          >
             <NewCard onClick={() => a.openNew("blank")} />
             {a.visible.map((apartment) => (
-              <ApartmentCard key={apartment.id} apartment={apartment} signedIn={a.signedIn} syncing={a.syncing} onDelete={a.remove} onToggleSync={a.toggleSync} />
+              <ApartmentCard
+                key={apartment.id}
+                apartment={apartment}
+                signedIn={a.signedIn}
+                syncing={a.syncing}
+                onDelete={a.remove}
+                onToggleSync={a.toggleSync}
+              />
             ))}
           </div>
         )}
-        {a.query && a.visible.length === 0 && a.counts.total > 0 && <p className="m-0 text-sm text-muted">{t("apartments.noMatches", { query: a.query })}</p>}
+        {a.query && a.visible.length === 0 && a.counts.total > 0 && (
+          <p className="m-0 text-sm text-muted">{t("apartments.noMatches", { query: a.query })}</p>
+        )}
         <p className="m-0 flex items-center gap-2 text-[13px] text-muted">
           <Icon name="device" size={16} />
           {t("apartments.footer")}

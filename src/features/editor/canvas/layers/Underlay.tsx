@@ -1,13 +1,31 @@
 import type { Underlay as UnderlayPlacement } from "@/domain/types";
 
 /** The traced floor plan image, placed in plan metres. */
-export function Underlay({ underlay, url }: { readonly underlay: UnderlayPlacement; readonly url: string | null }) {
+export function Underlay({
+  underlay,
+  url,
+}: {
+  readonly underlay: UnderlayPlacement;
+  readonly url: string | null;
+}) {
   if (!url || !underlay.visible) return null;
   const width = underlay.pixelWidth * underlay.metresPerPixel;
   const height = underlay.pixelHeight * underlay.metresPerPixel;
   return (
-    <g transform={`translate(${underlay.x} ${underlay.y}) rotate(${underlay.rotation})`} opacity={underlay.opacity} pointerEvents="none">
-      <image href={url} x={0} y={0} width={width} height={height} preserveAspectRatio="none" style={{ imageRendering: "auto" }} />
+    <g
+      transform={`translate(${underlay.x} ${underlay.y}) rotate(${underlay.rotation})`}
+      opacity={underlay.opacity}
+      pointerEvents="none"
+    >
+      <image
+        href={url}
+        x={0}
+        y={0}
+        width={width}
+        height={height}
+        preserveAspectRatio="none"
+        style={{ imageRendering: "auto" }}
+      />
     </g>
   );
 }

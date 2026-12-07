@@ -14,7 +14,15 @@ export function readableAngle(degrees: number): number {
   return a;
 }
 
-export function RoomLabels({ rooms, view, showArea = true }: { readonly rooms: readonly Room[]; readonly view: View; readonly showArea?: boolean }) {
+export function RoomLabels({
+  rooms,
+  view,
+  showArea = true,
+}: {
+  readonly rooms: readonly Room[];
+  readonly view: View;
+  readonly showArea?: boolean;
+}) {
   if (view.zoom < 18) return null;
   return (
     <g pointerEvents="none">
@@ -22,11 +30,26 @@ export function RoomLabels({ rooms, view, showArea = true }: { readonly rooms: r
         const p = toScreen(view, room.label);
         return (
           <g key={room.key}>
-            <text x={p.x} y={p.y} textAnchor="middle" fontFamily="DM Sans Variable, sans-serif" fontSize={13} fontWeight={600} fill="var(--ink2)">
+            <text
+              x={p.x}
+              y={p.y}
+              textAnchor="middle"
+              fontFamily="DM Sans Variable, sans-serif"
+              fontSize={13}
+              fontWeight={600}
+              fill="var(--ink2)"
+            >
               {room.name}
             </text>
             {showArea && (
-              <text x={p.x} y={p.y + 16} textAnchor="middle" fontFamily="DM Mono, monospace" fontSize={11} fill="var(--muted)">
+              <text
+                x={p.x}
+                y={p.y + 16}
+                textAnchor="middle"
+                fontFamily="DM Mono, monospace"
+                fontSize={11}
+                fill="var(--muted)"
+              >
                 {formatArea(room.area)}
               </text>
             )}
@@ -38,7 +61,19 @@ export function RoomLabels({ rooms, view, showArea = true }: { readonly rooms: r
 }
 
 /** A length pill on the room side of every wall; skipped when zoomed far out. */
-export function WallDimensions({ walls, rooms, view, units, skip }: { readonly walls: readonly WallShape[]; readonly rooms: readonly Room[]; readonly view: View; readonly units: "m" | "cm"; readonly skip?: string | null }) {
+export function WallDimensions({
+  walls,
+  rooms,
+  view,
+  units,
+  skip,
+}: {
+  readonly walls: readonly WallShape[];
+  readonly rooms: readonly Room[];
+  readonly view: View;
+  readonly units: "m" | "cm";
+  readonly skip?: string | null;
+}) {
   if (view.zoom < 22) return null;
   return (
     <g pointerEvents="none">
@@ -54,7 +89,15 @@ export function WallDimensions({ walls, rooms, view, units, skip }: { readonly w
         const right = { x: mid.x - normal.x * reach, y: mid.y - normal.y * reach };
         const inside = rooms.some((r) => pointInPolygon(left, r.polygon)) ? left : right;
         const p = toScreen(view, inside);
-        return <Pill key={wall.id} x={p.x} y={p.y} text={formatLength(length, units)} rotate={readableAngle((Math.atan2(tangent.y, tangent.x) * 180) / Math.PI)} />;
+        return (
+          <Pill
+            key={wall.id}
+            x={p.x}
+            y={p.y}
+            text={formatLength(length, units)}
+            rotate={readableAngle((Math.atan2(tangent.y, tangent.x) * 180) / Math.PI)}
+          />
+        );
       })}
     </g>
   );

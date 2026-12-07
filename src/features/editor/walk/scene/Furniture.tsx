@@ -1,0 +1,121 @@
+import { useGLTF } from "@react-three/drei";
+import { Component, type ReactNode, Suspense, useMemo } from "react";
+import * as THREE from "three";
+import type { Item } from "@/domain/types";
+import { genericParts, type Part } from "../genericParts";
+
+export function Furniture({ items }: { readonly items: readonly Item[] }) {
+  return (
+    <group>
+      {items.map((item) => (
+        <group
+          key={item.id}
+          position={[item.x, item.elevation, item.y]}
+          rotation={[0, (-item.rotation * Math.PI) / 180, 0]}
+        >
+          {item.source === "ikea" && item.modelPath ? (
+            <ModelBoundary fallback={<Placeholder item={item} />}>
+              <Suspense fallback={<Placeholder item={item} />}>
+                <IkeaModel item={item} path={item.modelPath} />
+              </Suspense>
+            </ModelBoundary>
+          ) : (
+            <GenericModel item={item} />
+          )}
+        </group>
+      ))}
+    </group>
+  );
+}
+
+function GenericModel({ item }: { readonly item: Item }) {
+  const parts = useMemo(() => genericParts(item), [item]);
+  return (
+    <group>
+      {parts.map((p, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: parts are rebuilt whole from the item, never reordered
+        <PartMesh key={i} part={p} />
+      ))}
+    </group>
+  );
+}
+
+function PartMesh({ part }: { readonly part: Part }) {
+  if (part.kind === "box") {
+    const [x0, x1] = part.x;
+    const [y0, y1] = part.y;
+    const [z0, z1] = part.z;
+    return (
+      <mesh position={[(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2]} castShadow={!part.glass} receiveShadow>
+        <boxGeometry args={[Math.max(0.002, x1 - x0), Math.max(0.002, y1 - y0), Math.max(0.002, z1 - z0)]} />
+        {part.glass ? (
+          <meshPhysicalMaterial color={part.color} transparent opacity={0.3} roughness={0.05} />
+        ) : (
+          <meshStandardMaterial color={part.color} roughness={0.85} />
+        )}
+      </mesh>
+    );
+  }
+  if (part.kind === "cyl") {
+    return (
+      <mesh position={[part.x, (part.y[0] + part.y[1]) / 2, part.z]} castShadow receiveShadow>
+        <cylinderGeometry args={[part.rTop ?? part.r, part.r, Math.max(0.002, part.y[1] - part.y[0]), 32]} />
+        <meshStandardMaterial color={part.color} roughness={0.85} />
+      </mesh>
+    );
+  }
+  return (
+    <mesh position={[part.x, part.y, part.z]} castShadow>
+      <sphereGeometry args={[part.r, 24, 16]} />
+      <meshStandardMaterial color={part.color} roughness={0.9} />
+    </mesh>
+  );
+}
+
+/**
+ * IKEA ships models in metres with the origin at the floor centre, but sizes vary slightly from
+ * the listed measurements; scale to the item's size so resizing in Furnish shows here too.
+ */
+function IkeaModel({ item, path }: { readonly item: Item; readonly path: string }) {
+  const gltf = useGLTF(path, "/draco/");
+  const model = useMemo(() => {
+    const scene = gltf.scene.clone(true);
+    scene.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+      }
+    });
+    const box = new THREE.Box3().setFromObject(scene);
+    const size = box.getSize(new THREE.Vector3());
+    const centre = box.getCenter(new THREE.Vector3());
+    const wrapper = new THREE.Group();
+    scene.position.set(-centre.x, -box.min.y, -centre.z);
+    wrapper.add(scene);
+    wrapper.scale.set(item.width / (size.x || 1), item.height / (size.y || 1), item.depth / (size.z || 1));
+    return wrapper;
+  }, [gltf, item.width, item.height, item.depth]);
+  return <primitive object={model} />;
+}
+
+function Placeholder({ item }: { readonly item: Item }) {
+  return (
+    <mesh position={[0, item.height / 2, 0]}>
+      <boxGeometry args={[item.width, item.height, item.depth]} />
+      <meshStandardMaterial color={item.color} transparent opacity={0.5} />
+    </mesh>
+  );
+}
+
+class ModelBoundary extends Component<
+  { readonly fallback: ReactNode; readonly children: ReactNode },
+  { failed: boolean }
+> {
+  override state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  override render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}

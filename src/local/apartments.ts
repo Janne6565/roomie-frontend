@@ -49,12 +49,19 @@ async function edit(id: string, patch: Partial<LocalApartment>): Promise<void> {
   await db.transaction("rw", db.apartments, async () => {
     const current = await db.apartments.get(id);
     if (!current) return;
-    await db.apartments.update(id, { ...patch, updatedAt: Math.max(Date.now(), current.updatedAt + 1), dirty: true });
+    await db.apartments.update(id, {
+      ...patch,
+      updatedAt: Math.max(Date.now(), current.updatedAt + 1),
+      dirty: true,
+    });
   });
 }
 
 export async function setSyncEnabled(id: string, enabled: boolean, ownerId: string | null): Promise<void> {
-  await db.apartments.update(id, enabled ? { syncEnabled: true, ownerId, dirty: true } : { syncEnabled: false, revision: null });
+  await db.apartments.update(
+    id,
+    enabled ? { syncEnabled: true, ownerId, dirty: true } : { syncEnabled: false, revision: null },
+  );
 }
 
 /** Local-only apartments go at once; synced ones become tombstones until the server knows. */

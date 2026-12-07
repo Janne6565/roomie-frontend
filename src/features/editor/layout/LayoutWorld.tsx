@@ -20,7 +20,8 @@ interface LayoutWorldProps {
 export const LayoutWorld = memo(function LayoutWorld({ plan, rooms, imageUrl, selection }: LayoutWorldProps) {
   const walls = useMemo(() => wallShapes(plan), [plan]);
   const openings = useMemo(() => openingFrames(plan), [plan]);
-  const selectedRoom = selection?.kind === "room" ? rooms.find((r) => pointInPolygon(selection, r.polygon)) : undefined;
+  const selectedRoom =
+    selection?.kind === "room" ? rooms.find((r) => pointInPolygon(selection, r.polygon)) : undefined;
   return (
     <>
       {plan.underlay && <Underlay underlay={plan.underlay} url={imageUrl} />}

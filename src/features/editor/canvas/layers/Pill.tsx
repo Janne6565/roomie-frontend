@@ -30,9 +30,25 @@ export function Pill({ x, y, text, tone = "plain", rotate = 0, size = 12, icon }
   const height = size + 10;
   return (
     <g transform={`translate(${x} ${y}) rotate(${rotate})`} pointerEvents="none">
-      <rect x={-width / 2} y={-height / 2} width={width} height={height} rx={height / 2} fill={style.fill} stroke={style.stroke} strokeWidth={1} />
+      <rect
+        x={-width / 2}
+        y={-height / 2}
+        width={width}
+        height={height}
+        rx={height / 2}
+        fill={style.fill}
+        stroke={style.stroke}
+        strokeWidth={1}
+      />
       {icon && <g transform={`translate(${-width / 2 + 7} ${-7})`}>{icon}</g>}
-      <text x={icon ? 8 : 0} y={size * 0.36} textAnchor="middle" fontFamily="DM Mono, monospace" fontSize={size} fill={style.text}>
+      <text
+        x={icon ? 8 : 0}
+        y={size * 0.36}
+        textAnchor="middle"
+        fontFamily="DM Mono, monospace"
+        fontSize={size}
+        fill={style.text}
+      >
         {text}
       </text>
     </g>

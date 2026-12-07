@@ -9,7 +9,11 @@ import { oauthAuthorizeUrl } from "@/lib/session";
  */
 export function ProviderButtons() {
   const { t } = useTranslation();
-  const providers = useQuery({ queryKey: ["auth-providers"], queryFn: () => listAuthProviders(), staleTime: Number.POSITIVE_INFINITY });
+  const providers = useQuery({
+    queryKey: ["auth-providers"],
+    queryFn: () => listAuthProviders(),
+    staleTime: Number.POSITIVE_INFINITY,
+  });
   const list = providers.data ?? [];
   if (list.length === 0) return null;
   return (

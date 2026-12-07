@@ -26,7 +26,10 @@ export function TopBar({ apartment }: { readonly apartment: LocalApartment }) {
           <LogoMark size={36} />
         </Link>
         <ApartmentSettings apartment={apartment}>
-          <button type="button" className="flex h-9 items-center gap-2 rounded-[10px] px-2.5 text-[15px] font-semibold text-ink hover:bg-sunken">
+          <button
+            type="button"
+            className="flex h-9 items-center gap-2 rounded-[10px] px-2.5 text-[15px] font-semibold text-ink hover:bg-sunken"
+          >
             <span className="max-w-[260px] truncate">{apartment.name}</span>
             <span className="font-mono text-xs font-normal text-muted">
               {formatArea(bar.area)} · h {apartment.roomHeight.toFixed(2)} m
@@ -43,7 +46,9 @@ export function TopBar({ apartment }: { readonly apartment: LocalApartment }) {
             params={{ apartmentId: apartment.id }}
             className={cn(
               "flex h-[34px] items-center gap-[7px] rounded-[9px] px-4 text-sm no-underline",
-              bar.mode === m.id ? "bg-surface font-semibold text-ink shadow-card" : "font-medium text-muted hover:text-ink2",
+              bar.mode === m.id
+                ? "bg-surface font-semibold text-ink shadow-card"
+                : "font-medium text-muted hover:text-ink2",
             )}
             aria-current={bar.mode === m.id ? "page" : undefined}
           >
@@ -54,8 +59,18 @@ export function TopBar({ apartment }: { readonly apartment: LocalApartment }) {
         ))}
       </nav>
       <div className="flex min-w-[260px] flex-1 items-center justify-end gap-1.5">
-        <IconButton icon="undo" label={`${t("common.undo")} (⌘Z)`} disabled={!bar.canUndo} onClick={bar.undo} />
-        <IconButton icon="redo" label={`${t("common.redo")} (⇧⌘Z)`} disabled={!bar.canRedo} onClick={bar.redo} />
+        <IconButton
+          icon="undo"
+          label={`${t("common.undo")} (⌘Z)`}
+          disabled={!bar.canUndo}
+          onClick={bar.undo}
+        />
+        <IconButton
+          icon="redo"
+          label={`${t("common.redo")} (⇧⌘Z)`}
+          disabled={!bar.canRedo}
+          onClick={bar.redo}
+        />
         <span className="mx-1.5 h-[22px] w-px bg-line" />
         <span role="status" className="flex items-center gap-1.5 px-1.5 text-[13px] text-muted max-lg:hidden">
           <Icon name={bar.statusIcon} size={16} strokeWidth={1.9} className="text-accent-ink" />

@@ -1,4 +1,12 @@
-import { cornerMap, EPS, interiorPoint, pointInPolygon, signedArea, tangentOnWall, wallPolyline } from "./geometry";
+import {
+  cornerMap,
+  EPS,
+  interiorPoint,
+  pointInPolygon,
+  signedArea,
+  tangentOnWall,
+  wallPolyline,
+} from "./geometry";
 import type { FloorMaterial, Plan, Point, RoomMeta } from "./types";
 
 export interface Room {
@@ -41,7 +49,13 @@ export function detectRooms(plan: Plan): Room[] {
     const line = wallPolyline(a, b, wall.bulge, 16);
     const ta = tangentOnWall(a, b, wall.bulge, 0);
     const tb = tangentOnWall(a, b, wall.bulge, 1);
-    push(outgoing, wall.a, { wallId: wall.id, from: wall.a, to: wall.b, angle: Math.atan2(ta.y, ta.x), points: line });
+    push(outgoing, wall.a, {
+      wallId: wall.id,
+      from: wall.a,
+      to: wall.b,
+      angle: Math.atan2(ta.y, ta.x),
+      points: line,
+    });
     push(outgoing, wall.b, {
       wallId: wall.id,
       from: wall.b,
@@ -101,7 +115,12 @@ function attachMeta(plan: Plan, rooms: Room[]): Room[] {
   const sorted = [...rooms].sort((m, n) => m.label.y - n.label.y || m.label.x - n.label.x);
   return sorted.map((room, index) => {
     const meta = plan.rooms.find((m) => pointInPolygon(m, room.polygon)) ?? null;
-    return { ...room, meta, name: meta?.name ?? `Room ${index + 1}`, floor: meta?.floor ?? plan.defaultFloor };
+    return {
+      ...room,
+      meta,
+      name: meta?.name ?? `Room ${index + 1}`,
+      floor: meta?.floor ?? plan.defaultFloor,
+    };
   });
 }
 

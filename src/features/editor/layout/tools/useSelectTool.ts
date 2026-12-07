@@ -1,6 +1,14 @@
 import { useRef, useState } from "react";
 import { cornerMap, dist, leftNormal, lerp, projectOnWall } from "@/domain/geometry";
-import { deleteCorner, deleteOpening, deleteWall, mergeCorners, moveCorner, updateOpening, updateWall } from "@/domain/operations";
+import {
+  deleteCorner,
+  deleteOpening,
+  deleteWall,
+  mergeCorners,
+  moveCorner,
+  updateOpening,
+  updateWall,
+} from "@/domain/operations";
 import { snapPoint } from "@/domain/snap";
 import type { Point } from "@/domain/types";
 import { bulgeHandle, hitLayout } from "../hitTest";
@@ -55,7 +63,7 @@ export function useSelectTool(ctx: ToolContext): ToolBehaviour & { hover: Select
       const a0 = wall && corners.get(wall.a);
       const b0 = wall && corners.get(wall.b);
       if (a0 && b0) begin({ kind: "wall", id: hit.id, start: p, a0, b0, moved: false });
-    } else {
+    } else if (hit.kind === "room") {
       ctx.select({ kind: "room", x: hit.room.label.x, y: hit.room.label.y });
     }
   };
@@ -69,7 +77,13 @@ export function useSelectTool(ctx: ToolContext): ToolBehaviour & { hover: Select
     }
     const corners = cornerMap(plan);
     if (d.kind === "corner") {
-      const snapped = snapPoint(plan, e.point, { ...ctx.snapping, tolerance, excludeCorner: d.id, free: e.shift, angle: false });
+      const snapped = snapPoint(plan, e.point, {
+        ...ctx.snapping,
+        tolerance,
+        excludeCorner: d.id,
+        free: e.shift,
+        angle: false,
+      });
       d.mergeInto = snapped.kind === "corner" ? (snapped.cornerId ?? null) : null;
       ctx.edit(moveCorner(plan, d.id, snapped.point), history(d));
     } else if (d.kind === "wall") {
@@ -81,7 +95,10 @@ export function useSelectTool(ctx: ToolContext): ToolBehaviour & { hover: Select
         dx = Math.round(dx * 10) / 10;
         dy = Math.round(dy * 10) / 10;
       }
-      const moved = moveCorner(moveCorner(plan, wall.a, { x: d.a0.x + dx, y: d.a0.y + dy }), wall.b, { x: d.b0.x + dx, y: d.b0.y + dy });
+      const moved = moveCorner(moveCorner(plan, wall.a, { x: d.a0.x + dx, y: d.a0.y + dy }), wall.b, {
+        x: d.b0.x + dx,
+        y: d.b0.y + dy,
+      });
       ctx.edit(moved, history(d));
     } else if (d.kind === "bulge") {
       const wall = plan.walls.find((w) => w.id === d.id);
@@ -138,5 +155,10 @@ export function useSelectTool(ctx: ToolContext): ToolBehaviour & { hover: Select
   };
 
   const cursor = dragging ? "grabbing" : hover ? (hover.kind === "corner" ? "move" : "pointer") : "default";
-  return { handlers: { onDown, onMove, onUp, onLeave: () => setHover(null), cursor }, onKey, hover, dragging };
+  return {
+    handlers: { onDown, onMove, onUp, onLeave: () => setHover(null), cursor },
+    onKey,
+    hover,
+    dragging,
+  };
 }

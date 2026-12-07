@@ -5,8 +5,8 @@ import type { Point, Underlay } from "@/domain/types";
 import { formatLength } from "@/lib/format";
 import { useAppDispatch } from "@/store/hooks";
 import { toastShown } from "@/store/uiSlice";
-import type { UnderlayImage } from "../useUnderlayImage";
 import { useLayoutUi } from "../layoutUi";
+import type { UnderlayImage } from "../useUnderlayImage";
 import type { ToolBehaviour, ToolContext } from "./context";
 
 const toPixel = (u: Underlay, p: Point): Point => {
@@ -38,7 +38,9 @@ export function useTraceTool(ctx: ToolContext, image: UnderlayImage): ToolBehavi
         const a = toPlanPoint(underlay, { x: line.a.x / scale, y: line.a.y / scale });
         const b = toPlanPoint(underlay, { x: line.b.x / scale, y: line.b.y / scale });
         const measured = (line.thickness / scale) * underlay.metresPerPixel;
-        const thickness = ui.trace.thicknessFromImage ? Math.min(0.5, Math.max(0.08, Math.round(measured * 100) / 100)) : ctx.thickness;
+        const thickness = ui.trace.thicknessFromImage
+          ? Math.min(0.5, Math.max(0.08, Math.round(measured * 100) / 100))
+          : ctx.thickness;
         const join = ui.trace.closeCorners ? Math.max(0.3, thickness * 1.5) : 0.03;
         const first = cornerAt(ctx.plan, a, join);
         const second = cornerAt(first.plan, b, join);
@@ -47,7 +49,14 @@ export function useTraceTool(ctx: ToolContext, image: UnderlayImage): ToolBehavi
         ctx.edit(added.plan);
         ctx.select({ kind: "wall", id: added.wallId });
         ui.setTrace({ ...ui.trace, traced: ui.trace.traced + 1 });
-        dispatch(toastShown({ kind: "success", message: "traced", values: { length: formatLength(dist(a, b), ctx.units) }, action: "undo" }));
+        dispatch(
+          toastShown({
+            kind: "success",
+            message: "traced",
+            values: { length: formatLength(dist(a, b), ctx.units) },
+            action: "undo",
+          }),
+        );
       },
     },
   };

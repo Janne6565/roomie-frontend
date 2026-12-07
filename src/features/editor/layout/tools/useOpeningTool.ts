@@ -12,7 +12,10 @@ export interface OpeningPreview {
 }
 
 /** Hover a wall to preview a door, window or opening; click to put it there. */
-export function useOpeningTool(ctx: ToolContext, kind: OpeningKind): ToolBehaviour & { preview: OpeningPreview | null } {
+export function useOpeningTool(
+  ctx: ToolContext,
+  kind: OpeningKind,
+): ToolBehaviour & { preview: OpeningPreview | null } {
   const [preview, setPreview] = useState<OpeningPreview | null>(null);
 
   const locate = (p: { x: number; y: number }): OpeningPreview | null => {

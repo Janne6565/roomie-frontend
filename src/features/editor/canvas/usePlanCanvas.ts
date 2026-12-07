@@ -1,4 +1,12 @@
-import { type DragEvent, type PointerEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  type DragEvent,
+  type PointerEvent,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { viewChanged } from "@/store/editorSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import type { CanvasHandlers, CanvasPointerEvent } from "./PlanCanvas";
@@ -52,7 +60,13 @@ export function usePlanCanvas(handlers: CanvasHandlers, onDropFile?: (file: File
         dispatch(viewChanged(zoomAround(current, Math.exp(-e.deltaY * 0.01), anchor)));
       } else {
         const scale = e.deltaMode === 1 ? 16 : 1;
-        dispatch(viewChanged({ ...current, x: current.x + (e.deltaX * scale) / current.zoom, y: current.y + (e.deltaY * scale) / current.zoom }));
+        dispatch(
+          viewChanged({
+            ...current,
+            x: current.x + (e.deltaX * scale) / current.zoom,
+            y: current.y + (e.deltaY * scale) / current.zoom,
+          }),
+        );
       }
     };
     svg.addEventListener("wheel", onWheel, { passive: false });
@@ -77,7 +91,15 @@ export function usePlanCanvas(handlers: CanvasHandlers, onDropFile?: (file: File
   const toEvent = useCallback((e: PointerEvent<SVGSVGElement>): CanvasPointerEvent => {
     const rect = e.currentTarget.getBoundingClientRect();
     const screen = { x: e.clientX - rect.left, y: e.clientY - rect.top };
-    return { point: toPlan(viewRef.current, screen), screen, shift: e.shiftKey, alt: e.altKey, mod: e.metaKey || e.ctrlKey, button: e.button, detail: e.detail };
+    return {
+      point: toPlan(viewRef.current, screen),
+      screen,
+      shift: e.shiftKey,
+      alt: e.altKey,
+      mod: e.metaKey || e.ctrlKey,
+      button: e.button,
+      detail: e.detail,
+    };
   }, []);
 
   const onPointerDown = (e: PointerEvent<SVGSVGElement>) => {
@@ -93,7 +115,13 @@ export function usePlanCanvas(handlers: CanvasHandlers, onDropFile?: (file: File
   const onPointerMove = (e: PointerEvent<SVGSVGElement>) => {
     if (pan.current) {
       const start = pan.current;
-      dispatch(viewChanged({ ...start.view, x: start.view.x - (e.clientX - start.x) / start.view.zoom, y: start.view.y - (e.clientY - start.y) / start.view.zoom }));
+      dispatch(
+        viewChanged({
+          ...start.view,
+          x: start.view.x - (e.clientX - start.x) / start.view.zoom,
+          y: start.view.y - (e.clientY - start.y) / start.view.zoom,
+        }),
+      );
       return;
     }
     handlers.onMove?.(toEvent(e));
@@ -118,5 +146,16 @@ export function usePlanCanvas(handlers: CanvasHandlers, onDropFile?: (file: File
     onDropFile(file);
   };
 
-  return { view, hostRef, svgRef, panning, onPointerDown, onPointerMove, onPointerUp, onPointerLeave: () => handlers.onLeave?.(), onDragOver, onDrop };
+  return {
+    view,
+    hostRef,
+    svgRef,
+    panning,
+    onPointerDown,
+    onPointerMove,
+    onPointerUp,
+    onPointerLeave: () => handlers.onLeave?.(),
+    onDragOver,
+    onDrop,
+  };
 }

@@ -8,7 +8,13 @@ import { tokenReceived } from "@/store/authSlice";
 import { useAppDispatch } from "@/store/hooks";
 import { toastShown } from "@/store/uiSlice";
 
-type AuthError = "INVALID_CREDENTIALS" | "EMAIL_TAKEN" | "RATE_LIMITED" | "VALIDATION_FAILED" | "network" | "generic";
+type AuthError =
+  | "INVALID_CREDENTIALS"
+  | "EMAIL_TAKEN"
+  | "RATE_LIMITED"
+  | "VALIDATION_FAILED"
+  | "network"
+  | "generic";
 
 const KNOWN: readonly string[] = ["INVALID_CREDENTIALS", "EMAIL_TAKEN", "RATE_LIMITED", "VALIDATION_FAILED"];
 

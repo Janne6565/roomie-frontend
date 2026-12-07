@@ -31,7 +31,8 @@ export function hitOpening(plan: Plan, p: Point, tolerance: number): Opening | n
     if (!wall || !a || !b) continue;
     const hit = projectOnWall(p, a, b, wall.bulge);
     const length = dist(a, b) || 1;
-    if (hit.distance <= wall.thickness / 2 + tolerance && Math.abs(hit.t - o.t) * length <= o.width / 2) return o;
+    if (hit.distance <= wall.thickness / 2 + tolerance && Math.abs(hit.t - o.t) * length <= o.width / 2)
+      return o;
   }
   return null;
 }
@@ -44,7 +45,8 @@ export function hitWall(plan: Plan, p: Point, tolerance: number): { id: string; 
     const b = corners.get(w.b);
     if (!a || !b) continue;
     const hit = projectOnWall(p, a, b, w.bulge);
-    if (hit.distance <= w.thickness / 2 + tolerance && (!best || hit.distance < best.d)) best = { id: w.id, t: hit.t, d: hit.distance };
+    if (hit.distance <= w.thickness / 2 + tolerance && (!best || hit.distance < best.d))
+      best = { id: w.id, t: hit.t, d: hit.distance };
   }
   return best ? { id: best.id, t: best.t } : null;
 }

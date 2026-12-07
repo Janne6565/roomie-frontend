@@ -7,7 +7,9 @@ import type { Plan, Point } from "@/domain/types";
 const UNIT = 100;
 
 const path = (points: readonly Point[], close: boolean): string =>
-  points.map((p, i) => `${i === 0 ? "M" : "L"}${(p.x * UNIT).toFixed(1)} ${(p.y * UNIT).toFixed(1)}`).join("") + (close ? "Z" : "");
+  points
+    .map((p, i) => `${i === 0 ? "M" : "L"}${(p.x * UNIT).toFixed(1)} ${(p.y * UNIT).toFixed(1)}`)
+    .join("") + (close ? "Z" : "");
 
 /** The dashboard card's plan: room fills and walls, no furniture or labels. */
 export function PlanThumbnail({ plan }: { readonly plan: Plan }) {
@@ -16,14 +18,21 @@ export function PlanThumbnail({ plan }: { readonly plan: Plan }) {
     if (!box) return null;
     const corners = cornerMap(plan);
     const pad = 0.8;
-    const viewBox = [box.minX - pad, box.minY - pad, box.maxX - box.minX + 2 * pad, box.maxY - box.minY + 2 * pad]
+    const viewBox = [
+      box.minX - pad,
+      box.minY - pad,
+      box.maxX - box.minX + 2 * pad,
+      box.maxY - box.minY + 2 * pad,
+    ]
       .map((v) => (v * UNIT).toFixed(0))
       .join(" ");
     const rooms = detectRooms(plan).map((r) => path(r.polygon, true));
     const walls = plan.walls.flatMap((w) => {
       const a = corners.get(w.a);
       const b = corners.get(w.b);
-      return a && b ? [{ id: w.id, d: path(wallPolyline(a, b, w.bulge), false), width: w.thickness * UNIT }] : [];
+      return a && b
+        ? [{ id: w.id, d: path(wallPolyline(a, b, w.bulge), false), width: w.thickness * UNIT }]
+        : [];
     });
     return { viewBox, rooms, walls };
   }, [plan]);
@@ -46,7 +55,17 @@ export function PlanThumbnail({ plan }: { readonly plan: Plan }) {
 function EmptyThumbnail() {
   return (
     <svg viewBox="0 0 100 70" width="100%" height="100%" aria-hidden>
-      <rect x="22" y="12" width="56" height="46" rx="3" fill="none" stroke="var(--line2)" strokeWidth="1.5" strokeDasharray="4 4" />
+      <rect
+        x="22"
+        y="12"
+        width="56"
+        height="46"
+        rx="3"
+        fill="none"
+        stroke="var(--line2)"
+        strokeWidth="1.5"
+        strokeDasharray="4 4"
+      />
     </svg>
   );
 }

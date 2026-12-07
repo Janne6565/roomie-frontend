@@ -77,7 +77,16 @@ interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 /** A square glyph button. The label is the accessible name; the glyph is decorative. */
-export function IconButton({ icon, label, pressed, outlined, size = 36, className, type = "button", ...rest }: IconButtonProps) {
+export function IconButton({
+  icon,
+  label,
+  pressed,
+  outlined,
+  size = 36,
+  className,
+  type = "button",
+  ...rest
+}: IconButtonProps) {
   return (
     <button
       type={type}

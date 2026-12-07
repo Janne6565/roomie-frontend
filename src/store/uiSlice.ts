@@ -45,7 +45,10 @@ const uiSlice = createSlice({
     },
     toastShown: {
       reducer(state, action: PayloadAction<Toast>) {
-        state.toasts = [...state.toasts.filter((t) => t.message !== action.payload.message), action.payload].slice(-3);
+        state.toasts = [
+          ...state.toasts.filter((t) => t.message !== action.payload.message),
+          action.payload,
+        ].slice(-3);
       },
       prepare(toast: Omit<Toast, "id">) {
         return { payload: { ...toast, id: nextToast++ } };

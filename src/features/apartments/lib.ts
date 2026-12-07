@@ -3,14 +3,29 @@ import type { LocalApartment } from "@/local/db";
 
 export type StorageFilter = "all" | "local" | "synced";
 
-export const APARTMENT_ICONS = ["house", "building", "key", "heart", "briefcase", "cabin", "leaf", "plant", "sparkle", "compass"] as const satisfies readonly IconName[];
+export const APARTMENT_ICONS = [
+  "house",
+  "building",
+  "key",
+  "heart",
+  "briefcase",
+  "cabin",
+  "leaf",
+  "plant",
+  "sparkle",
+  "compass",
+] as const satisfies readonly IconName[];
 export type ApartmentIcon = (typeof APARTMENT_ICONS)[number];
 
 export function apartmentIcon(name: string): IconName {
   return (APARTMENT_ICONS as readonly string[]).includes(name) ? (name as IconName) : "house";
 }
 
-export function filterApartments(list: readonly LocalApartment[], filter: StorageFilter, query: string): LocalApartment[] {
+export function filterApartments(
+  list: readonly LocalApartment[],
+  filter: StorageFilter,
+  query: string,
+): LocalApartment[] {
   const q = query.trim().toLowerCase();
   return list
     .filter((a) => !a.deleted)
