@@ -55,7 +55,7 @@ export function dotGrid(view: View): { backgroundSize: string; backgroundPositio
 }
 
 /**
- * The dotted drawing surface. Owns the view: two-finger scroll or middle/space-drag pans, pinch
+ * The dotted drawing surface. Owns the view: two-finger scroll, two-finger touch or middle/space-drag pans, pinch (trackpad or touch)
  * or ⌘/Ctrl-scroll zooms around the pointer. Tools only ever see plan coordinates.
  */
 export function PlanCanvas({ label, handlers, world, overlay, children, onDropFile }: PlanCanvasProps) {

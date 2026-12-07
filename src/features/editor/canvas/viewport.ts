@@ -30,6 +30,26 @@ export function zoomAround(
   return { zoom, x: fixed.x - anchor.x / zoom, y: fixed.y - anchor.y / zoom };
 }
 
+/** Two touch points on screen, as at the start and during a pinch. */
+export interface Pinch {
+  readonly a: Point;
+  readonly b: Point;
+}
+
+/**
+ * The view during a two-finger gesture: the plan point under the fingers' start midpoint stays
+ * under their current midpoint, and the zoom follows the change in finger distance.
+ */
+export function pinchView(start: View, from: Pinch, to: Pinch): View {
+  const spread = (p: Pinch) => Math.hypot(p.a.x - p.b.x, p.a.y - p.b.y);
+  const mid = (p: Pinch): Point => ({ x: (p.a.x + p.b.x) / 2, y: (p.a.y + p.b.y) / 2 });
+  const factor = spread(to) / (spread(from) || 1);
+  const zoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, start.zoom * factor));
+  const fixed = toPlan(start, mid(from));
+  const now = mid(to);
+  return { zoom, x: fixed.x - now.x / zoom, y: fixed.y - now.y / zoom };
+}
+
 export function fitView(plan: Plan, size = canvasSize, padding = 80): View {
   const box = bounds(plan);
   if (!box)
