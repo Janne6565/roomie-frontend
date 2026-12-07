@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { EMPTY_PLAN, type Plan } from "@/domain/types";
+import { EMPTY_PLAN, type ItemSource, type Plan } from "@/domain/types";
 
 export type LayoutTool =
   | "select"
@@ -51,8 +51,8 @@ export interface EditorState {
   readonly newWallThickness: number;
   /** Plan coordinate under the pointer, for the status bar. */
   readonly pointer: { readonly x: number; readonly y: number } | null;
-  /** Generic catalogue id or IKEA item number armed for placing. */
-  readonly placing: { readonly source: "generic" | "ikea"; readonly id: string } | null;
+  /** Generic catalogue id, IKEA item number or Poly Pizza model id armed for placing. */
+  readonly placing: { readonly source: ItemSource; readonly id: string } | null;
   readonly savedAt: number | null;
   /** Area mode: the total floor area the user typed, m². */
   readonly areaTarget: number | null;

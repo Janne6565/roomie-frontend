@@ -15,13 +15,15 @@ export function Furniture({ items }: { readonly items: readonly Item[] }) {
         >
           {/* Mirroring flips local x (the width); three.js flips face winding for negative scale. */}
           <group scale={[item.mirrored ? -1 : 1, 1, 1]}>
-            {item.source === "ikea" && item.modelPath ? (
-              <ModelBoundary fallback={<Placeholder item={item} />}>
+            {item.source !== "generic" && item.modelPath ? (
+              <ModelBoundary
+                fallback={item.shape ? <GenericModel item={item} /> : <Placeholder item={item} solid />}
+              >
                 <Suspense fallback={<Placeholder item={item} />}>
-                  <IkeaModel item={item} path={item.modelPath} />
+                  <GlbModel item={item} path={item.modelPath} />
                 </Suspense>
               </ModelBoundary>
-            ) : item.source === "ikea" && !item.shape ? (
+            ) : item.source !== "generic" && !item.shape ? (
               <Placeholder item={item} solid />
             ) : (
               <GenericModel item={item} />
@@ -78,10 +80,11 @@ function PartMesh({ part }: { readonly part: Part }) {
 }
 
 /**
- * IKEA ships models in metres with the origin at the floor centre, but sizes vary slightly from
- * the listed measurements; scale to the item's size so resizing in Furnish shows here too.
+ * A downloaded model (IKEA or Poly Pizza), stood on the floor, centred and stretched to the
+ * item's size, so resizing in Furnish shows here too. IKEA models come in metres but differ
+ * slightly from the listing; Poly Pizza ones come in any unit at all.
  */
-function IkeaModel({ item, path }: { readonly item: Item; readonly path: string }) {
+function GlbModel({ item, path }: { readonly item: Item; readonly path: string }) {
   const gltf = useGLTF(path, "/draco/");
   const model = useMemo(() => {
     const scene = gltf.scene.clone(true);

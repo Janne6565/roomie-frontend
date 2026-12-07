@@ -3,7 +3,14 @@ import { useTranslation } from "react-i18next";
 import { resolvedTheme } from "@/features/theme/ThemeSync";
 import { useAppSelector } from "@/store/hooks";
 import { MiniMap } from "./hud/MiniMap";
-import { ControlsHelp, DaylightControl, DollhouseBar, RoomTag, ViewSwitch } from "./hud/WalkHud";
+import {
+  ControlsHelp,
+  DaylightControl,
+  DollhouseBar,
+  ModelCredits,
+  RoomTag,
+  ViewSwitch,
+} from "./hud/WalkHud";
 import type { Player } from "./player";
 import { Daylight } from "./scene/Daylight";
 import { Dollhouse } from "./scene/Dollhouse";
@@ -49,6 +56,7 @@ export function WalkMode() {
         />
       )}
       <ViewSwitch view={w.view} onView={w.setView} onExit={w.exit} />
+      <ModelCredits items={w.data.plan.items} />
       {w.data.plan.walls.length === 0 && <EmptyWalk />}
     </section>
   );

@@ -10,6 +10,9 @@
  * - Imported plan images never sync, even with an account (db.underlays is local only).
  * - IKEA search and GLB models go through our backend; product images are <img> tags pointing at
  *   www.ikea.com, so the browser contacts IKEA directly.
+ * - Poly Pizza search goes through our backend (the API key stays there); thumbnails and GLB
+ *   models load in the browser straight from static.poly.pizza, also later in Walk and Furnish
+ *   for every placed Poly Pizza item.
  * - Fonts are bundled (@fontsource), no third-party CDN.
  * - Backend logs, metrics and sampled traces leave the cluster for Grafana Cloud via Alloy.
  * - No mail is sent, no analytics in the browser, no ads.
@@ -112,6 +115,10 @@ export const PRIVACY_POLICY: LegalDocument = {
           en: "IKEA catalogue: searches and 3D models go through our server, so IKEA only sees our server. The product pictures in the search results, however, are loaded by your browser straight from www.ikea.com, which gives IKEA your IP address and browser identifier. This only happens when you use the IKEA search in Furnish mode.",
         },
         {
+          de: "Poly Pizza (poly.pizza): Suchanfragen im Poly-Pizza-Katalog laufen über unseren Server, Poly Pizza sieht dabei nur unseren Server. Vorschaubilder und 3D-Modelle lädt dein Browser dagegen direkt von static.poly.pizza; dabei erhält Poly Pizza deine IP-Adresse und Browserkennung. Das geschieht, wenn du den Poly-Pizza-Katalog im Einrichten-Modus benutzt, und immer dann, wenn ein Plan mit einem Poly-Pizza-Modell angezeigt wird.",
+          en: "Poly Pizza (poly.pizza): searches in the Poly Pizza catalogue go through our server, so Poly Pizza only sees our server. Thumbnails and 3D models, however, are loaded by your browser straight from static.poly.pizza, which gives Poly Pizza your IP address and browser identifier. This happens when you use the Poly Pizza catalogue in Furnish mode, and whenever a plan containing a Poly Pizza model is shown.",
+        },
+        {
           de: "Anmeldung über Google (Google Ireland Limited, Irland) oder GitHub (GitHub, Inc., USA): Nur wenn du diese Schaltfläche wählst, leitet dich Roomie zum Anbieter weiter. Er erfährt, dass du dich bei Roomie anmeldest, und übermittelt uns deine Nutzerkennung, E-Mail-Adresse und deinen Namen. Für die Verarbeitung beim Anbieter gelten dessen Datenschutzbestimmungen.",
           en: "Signing in with Google (Google Ireland Limited, Ireland) or GitHub (GitHub, Inc., USA): only if you choose that button does Roomie send you to the provider. It learns that you are signing in to Roomie and passes us your user identifier, e-mail address and name. The provider's own privacy terms apply to what it processes.",
         },
@@ -126,8 +133,8 @@ export const PRIVACY_POLICY: LegalDocument = {
       heading: { de: "Rechtsgrundlagen", en: "Legal bases" },
       paragraphs: [
         {
-          de: "Konto und Synchronisierung, einschließlich der Anmeldung über Google oder GitHub: Art. 6 Abs. 1 lit. b DSGVO (Vertrag). Server-Logs, Messwerte, Traces und Missbrauchsabwehr: Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist ein sicherer und funktionierender Betrieb. Produktbilder von IKEA: Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist, dir die Produkte zu zeigen, die du suchst.",
-          en: "Account and sync, including signing in with Google or GitHub: Art. 6 (1) (b) GDPR (contract). Server logs, metrics, traces and abuse prevention: Art. 6 (1) (f) GDPR; our legitimate interest is running the service securely and reliably. IKEA product pictures: Art. 6 (1) (f) GDPR; our legitimate interest is showing you the products you search for.",
+          de: "Konto und Synchronisierung, einschließlich der Anmeldung über Google oder GitHub: Art. 6 Abs. 1 lit. b DSGVO (Vertrag). Server-Logs, Messwerte, Traces und Missbrauchsabwehr: Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist ein sicherer und funktionierender Betrieb. Produktbilder von IKEA sowie Vorschaubilder und Modelle von Poly Pizza: Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist, dir die Produkte und Modelle zu zeigen, die du suchst und platzierst.",
+          en: "Account and sync, including signing in with Google or GitHub: Art. 6 (1) (b) GDPR (contract). Server logs, metrics, traces and abuse prevention: Art. 6 (1) (f) GDPR; our legitimate interest is running the service securely and reliably. IKEA product pictures and Poly Pizza thumbnails and models: Art. 6 (1) (f) GDPR; our legitimate interest is showing you the products and models you search for and place.",
         },
       ],
     },

@@ -83,5 +83,15 @@ export const IMPRESSUM: LegalDocument = {
         },
       ],
     },
+    {
+      id: "polypizza",
+      heading: { de: "3D-Modelle von Poly Pizza", en: "3D models from Poly Pizza" },
+      paragraphs: [
+        {
+          de: "Die Modelle im Poly-Pizza-Katalog stammen von poly.pizza und ihren jeweiligen Urhebern. Sie stehen unter CC0 oder CC BY (creativecommons.org). Urheber, Lizenz und ein Link zum Modell stehen beim platzierten Möbelstück und in der 3D-Ansicht. Roomie steht in keiner Verbindung zu Poly Pizza.",
+          en: "The models in the Poly Pizza catalogue come from poly.pizza and their respective creators. They are licensed under CC0 or CC BY (creativecommons.org). The creator, licence and a link to the model are shown with the placed item and in the 3D view. Roomie is not affiliated with Poly Pizza.",
+        },
+      ],
+    },
   ],
 };

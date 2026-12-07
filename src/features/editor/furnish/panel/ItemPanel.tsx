@@ -36,7 +36,9 @@ export function ItemPanel({ itemId }: { readonly itemId: string }) {
       sub={
         item.source === "ikea"
           ? t("furnish.item.ikeaSub", { itemNo: item.type })
-          : t("furnish.item.genericSub")
+          : item.source === "polypizza"
+            ? t("furnish.item.polySub", { creator: item.credit?.creator ?? "?" })
+            : t("furnish.item.genericSub")
       }
       actions={
         <button
@@ -85,6 +87,15 @@ export function ItemPanel({ itemId }: { readonly itemId: string }) {
                   ? "furnish.item.ikeaStandIn"
                   : "furnish.item.ikeaNoModel",
             )}
+          </PanelNote>
+        )}
+        {item.source === "polypizza" && item.credit && (
+          <PanelNote>
+            {/* CC-BY asks for the creator, the licence and a link wherever the model is shown. */}
+            {t("furnish.item.polyNote", { creator: item.credit.creator, licence: item.credit.licence })}{" "}
+            <a href={item.credit.url} target="_blank" rel="noreferrer" className="text-accent-ink underline">
+              {t("furnish.item.polySource")}
+            </a>
           </PanelNote>
         )}
       </PanelSection>

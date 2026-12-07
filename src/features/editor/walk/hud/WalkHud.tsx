@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Icon } from "@/components/Icon";
 import { Slider } from "@/components/Slider";
+import type { Item, ItemCredit } from "@/domain/types";
 import { cn } from "@/lib/utils";
 import { EYE } from "../player";
 
@@ -201,5 +202,47 @@ export function DollhouseBar({
         </button>
       </div>
     </>
+  );
+}
+
+/**
+ * Creators of the downloaded models in view, as their licences ask: each Poly Pizza model with
+ * its creator, licence and a link. Hidden when the plan has none.
+ */
+export function ModelCredits({ items }: { readonly items: readonly Item[] }) {
+  const { t } = useTranslation();
+  const byUrl = new Map<string, { name: string; credit: ItemCredit }>();
+  for (const item of items) {
+    if (item.credit) byUrl.set(item.credit.url, { name: item.name, credit: item.credit });
+  }
+  const credits = [...byUrl.values()];
+  if (credits.length === 0) return null;
+  return (
+    <details
+      className={cn(
+        panel,
+        "absolute top-[72px] right-5 max-w-[300px] px-3 py-2 text-[11px] leading-normal text-ink2 max-lg:hidden",
+      )}
+    >
+      <summary className="cursor-pointer font-semibold">
+        {t("walk.credits", { count: credits.length })}
+      </summary>
+      <ul className="m-0 mt-1.5 flex list-none flex-col gap-1 p-0">
+        {credits.map(({ name, credit }) => (
+          <li key={credit.url}>
+            <a href={credit.url} target="_blank" rel="noreferrer" className="underline">
+              {name}
+            </a>{" "}
+            {t("catalogue.polyBy", { creator: credit.creator })} · {credit.licence}
+          </li>
+        ))}
+      </ul>
+      <p className="m-0 mt-1.5 text-muted">
+        {t("catalogue.polyCredit")}{" "}
+        <a href="https://poly.pizza" target="_blank" rel="noreferrer" className="underline">
+          poly.pizza
+        </a>
+      </p>
+    </details>
   );
 }

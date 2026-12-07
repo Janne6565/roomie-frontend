@@ -5,8 +5,9 @@ import { cn } from "@/lib/utils";
 import { useFurnishUi } from "../furnishUi";
 import { GenericList } from "./GenericList";
 import { IkeaList } from "./IkeaList";
+import { PolyPizzaList } from "./PolyPizzaList";
 
-/** Left column of Furnish: Generic and IKEA tabs, search, categories, results. */
+/** Left column of Furnish: Generic, IKEA and Poly Pizza tabs, search, categories, results. */
 export function Catalogue() {
   const { t } = useTranslation();
   const ui = useFurnishUi();
@@ -49,7 +50,7 @@ export function Catalogue() {
           aria-label={t("catalogue.source")}
           className="flex rounded-[11px] bg-sunken p-[3px]"
         >
-          {(["generic", "ikea"] as const).map((tab) => (
+          {(["generic", "ikea", "polypizza"] as const).map((tab) => (
             <button
               key={tab}
               type="button"
@@ -70,7 +71,13 @@ export function Catalogue() {
           <input
             type="search"
             aria-label={t("catalogue.search")}
-            placeholder={ui.tab === "ikea" ? t("catalogue.searchIkea") : t("catalogue.searchGeneric")}
+            placeholder={
+              ui.tab === "ikea"
+                ? t("catalogue.searchIkea")
+                : ui.tab === "polypizza"
+                  ? t("catalogue.searchPoly")
+                  : t("catalogue.searchGeneric")
+            }
             value={ui.query}
             onChange={(e) => ui.setQuery(e.target.value)}
             className="min-w-0 flex-1 border-none bg-transparent text-[13px] text-ink outline-none"
@@ -79,7 +86,7 @@ export function Catalogue() {
         {ui.tab === "generic" && <Categories />}
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-auto px-4 pt-3 pb-4">
-        {ui.tab === "generic" ? <GenericList /> : <IkeaList />}
+        {ui.tab === "generic" ? <GenericList /> : ui.tab === "ikea" ? <IkeaList /> : <PolyPizzaList />}
       </div>
     </aside>
   );

@@ -186,6 +186,8 @@ export const de: CommonSchema = {
     offlineBody:
       "Änderungen werden auf diesem Gerät gespeichert und synchronisiert, sobald du wieder online bist.",
     traced: "Wand nachgezogen · {{length}}",
+    polyFailed:
+      "Das 3D-Modell für {{name}} konnte nicht geladen werden. Versuch es noch einmal oder wähle ein anderes.",
     modelMissing:
       "Für {{name}} stellt IKEA gerade kein 3D-Modell bereit. Es wird als einfacher Platzhalter in der angegebenen Größe platziert.",
     syncFailed: "Synchronisierung pausiert. Deine Änderungen sind auf diesem Gerät sicher.",
@@ -422,6 +424,10 @@ export const de: CommonSchema = {
     },
     item: {
       genericSub: "Standard · parametrisch",
+      polySub: "Poly Pizza · von {{creator}}",
+      polyNote:
+        "Modell von {{creator}} ({{licence}}). Die Proportionen stammen aus dem Modell; eine andere Größe streckt es.",
+      polySource: "Auf Poly Pizza ansehen",
       ikeaSub: "IKEA · {{itemNo}}",
       ikeaNote: "IKEA-Produkte behalten ihre echten Proportionen; eine andere Größe streckt das 3D-Modell.",
       ikeaNoModel:
@@ -461,10 +467,19 @@ export const de: CommonSchema = {
     collapse: "Katalog einklappen",
     expand: "Katalog zeigen",
     source: "Katalogquelle",
-    tab: { generic: "Standard", ikea: "IKEA" },
+    tab: { generic: "Standard", ikea: "IKEA", polypizza: "Poly Pizza" },
     search: "Katalog durchsuchen",
     searchGeneric: "Sofas, Betten, Teppiche suchen…",
     searchIkea: "IKEA-Produkte suchen",
+    searchPoly: "Kostenlose 3D-Möbel suchen",
+    polyLead:
+      "Kostenlose Low-Poly-Modelle vieler Urheber. Sie werden beim Platzieren von Poly Pizza geladen.",
+    polyFailed: "Poly Pizza ist gerade nicht erreichbar.",
+    polyDisabled: "Poly Pizza ist auf diesem Server nicht eingerichtet.",
+    polyCredit: "Modelle von Poly Pizza und ihren Urhebern:",
+    polyBy: "von {{creator}}",
+    polySearching: "Suche bei Poly Pizza…",
+    loadMore: "Mehr anzeigen",
     placeHint: "Anklicken, dann in einen Raum klicken zum Platzieren",
     genericLead_one: "{{category}} · {{count}} parametrisches Möbel. Beliebig in der Größe änderbar.",
     genericLead_other: "{{category}} · {{count}} parametrische Möbel. Beliebig in der Größe änderbar.",
@@ -522,6 +537,8 @@ export const de: CommonSchema = {
     },
   },
   walk: {
+    credits_one: "Nachweis für 1 Modell",
+    credits_other: "Nachweise für {{count}} Modelle",
     label: "3D-Ansicht",
     outside: "Draußen",
     eye: "Augenhöhe {{eye}} m · Decke {{ceiling}} m",

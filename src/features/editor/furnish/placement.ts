@@ -1,11 +1,12 @@
 import { genericItem } from "@/domain/catalogue";
 import { normaliseRotation, snapToWall } from "@/domain/furnish";
-import type { Item, Plan, Point } from "@/domain/types";
+import type { Item, ItemSource, Plan, Point } from "@/domain/types";
 import { ikeaReady } from "./ikea";
+import { polyReady } from "./polyPizza";
 
 /** A new item from the armed catalogue entry, centred on `at`. */
 export function itemFor(
-  placing: { source: "generic" | "ikea"; id: string },
+  placing: { source: ItemSource; id: string },
   at: Point,
   name: (id: string) => string,
 ): Omit<Item, "id"> | null {
@@ -26,6 +27,29 @@ export function itemFor(
       color: g.color,
       material: g.material,
       locked: false,
+    };
+  }
+  if (placing.source === "polypizza") {
+    const m = polyReady(placing.id);
+    if (!m) return null;
+    return {
+      source: "polypizza",
+      type: m.id,
+      name: m.title,
+      x: at.x,
+      y: at.y,
+      rotation: 0,
+      width: m.width,
+      depth: m.depth,
+      height: m.height,
+      elevation: m.elevation,
+      color: "#D8CDBB",
+      material: "",
+      locked: false,
+      modelPath: m.modelUrl,
+      shape: m.shape ?? undefined,
+      imageUrl: m.imageUrl ?? undefined,
+      credit: m.credit,
     };
   }
   const p = ikeaReady(placing.id);

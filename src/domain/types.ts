@@ -45,12 +45,23 @@ export interface Opening {
   readonly swing: "left" | "right";
 }
 
-export type ItemSource = "generic" | "ikea";
+export type ItemSource = "generic" | "ikea" | "polypizza";
+
+/** Who made a downloaded model and under which licence; shown wherever the model is. */
+export interface ItemCredit {
+  /** Ready-worded attribution, e.g. "\"Couch\" by CMHT Oculus, https://poly.pizza/m/…". */
+  readonly text: string;
+  readonly creator: string;
+  /** "CC0" or "CC-BY". */
+  readonly licence: string;
+  /** The model's page at its source. */
+  readonly url: string;
+}
 
 export interface Item {
   readonly id: string;
   readonly source: ItemSource;
-  /** Generic catalogue id ("sofa", "bed", …) or, for IKEA, the item number. */
+  /** Generic catalogue id ("sofa", "bed", …), the IKEA item number, or the Poly Pizza model id. */
   readonly type: string;
   readonly name: string;
   /** Centre of the footprint. */
@@ -70,7 +81,7 @@ export interface Item {
    * kitchen run can face the other way. Optional: plans saved before it existed read as unmirrored.
    */
   readonly mirrored?: boolean;
-  /** IKEA only: where the GLB comes from, relative to the API origin. */
+  /** IKEA and Poly Pizza: where the GLB comes from (IKEA relative to the API origin). */
   readonly modelPath?: string;
   /**
    * IKEA only, for products without a model: the procedural shape drawn in its place, guessed
@@ -78,6 +89,8 @@ export interface Item {
    */
   readonly shape?: Shape;
   readonly imageUrl?: string;
+  /** Poly Pizza only: the creator credit its licence asks for. */
+  readonly credit?: ItemCredit;
 }
 
 export type FloorMaterial = "oak" | "walnut" | "concrete" | "terrazzo" | "tile" | "carpet";
