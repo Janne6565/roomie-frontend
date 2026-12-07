@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { listAuthProviders } from "@/api/generated/auth/auth";
 import { oauthAuthorizeUrl } from "@/lib/session";
+import { ProviderIcon } from "./ProviderIcon";
 
 /**
  * One button per provider the server has credentials for. A provider without credentials is
@@ -23,8 +24,9 @@ export function ProviderButtons() {
           key={p.id}
           href={oauthAuthorizeUrl(p.id)}
           aria-label={t("welcome.continueWith", { provider: p.displayName })}
-          className="flex h-11 items-center justify-center rounded-xl border border-line2 bg-surface text-sm font-semibold text-ink no-underline hover:bg-surface2"
+          className="flex h-11 items-center justify-center gap-2 rounded-xl border border-line2 bg-surface text-sm font-semibold text-ink no-underline hover:bg-surface2"
         >
+          <ProviderIcon id={p.id} />
           {p.displayName}
         </a>
       ))}
