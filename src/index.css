@@ -13,6 +13,7 @@
   --sunken: #ece9e3;
   /* Behind product photos (white backgrounds, drawn with multiply): light in both themes. */
   --photo-tile: #ece9e3;
+  --photo-filter: none;
   --ink: #1d1c1a;
   --ink2: #45423e;
   --muted: #6b675f;
@@ -51,6 +52,8 @@
   --surface2: #211f1d;
   --sunken: #292724;
   --photo-tile: #dcd7cf;
+  /* Product shots are off-white on white; multiplied onto the tile they melt together. */
+  --photo-filter: url(#photo-lift);
   --ink: #eeebe6;
   --ink2: #d0cbc3;
   --muted: #a39e95;

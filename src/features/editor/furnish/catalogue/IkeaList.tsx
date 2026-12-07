@@ -28,11 +28,31 @@ export function IkeaList() {
     return <p className="m-0 text-xs text-muted">{t("catalogue.noResults", { query: search.query })}</p>;
   return (
     <>
+      <PhotoLiftFilter />
       <span className="text-xs text-muted">{t("catalogue.ikeaLead")}</span>
       {search.products.map((p) => (
         <IkeaCard key={p.itemNo} product={p} />
       ))}
     </>
+  );
+}
+
+/**
+ * Tone curve for product photos in dark mode (index.css --photo-filter). Maps 0..0.9 onto 0..0.75 and
+ * stretches the top 10% over the rest, so a white product on IKEA's white backdrop gets visible edges.
+ */
+function PhotoLiftFilter() {
+  const table = "0 0.083 0.167 0.25 0.333 0.417 0.5 0.583 0.667 0.75 1";
+  return (
+    <svg aria-hidden="true" className="absolute size-0">
+      <filter id="photo-lift" colorInterpolationFilters="sRGB">
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues={table} />
+          <feFuncG type="table" tableValues={table} />
+          <feFuncB type="table" tableValues={table} />
+        </feComponentTransfer>
+      </filter>
+    </svg>
   );
 }
 
@@ -60,7 +80,7 @@ function IkeaCard({ product }: { readonly product: IkeaProductDto }) {
             src={product.imageUrl}
             alt=""
             loading="lazy"
-            className="size-full object-contain mix-blend-multiply"
+            className="size-full object-contain mix-blend-multiply [filter:var(--photo-filter)]"
           />
         ) : (
           <Icon name="sofa" size={28} />
