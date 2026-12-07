@@ -16,12 +16,7 @@ export function Walls({
     <g opacity={opacity}>
       <g stroke="var(--wall)" fill="none" strokeLinejoin="miter">
         {walls.map((w) => (
-          <path
-            key={w.wall.id}
-            d={w.d}
-            strokeWidth={w.wall.thickness}
-            strokeLinecap={w.curved ? "butt" : "square"}
-          />
+          <path key={w.wall.id} d={w.d} strokeWidth={w.wall.thickness} strokeLinecap="butt" />
         ))}
       </g>
       {openings.map((f) => (

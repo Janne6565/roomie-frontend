@@ -30,8 +30,8 @@ export function Walls({ data }: { readonly data: WalkData }) {
             castShadow
             receiveShadow
           >
-            {/* Slightly longer than the segment so corners close without gaps. */}
-            <boxGeometry args={[s.length + p.thickness * 0.98, p.y1 - p.y0, p.thickness]} />
+            {/* Pieces already reach into their corners (see wallPieces), so the box is exact. */}
+            <boxGeometry args={[s.length, p.y1 - p.y0, p.thickness]} />
             <meshStandardMaterial color={WALL} roughness={0.92} />
           </mesh>
         );

@@ -1,5 +1,6 @@
 import { cornerMap, pointOnWall, tangentOnWall, wallPolyline } from "@/domain/geometry";
 import type { Opening, Plan, Point, Wall } from "@/domain/types";
+import { reach, wallReach } from "@/domain/wallJoins";
 
 export const polyPath = (points: readonly Point[], close = false): string =>
   points.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(4)} ${p.y.toFixed(4)}`).join("") +
@@ -15,13 +16,15 @@ export interface WallShape {
 
 export function wallShapes(plan: Plan): WallShape[] {
   const corners = cornerMap(plan);
+  const ends = wallReach(plan);
   return plan.walls.flatMap((wall) => {
     const a = corners.get(wall.a);
     const b = corners.get(wall.b);
-    if (!a || !b) return [];
-    return [
-      { wall, a, b, d: polyPath(wallPolyline(a, b, wall.bulge, 32)), curved: Math.abs(wall.bulge) > 1e-4 },
-    ];
+    const end = ends.get(wall.id);
+    if (!a || !b || !end) return [];
+    // Drawn with butt caps: the wall reaches past its corners only as far as wallReach says.
+    const line = [reach(a, end.a), ...wallPolyline(a, b, wall.bulge, 32), reach(b, end.b)];
+    return [{ wall, a, b, d: polyPath(line), curved: Math.abs(wall.bulge) > 1e-4 }];
   });
 }
 

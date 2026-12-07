@@ -2,6 +2,7 @@ import { isFlatItem } from "@/domain/catalogue";
 import { itemCorners } from "@/domain/furnish";
 import { cornerMap, dist, projectOnSegment, wallPolyline } from "@/domain/geometry";
 import type { Opening, Plan, Point } from "@/domain/types";
+import { wallReach } from "@/domain/wallJoins";
 
 /** One solid block of wall in plan metres: a segment, extruded from y0 to y1. */
 export interface WallPiece {
@@ -34,6 +35,7 @@ const lerp = (a: Point, b: Point, t: number): Point => ({
  */
 export function wallPieces(plan: Plan, roomHeight: number): { pieces: WallPiece[]; panes: Pane[] } {
   const corners = cornerMap(plan);
+  const reach = wallReach(plan);
   const pieces: WallPiece[] = [];
   const panes: Pane[] = [];
   for (const wall of plan.walls) {
@@ -46,6 +48,8 @@ export function wallPieces(plan: Plan, roomHeight: number): { pieces: WallPiece[
     const total = lengths.reduce((s, l) => s + l, 0);
     if (total < 1e-3) continue;
     const openings = plan.openings.filter((o) => o.wallId === wall.id);
+    const ends = reach.get(wall.id);
+    const last = lengths.length - 1;
     let start = 0;
     lengths.forEach((len, i) => {
       const p = line[i] as Point;
@@ -56,12 +60,18 @@ export function wallPieces(plan: Plan, roomHeight: number): { pieces: WallPiece[
         .map(({ o, from, to }) => ({ o, from: Math.max(0, from), to: Math.min(len, to) }))
         .sort((x, y) => x.from - y.from);
       let cursor = 0;
+      // How far a piece reaches past its segment: to the neighbours' outer face at the wall's
+      // corners (wallReach), just under half the thickness where a curved wall's segments meet so
+      // the bend closes, and not at all into an opening.
+      const joint = wall.thickness * 0.49;
+      const before = (from: number) => (from > 1e-6 ? 0 : i === 0 ? (ends?.a.extend ?? 0) : joint);
+      const after = (to: number) => (to < len - 1e-6 ? 0 : i === last ? (ends?.b.extend ?? 0) : joint);
       const solid = (from: number, to: number, y0: number, y1: number, tag: string) => {
         if (to - from < 1e-3 || y1 - y0 < 1e-3) return;
         pieces.push({
           key: `${wall.id}:${i}:${tag}`,
-          a: lerp(p, q, from / len),
-          b: lerp(p, q, to / len),
+          a: lerp(p, q, (from - before(from)) / len),
+          b: lerp(p, q, (to + after(to)) / len),
           thickness: wall.thickness,
           y0,
           y1,
