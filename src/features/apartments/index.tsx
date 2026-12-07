@@ -70,6 +70,7 @@ export function ApartmentsPage() {
                 syncing={a.syncing}
                 userId={a.userId}
                 onDelete={a.remove}
+                onDuplicate={a.duplicate}
                 onToggleSync={a.toggleSync}
                 onShare={a.share}
                 onLeave={a.leave}

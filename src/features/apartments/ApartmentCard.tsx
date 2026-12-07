@@ -16,6 +16,7 @@ interface ApartmentCardProps {
   readonly signedIn: boolean;
   readonly syncing: boolean;
   readonly onDelete: (apartment: LocalApartment) => Promise<void>;
+  readonly onDuplicate: (apartment: LocalApartment) => Promise<void>;
   readonly onToggleSync: (apartment: LocalApartment) => Promise<void>;
   readonly userId: string | null;
   readonly onShare: (apartment: LocalApartment) => void;
@@ -71,6 +72,7 @@ export function ApartmentCard(props: ApartmentCardProps) {
             signedIn={signedIn}
             userId={userId}
             onDelete={props.onDelete}
+            onDuplicate={props.onDuplicate}
             onToggleSync={props.onToggleSync}
             onShare={props.onShare}
             onLeave={props.onLeave}

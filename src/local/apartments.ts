@@ -64,6 +64,40 @@ export async function setSyncEnabled(id: string, enabled: boolean, ownerId: stri
   );
 }
 
+/**
+ * A new apartment with the source's plan, furniture and traced image. It starts as the user's
+ * own: sharing, conflicts and the server revision stay with the original, so a synced copy is
+ * created on the server by the next push like any new apartment.
+ */
+export async function duplicateApartment(
+  source: LocalApartment,
+  copy: { readonly name: string; readonly syncEnabled: boolean; readonly ownerId: string | null },
+): Promise<LocalApartment> {
+  const now = Date.now();
+  const apartment: LocalApartment = {
+    id: crypto.randomUUID(),
+    name: copy.name,
+    icon: source.icon,
+    roomHeight: source.roomHeight,
+    plan: source.plan,
+    areaSquareMetres: source.areaSquareMetres,
+    roomCount: source.roomCount,
+    createdAt: now,
+    updatedAt: now,
+    syncEnabled: copy.syncEnabled,
+    revision: null,
+    dirty: copy.syncEnabled,
+    deleted: false,
+    ownerId: copy.ownerId,
+  };
+  await db.transaction("rw", db.apartments, db.underlays, async () => {
+    await db.apartments.add(apartment);
+    const underlay = await db.underlays.get(source.id);
+    if (underlay) await db.underlays.add({ apartmentId: apartment.id, blob: underlay.blob });
+  });
+  return apartment;
+}
+
 /** Local-only apartments go at once; synced ones become tombstones until the server knows. */
 export async function deleteApartment(apartment: LocalApartment): Promise<void> {
   await db.underlays.delete(apartment.id);
