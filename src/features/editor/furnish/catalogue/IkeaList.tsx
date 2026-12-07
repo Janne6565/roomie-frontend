@@ -74,7 +74,7 @@ function IkeaCard({ product }: { readonly product: IkeaProductDto }) {
         armed || loading ? "border-[1.5px] border-accent" : "border border-line hover:border-line2",
       )}
     >
-      <span className="flex size-[92px] flex-none items-center justify-center overflow-hidden rounded-[10px] bg-photo-tile text-line2">
+      <span className="relative flex size-[92px] flex-none items-center justify-center overflow-hidden rounded-[10px] bg-photo-tile text-line2">
         {product.imageUrl ? (
           <img
             src={product.imageUrl}
@@ -84,6 +84,15 @@ function IkeaCard({ product }: { readonly product: IkeaProductDto }) {
           />
         ) : (
           <Icon name="sofa" size={28} />
+        )}
+        {product.hasModel && (
+          <span
+            title={t("catalogue.ikeaHasModel")}
+            className="absolute top-1 right-1 flex items-center gap-0.5 rounded-md bg-surface px-1 py-px font-mono text-[10px] font-semibold text-ink shadow-card"
+          >
+            <Icon name="cube" size={11} strokeWidth={2} label={t("catalogue.ikeaHasModel")} />
+            3D
+          </span>
         )}
       </span>
       <span className="flex min-w-0 flex-col gap-[3px] pt-0.5">

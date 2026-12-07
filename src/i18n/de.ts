@@ -486,6 +486,7 @@ export const de: CommonSchema = {
     genericLead_other: "{{category}} · {{count}} parametrische Möbel. Beliebig in der Größe änderbar.",
     results_one: "{{count}} Treffer",
     results_other: "{{count}} Treffer",
+    ikeaHasModel: "3D-Modell verfügbar",
     ikeaLead: "Produktdaten und 3D-Modelle werden beim Platzieren aus dem IKEA-Katalog geladen.",
     ikeaFailed: "Der IKEA-Katalog ist gerade nicht erreichbar.",
     searching: "Suche bei IKEA…",

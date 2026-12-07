@@ -478,6 +478,7 @@ export const en = {
     genericLead_other: "{{category}} · {{count}} parametric items. Resize them to any size.",
     results_one: "{{count}} result",
     results_other: "{{count}} results",
+    ikeaHasModel: "3D model available",
     ikeaLead: "Product data and 3D models load from the IKEA catalogue when you place an item.",
     ikeaFailed: "The IKEA catalogue could not be reached.",
     searching: "Searching IKEA…",

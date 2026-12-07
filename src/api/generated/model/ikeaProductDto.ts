@@ -17,4 +17,6 @@ export interface IkeaProductDto {
   imageUrl?: string | null;
   /** @nullable */
   productUrl?: string | null;
+  /** @nullable */
+  hasModel?: boolean | null;
 }
