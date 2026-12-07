@@ -420,6 +420,7 @@ export const de: CommonSchema = {
     keepWorking: "Du kannst weiterarbeiten",
     panel: {
       title: "Einrichten",
+      showImage: "Grundriss-Bild zeigen",
       hint: "Wähl etwas aus dem Katalog und klick dann in einen Raum, um es zu platzieren. Ziehen verschiebt, der runde Griff dreht, die eckigen Griffe ändern die Größe.",
     },
     item: {

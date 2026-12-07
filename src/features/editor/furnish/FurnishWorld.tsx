@@ -7,6 +7,7 @@ import { Floors } from "../canvas/layers/Floors";
 import { openingFrames, wallShapes } from "../canvas/layers/geometryPaths";
 import { Items } from "../canvas/layers/Items";
 import { ItemTopView } from "../canvas/layers/ItemTopView";
+import { OVER_IMAGE, Underlay } from "../canvas/layers/Underlay";
 import { Walls } from "../canvas/layers/Walls";
 import { itemFor, settle } from "./placement";
 
@@ -19,6 +20,8 @@ interface FurnishWorldProps {
   readonly rug: { start: Point; end: Point } | null;
   readonly clearance: boolean;
   readonly snapToWalls: boolean;
+  /** Floor plan image to draw under the plan, or null to hide it. */
+  readonly imageUrl: string | null;
 }
 
 const GHOST = { fill: "var(--accent-soft)", line: "var(--accent)", inner: "var(--accent-soft)" };
@@ -34,15 +37,20 @@ export function FurnishWorld({
   rug,
   clearance,
   snapToWalls,
+  imageUrl,
 }: FurnishWorldProps) {
   const walls = useMemo(() => wallShapes(plan), [plan]);
   const openings = useMemo(() => openingFrames(plan), [plan]);
+  const overImage = Boolean(plan.underlay && imageUrl);
   const ghost = placing && pointer ? itemFor(placing, pointer, (id) => id) : null;
   const settled = ghost ? settle(plan, ghost, snapToWalls, false) : null;
   return (
     <>
       <FloorPatterns />
-      <Floors rooms={rooms} finishes />
+      {plan.underlay && imageUrl && (
+        <Underlay underlay={{ ...plan.underlay, visible: true }} url={imageUrl} />
+      )}
+      <Floors rooms={rooms} finishes opacity={overImage ? OVER_IMAGE.floors : 1} />
       {clearance &&
         plan.items
           .filter((i) => i.height > 0.05)
@@ -67,7 +75,7 @@ export function FurnishWorld({
             </g>
           ))}
       <Items items={plan.items} selectedId={selected?.id ?? null} />
-      <Walls walls={walls} openings={openings} />
+      <Walls walls={walls} openings={openings} opacity={overImage ? OVER_IMAGE.walls : 1} />
       {settled && (
         <g
           transform={`translate(${settled.x} ${settled.y}) rotate(${settled.rotation})`}

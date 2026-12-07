@@ -414,6 +414,7 @@ export const en = {
     keepWorking: "You can keep working",
     panel: {
       title: "Furnish",
+      showImage: "Show floor plan image",
       hint: "Pick something from the catalogue, then click in a room to place it. Drag to move, use the round handle to rotate and the square handles to resize.",
     },
     item: {

@@ -5,13 +5,15 @@ export function Walls({
   walls,
   openings,
   dim = false,
+  opacity = dim ? 0.55 : 1,
 }: {
   readonly walls: readonly WallShape[];
   readonly openings: readonly OpeningFrame[];
   readonly dim?: boolean;
+  readonly opacity?: number;
 }) {
   return (
-    <g opacity={dim ? 0.55 : 1}>
+    <g opacity={opacity}>
       <g stroke="var(--wall)" fill="none" strokeLinejoin="miter">
         {walls.map((w) => (
           <path

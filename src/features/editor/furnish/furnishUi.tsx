@@ -20,6 +20,8 @@ export interface FurnishUi {
   readonly setSnapToWalls: (on: boolean) => void;
   readonly clearance: boolean;
   readonly setClearance: (on: boolean) => void;
+  readonly showImage: boolean;
+  readonly setShowImage: (on: boolean) => void;
   readonly floor: FloorMaterial;
   readonly setFloor: (floor: FloorMaterial) => void;
   readonly ikea: IkeaImport;
@@ -35,6 +37,7 @@ export function FurnishUiProvider({ children }: { readonly children: ReactNode }
   const [collapsed, setCollapsed] = useState(false);
   const [snapToWalls, setSnapToWalls] = useState(true);
   const [clearance, setClearance] = useState(false);
+  const [showImage, setShowImage] = useState(false);
   const [floor, setFloor] = useState<FloorMaterial>("oak");
   const ikea = useIkeaImport();
   const poly = usePolyPizzaImport();
@@ -52,12 +55,14 @@ export function FurnishUiProvider({ children }: { readonly children: ReactNode }
       setSnapToWalls,
       clearance,
       setClearance,
+      showImage,
+      setShowImage,
       floor,
       setFloor,
       ikea,
       poly,
     }),
-    [tab, category, query, collapsed, snapToWalls, clearance, floor, ikea, poly],
+    [tab, category, query, collapsed, snapToWalls, clearance, showImage, floor, ikea, poly],
   );
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }

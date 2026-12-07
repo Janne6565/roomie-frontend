@@ -6,10 +6,13 @@ export function Floors({
   rooms,
   finishes,
   selectedKey,
+  opacity = 1,
 }: {
   readonly rooms: readonly Room[];
   readonly finishes: boolean;
   readonly selectedKey?: string | null;
+  /** Below 1 lets the floor plan image underneath show through the fills. */
+  readonly opacity?: number;
 }) {
   return (
     <g>
@@ -18,6 +21,7 @@ export function Floors({
           key={room.key}
           d={polyPath(room.polygon, true)}
           fill={finishes ? `url(#floor-${room.floor})` : "var(--room-fill)"}
+          fillOpacity={opacity}
           stroke={room.key === selectedKey ? "var(--accent)" : "none"}
           strokeWidth={room.key === selectedKey ? 2 : 0}
           vectorEffect="non-scaling-stroke"

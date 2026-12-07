@@ -1,5 +1,8 @@
 import type { Underlay as UnderlayPlacement } from "@/domain/types";
 
+/** How much of the plan stays opaque while the floor plan image is shown underneath it. */
+export const OVER_IMAGE = { floors: 0.45, walls: 0.85 } as const;
+
 /** The traced floor plan image, placed in plan metres. */
 export function Underlay({
   underlay,

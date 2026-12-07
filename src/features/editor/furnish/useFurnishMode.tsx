@@ -18,6 +18,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { toastShown } from "@/store/uiSlice";
 import type { CanvasPointerEvent } from "../canvas/PlanCanvas";
 import { useMeasureTool } from "../layout/tools/useMeasureTool";
+import { useUnderlayImage } from "../layout/useUnderlayImage";
 import { isTyping } from "../shell/keyboard";
 import { FurnishOverlay } from "./FurnishOverlay";
 import { FurnishWorld } from "./FurnishWorld";
@@ -33,6 +34,7 @@ export function useFurnishMode() {
   const { plan, view, selection, placing, units, pointer, snapping } = editor;
   const tool = editor.furnishTool;
   const rooms = useMemo(() => detectRooms(plan), [plan]);
+  const image = useUnderlayImage(ui.showImage ? editor.apartmentId : null, { trace: false });
   const edit = (next: Plan, history: "push" | "replace" = "push") =>
     dispatch(planEdited({ plan: next, history }));
   const select = (next: Selection | null) => dispatch(selected(next));
@@ -128,6 +130,7 @@ export function useFurnishMode() {
       rug={tools.rug}
       clearance={ui.clearance}
       snapToWalls={ui.snapToWalls}
+      imageUrl={ui.showImage ? image.url : null}
     />
   );
   const overlay = (v: View) => (
