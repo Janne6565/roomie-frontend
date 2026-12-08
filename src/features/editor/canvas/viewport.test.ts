@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MAX_ZOOM, pinchView, toPlan, toScreen } from "./viewport";
+import { MAX_ZOOM, pinchView, toPlan, toScreen, wheelZoomFactor } from "./viewport";
 
 const start = { zoom: 60, x: 1, y: 2 };
 
@@ -30,5 +30,22 @@ describe("pinchView", () => {
     const from = { a: { x: 0, y: 0 }, b: { x: 1, y: 0 } };
     const to = { a: { x: 0, y: 0 }, b: { x: 1000, y: 0 } };
     expect(pinchView(start, from, to).zoom).toBe(MAX_ZOOM);
+  });
+});
+
+describe("wheelZoomFactor", () => {
+  it("leaves small trackpad pinch deltas as they were", () => {
+    expect(wheelZoomFactor(4)).toBeCloseTo(Math.exp(-0.04));
+    expect(wheelZoomFactor(-4)).toBeCloseTo(Math.exp(0.04));
+  });
+
+  it("caps one mouse-wheel notch to a gentle step", () => {
+    expect(wheelZoomFactor(-100)).toBeCloseTo(Math.exp(0.2));
+    expect(wheelZoomFactor(100)).toBeCloseTo(Math.exp(-0.2));
+  });
+
+  it("treats line deltas as pixels", () => {
+    expect(wheelZoomFactor(-3, 1)).toBeCloseTo(Math.exp(0.2));
+    expect(wheelZoomFactor(-0.5, 1)).toBeCloseTo(Math.exp(0.08));
   });
 });

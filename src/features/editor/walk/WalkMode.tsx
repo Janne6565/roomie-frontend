@@ -1,7 +1,6 @@
 import { Canvas } from "@react-three/fiber";
 import { useTranslation } from "react-i18next";
-import { resolvedTheme } from "@/features/theme/ThemeSync";
-import { useAppSelector } from "@/store/hooks";
+import { useResolvedTheme } from "@/features/theme/ThemeSync";
 import { MiniMap } from "./hud/MiniMap";
 import {
   ControlsHelp,
@@ -24,8 +23,7 @@ import { useWalkModeLogic } from "./useWalkModeLogic";
 export function WalkMode() {
   const { t } = useTranslation();
   const w = useWalkModeLogic();
-  useAppSelector((s) => s.ui.theme);
-  const dark = resolvedTheme() === "dark";
+  const dark = useResolvedTheme() === "dark";
   const firstPerson = w.view === "firstperson";
   const background = firstPerson ? "#E9EEF1" : dark ? "#1A1917" : "#EFECE6";
   return (

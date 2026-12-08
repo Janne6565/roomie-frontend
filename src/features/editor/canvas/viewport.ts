@@ -30,6 +30,21 @@ export function zoomAround(
   return { zoom, x: fixed.x - anchor.x / zoom, y: fixed.y - anchor.y / zoom };
 }
 
+/** Largest zoom step from one wheel event, in pixel-delta units: one mouse-wheel notch, ~22 %. */
+const WHEEL_ZOOM_STEP_MAX = 20;
+const WHEEL_ZOOM_SENSITIVITY = 0.01;
+
+/**
+ * Zoom factor for a ⌘/Ctrl-wheel event. Trackpad pinches send many small deltas and pass through
+ * unchanged; a mouse wheel sends ~100 per notch, which is capped so one notch is a gentle step
+ * instead of nearly tripling the zoom. Line and page deltas (Firefox) are turned into pixels first.
+ */
+export function wheelZoomFactor(deltaY: number, deltaMode = 0): number {
+  const pixels = deltaY * (deltaMode === 1 ? 16 : deltaMode === 2 ? 400 : 1);
+  const step = Math.max(-WHEEL_ZOOM_STEP_MAX, Math.min(WHEEL_ZOOM_STEP_MAX, pixels));
+  return Math.exp(-step * WHEEL_ZOOM_SENSITIVITY);
+}
+
 /** Two touch points on screen, as at the start and during a pinch. */
 export interface Pinch {
   readonly a: Point;

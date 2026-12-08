@@ -1,15 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { IconButton } from "@/components/Button";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useAppDispatch } from "@/store/hooks";
 import { themeChanged } from "@/store/uiSlice";
-import { resolvedTheme } from "./ThemeSync";
+import { useResolvedTheme } from "./ThemeSync";
 
 export function ThemeToggle() {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
-  // Re-render on change; the resolved value itself lives on <html>.
-  useAppSelector((s) => s.ui.theme);
-  const isDark = resolvedTheme() === "dark";
+  const isDark = useResolvedTheme() === "dark";
   return (
     <IconButton
       icon={isDark ? "sun" : "moon"}
