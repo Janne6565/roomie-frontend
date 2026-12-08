@@ -60,7 +60,13 @@ function JoinActions({ logic, note }: { readonly logic: Logic; readonly note: st
       )}
       <p className="m-0 text-[13px] leading-normal text-muted">{note}</p>
       <div className="flex flex-col gap-2">
-        <Button size="lg" icon="arrowRight" loading={logic.joining} onClick={logic.join}>
+        <Button
+          action="invite.accept"
+          size="lg"
+          icon="arrowRight"
+          loading={logic.joining}
+          onClick={logic.join}
+        >
           {logic.joining ? t("invite.joining") : t("invite.join")}
         </Button>
         <Button size="lg" variant="ghost" disabled={logic.joining} onClick={logic.goToApartments}>

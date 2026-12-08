@@ -61,6 +61,10 @@ export function AccountButton({ compact = false }: { readonly compact?: boolean 
               {t("account.signIn")}
             </Item>
           )}
+          <Menu.Separator className="my-1 h-px bg-line" />
+          <Item icon="shield" onSelect={a.openDiagnostics}>
+            {t("account.diagnostics")}
+          </Item>
         </Menu.Content>
       </Menu.Portal>
     </Menu.Root>
@@ -72,7 +76,7 @@ function Item({
   onSelect,
   children,
 }: {
-  readonly icon: "exit" | "lock" | "cloud";
+  readonly icon: "exit" | "lock" | "cloud" | "shield";
   readonly onSelect: () => void;
   readonly children: string;
 }) {

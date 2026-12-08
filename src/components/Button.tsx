@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { UserActionName } from "@/diagnostics/userActions";
 import { cn } from "@/lib/utils";
 import { Icon, type IconName } from "./Icon";
 
@@ -28,6 +29,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   readonly loading?: boolean;
   readonly icon?: IconName;
   readonly trailing?: ReactNode;
+  /**
+   * Times a press of this button as a Faro user action, grouping the requests it sets off.
+   * Only the name is sent, never the label or anything typed; see `diagnostics/userActions`.
+   */
+  readonly action?: UserActionName;
 }
 
 /** Disabled while `loading`; a spinning refresh glyph stands in for the icon so the width barely moves. */
@@ -37,6 +43,7 @@ export function Button({
   loading = false,
   icon,
   trailing,
+  action,
   disabled,
   className,
   children,
@@ -49,6 +56,7 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
+      data-faro-user-action-name={action}
       className={cn(
         "inline-flex shrink-0 items-center justify-center gap-2 font-semibold whitespace-nowrap transition-[opacity,background-color] disabled:bg-sunken disabled:text-muted disabled:border-transparent",
         variants[variant],

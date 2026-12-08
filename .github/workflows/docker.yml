@@ -30,6 +30,17 @@ jobs:
         with:
           context: .
           push: true
+          # Repository variables, not secrets: the Faro collector nginx proxies /faro/collect to
+          # (empty means an image with no diagnostics at all) and where source maps go.
+          build-args: |
+            FARO_UPSTREAM=${{ vars.FARO_UPSTREAM }}
+            FARO_SOURCEMAP_ENDPOINT=${{ vars.FARO_SOURCEMAP_ENDPOINT }}
+            FARO_APP_ID=${{ vars.FARO_APP_ID }}
+            FARO_STACK_ID=${{ vars.FARO_STACK_ID }}
+            GIT_SHA=${{ github.sha }}
+          # Mounted for the build step only, never stored in a layer. Unset means no upload.
+          secrets: |
+            faro_api_key=${{ secrets.FARO_API_KEY }}
           tags: |
             ${{ env.IMAGE }}:${{ steps.vars.outputs.tag }}
             ${{ env.IMAGE }}:latest

@@ -51,7 +51,7 @@ export function AuthForm() {
           {t(`welcome.errors.${f.error}`)}
         </p>
       )}
-      <Button type="submit" variant="strong" loading={f.pending} disabled={!f.canSubmit}>
+      <Button action="auth.submit" type="submit" variant="strong" loading={f.pending} disabled={!f.canSubmit}>
         {register ? t("welcome.createAccount") : t("welcome.signIn")}
       </Button>
       <span className="text-center text-[13px] text-muted">

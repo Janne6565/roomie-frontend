@@ -29,7 +29,13 @@ export function InviteLinkSection({
             <span className="text-[13.5px] font-semibold">{t("share.noLink")}</span>
             <span className="text-xs text-muted">{t("share.noLinkBody")}</span>
           </span>
-          <Button size="sm" icon="plus" loading={share.creatingLink} onClick={share.createLink}>
+          <Button
+            action="share.create-link"
+            size="sm"
+            icon="plus"
+            loading={share.creatingLink}
+            onClick={share.createLink}
+          >
             {t("share.createLink")}
           </Button>
         </div>

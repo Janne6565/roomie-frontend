@@ -1,3 +1,11 @@
+// Before React renders, so an error thrown during the first render is still caught. Reads the stored
+// consent synchronously and does nothing at all if this browser has not answered, answered
+// NOTHING, or the build was given no collector URL.
+import { startDiagnostics } from "./diagnostics/faro";
+import { readDiagnosticsLevel } from "./local/diagnosticsConsent";
+
+startDiagnostics(readDiagnosticsLevel());
+
 // Self-hosted fonts: loading them from Google would send every visitor's IP there without consent.
 import "@fontsource-variable/dm-sans/wght.css";
 import "@fontsource/dm-mono/400.css";

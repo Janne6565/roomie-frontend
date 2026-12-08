@@ -86,6 +86,7 @@ export const en = {
     deleteConfirmBody:
       "Synced copies of your apartments are removed from the server. Everything stored on this device stays here.",
     local: "Working locally",
+    diagnostics: "Diagnostics",
   },
   sync: {
     allSynced: "All synced",
@@ -793,5 +794,71 @@ export const en = {
     closeAndGo: "Close and go to My apartments",
     closeAndGoHint: "The apartment and any unsaved changes are removed from this device.",
     someone: "Someone",
+  },
+  diagnostics: {
+    eyebrow: "Diagnostics · your call",
+    title: "How much may Roomie tell us when it breaks?",
+    body: "Pick one. Nothing is collected until you do, and the account menu changes it later.",
+    save: "Save choice",
+    savePrompt: "Pick one of the three to continue.",
+    detailLink: "What each level collects",
+    provider: "Grafana Cloud · EU",
+    privacyPolicy: "Privacy policy",
+    level: {
+      anonymous: {
+        title: "Anonymous only",
+        short: "Errors and timings, no session ID, nothing tied to your account.",
+        hint: "no session ID, no account link",
+      },
+      full: {
+        title: "Full",
+        short: "Adds a random per-tab session ID, your account and the backend trace.",
+        hint: "adds a per-tab session ID, your account, the backend trace",
+      },
+      nothing: {
+        title: "Nothing",
+        short: "No diagnostics leave your device.",
+        hint: "no diagnostics leave your device",
+      },
+    },
+    detail: {
+      anonymousHeading: "Anonymous only",
+      anonymous1: "JavaScript errors and crash reports, with the page they happened on",
+      anonymous2: "Page load and responsiveness timings",
+      anonymous3: "Your browser and device type",
+      anonymous4:
+        "No session identifier, no account link and no apartment IDs, so two errors from you cannot be connected to each other",
+      fullHeading: "Full adds",
+      full1:
+        "A session identifier, randomly generated for the tab you are in and cleared when that tab closes",
+      full2: "A link to your signed-in Roomie account",
+      full3:
+        "The pages you visit in that session, which of the main buttons you press and how long each took, and the backend trace behind it",
+      eitherHeading: "Either way",
+      either1:
+        "Sent to Grafana Cloud in the EU region (Frankfurt) and kept there for 14 days. Not sold, and never used for advertising.",
+      either2: "Your IP address is not passed on. Our own server forwards the data without it.",
+      either3:
+        "No apartment names, no plans, no furniture, no images, no search terms and no invite links. Your apartments are not part of this at either level.",
+      back: "Back to the choice",
+    },
+    ack: {
+      anonymousTitle: "Anonymous diagnostics are on. Thank you.",
+      anonymousBody: "No session ID, no account link. The account menu changes the level.",
+      fullTitle: "Full diagnostics are on. Thank you.",
+      fullBody: "Session ID and account link included. The account menu changes the level.",
+      nothingTitle: "Nothing will be collected.",
+      nothingBody: "We won't ask again. The account menu has it if you change your mind.",
+      undo: "Undo",
+      dismiss: "Dismiss",
+    },
+    dialog: {
+      title: "Diagnostics",
+      body: "What Roomie may send us when it breaks.",
+      receiptAnonymous: "Anonymous only since {{date}}. Tap another row and it changes at once.",
+      receiptFull: "Full since {{date}}. Tap another row and it changes at once.",
+      receiptNothing: "Nothing, chosen {{date}}. We will not ask again.",
+      receiptUnset: "Not answered yet.",
+    },
   },
 } as const;
