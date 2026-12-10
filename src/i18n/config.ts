@@ -1,5 +1,6 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
+import { setUnnamedRoomName } from "@/domain/rooms";
 import { type AppLanguage, defaultNS, resources } from "./resources";
 
 const LANGUAGE_KEY = "roomie-language";
@@ -25,5 +26,7 @@ void i18n.use(initReactI18next).init({
   defaultNS,
   interpolation: { escapeValue: false },
 });
+
+setUnnamedRoomName((n) => i18n.t("layout.room.unnamed", { n }));
 
 export default i18n;

@@ -319,6 +319,7 @@ export const en = {
     },
     room: {
       name: "Name",
+      unnamed: "Room {{n}}",
       floor: "Floor",
       counts: "Counts towards living area",
       countsAs: "{{area}} · counts {{counted}}",

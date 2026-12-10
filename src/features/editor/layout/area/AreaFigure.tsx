@@ -44,7 +44,12 @@ export function AreaFigure({
     });
     return {
       viewBox: `${box.minX - pad} ${box.minY - pad} ${box.maxX - box.minX + 2 * pad} ${box.maxY - box.minY + 2 * pad}`,
-      rooms: detectRooms(plan).map((r) => ({ d: polyPath(r.polygon, true), share: r.share, label: r.label })),
+      rooms: detectRooms(plan).map((r) => ({
+        d: polyPath(r.polygon, true),
+        share: r.share,
+        label: r.label,
+        name: r.name,
+      })),
       walls,
       font: span / 32,
     };
@@ -63,22 +68,34 @@ export function AreaFigure({
       {drawing.rooms.map((r) => (
         <path key={r.d} d={r.d} fill="var(--room-fill)" fillOpacity={r.share < 1 ? 0.35 : 1} />
       ))}
-      {drawing.rooms
-        .filter((r) => r.share < 1)
-        .map((r) => (
-          <text
-            key={`s${r.d}`}
-            x={r.label.x}
-            y={r.label.y}
-            textAnchor="middle"
-            dominantBaseline="middle"
-            fontFamily="DM Mono, monospace"
-            fontSize={drawing.font}
-            fill="var(--accent-ink)"
-          >
-            {Math.round(r.share * 100)} %
-          </text>
-        ))}
+      {drawing.rooms.map((r) => (
+        <text
+          key={`n${r.d}`}
+          x={r.label.x}
+          y={r.label.y}
+          textAnchor="middle"
+          fontFamily="DM Sans Variable, sans-serif"
+          fontSize={drawing.font * 1.15}
+          fontWeight={600}
+          fill="var(--ink2)"
+        >
+          <tspan x={r.label.x} dy={r.share < 1 ? -drawing.font * 0.3 : drawing.font * 0.35}>
+            {r.name}
+          </tspan>
+          {r.share < 1 && (
+            <tspan
+              x={r.label.x}
+              dy={drawing.font * 1.3}
+              fontFamily="DM Mono, monospace"
+              fontSize={drawing.font}
+              fontWeight={400}
+              fill="var(--accent-ink)"
+            >
+              {Math.round(r.share * 100)} %
+            </tspan>
+          )}
+        </text>
+      ))}
       {drawing.walls.map((w) => (
         <path
           key={w.id}

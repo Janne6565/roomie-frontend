@@ -323,6 +323,7 @@ export const de: CommonSchema = {
     },
     room: {
       name: "Name",
+      unnamed: "Raum {{n}}",
       floor: "Boden",
       counts: "Zählt zur Wohnfläche",
       countsAs: "{{area}} · zählt {{counted}}",

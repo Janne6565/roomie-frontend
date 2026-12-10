@@ -35,6 +35,13 @@ interface HalfEdge {
 
 const MIN_ROOM_AREA = 0.25;
 
+let nameUnnamed = (n: number): string => `Room ${n}`;
+
+/** How rooms without a name are called, "Room 3"; the app sets it from the current language. */
+export function setUnnamedRoomName(name: (n: number) => string): void {
+  nameUnnamed = name;
+}
+
 /**
  * Rooms are the bounded faces of the wall graph. Each wall is two half-edges; leaving every vertex
  * by the next half-edge clockwise from the one we arrived on walks each face exactly once. The
@@ -121,7 +128,7 @@ function attachMeta(plan: Plan, rooms: Room[]): Room[] {
     return {
       ...room,
       meta,
-      name: meta?.name ?? `Room ${index + 1}`,
+      name: meta?.name ?? nameUnnamed(index + 1),
       floor: meta?.floor ?? plan.defaultFloor,
       share: meta?.countedShare ?? 1,
     };
