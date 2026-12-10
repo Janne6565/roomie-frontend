@@ -21,7 +21,8 @@ export function Floors({
           key={room.key}
           d={polyPath(room.polygon, true)}
           fill={finishes ? `url(#floor-${room.floor})` : "var(--room-fill)"}
-          fillOpacity={opacity}
+          // Balconies and other part-counted areas stay lighter in Layout, so they read as outside.
+          fillOpacity={!finishes && room.share < 1 ? opacity * 0.35 : opacity}
           stroke={room.key === selectedKey ? "var(--accent)" : "none"}
           strokeWidth={room.key === selectedKey ? 2 : 0}
           vectorEffect="non-scaling-stroke"

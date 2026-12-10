@@ -8,7 +8,8 @@ import { detectRooms } from "@/domain/rooms";
 import type { Point } from "@/domain/types";
 import { formatArea } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { Panel, PanelSection } from "../../shell/Panel";
+import { Panel, PanelNote, PanelSection } from "../../shell/Panel";
+import { CountedSharePicker } from "./CountedSharePicker";
 import { usePlanEdit } from "./usePlanEdit";
 
 export function RoomPanel({ at }: { readonly at: Point }) {
@@ -23,7 +24,18 @@ export function RoomPanel({ at }: { readonly at: Point }) {
     if (trimmed && trimmed !== room.name) edit(updateRoom(plan, at, { name: trimmed }));
   };
   return (
-    <Panel label={t("layout.panel.label")} title={room.name} sub={formatArea(room.area)}>
+    <Panel
+      label={t("layout.panel.label")}
+      title={room.name}
+      sub={
+        room.share < 1
+          ? t("layout.room.countsAs", {
+              area: formatArea(room.area),
+              counted: formatArea(room.area * room.share),
+            })
+          : formatArea(room.area)
+      }
+    >
       <PanelSection title={t("layout.room.name")}>
         <FormField
           label={t("layout.room.name")}
@@ -32,6 +44,14 @@ export function RoomPanel({ at }: { readonly at: Point }) {
           onBlur={commit}
           onKeyDown={(e) => e.key === "Enter" && commit()}
         />
+      </PanelSection>
+      <PanelSection title={t("layout.room.counts")}>
+        <CountedSharePicker
+          label={t("layout.room.counts")}
+          value={room.share}
+          onChange={(share) => edit(updateRoom(plan, at, { countedShare: share }))}
+        />
+        <PanelNote>{t("layout.room.countsNote")}</PanelNote>
       </PanelSection>
       <PanelSection title={t("layout.room.floor")}>
         <div className="grid grid-cols-3 gap-2">

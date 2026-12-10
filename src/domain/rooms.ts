@@ -19,6 +19,8 @@ export interface Room {
   readonly meta: RoomMeta | null;
   readonly name: string;
   readonly floor: FloorMaterial;
+  /** Share of `area` that counts towards the living area; below 1 for balconies and the like. */
+  readonly share: number;
 }
 
 interface HalfEdge {
@@ -94,6 +96,7 @@ export function detectRooms(plan: Plan): Room[] {
         meta: null,
         name: "",
         floor: plan.defaultFloor,
+        share: 1,
       });
     }
   }
@@ -120,6 +123,7 @@ function attachMeta(plan: Plan, rooms: Room[]): Room[] {
       meta,
       name: meta?.name ?? `Room ${index + 1}`,
       floor: meta?.floor ?? plan.defaultFloor,
+      share: meta?.countedShare ?? 1,
     };
   });
 }
@@ -130,8 +134,9 @@ function push(map: Map<string, HalfEdge[]>, key: string, edge: HalfEdge): void {
   else map.set(key, [edge]);
 }
 
+/** The living area: each room's floor area times the share it counts with. */
 export function totalArea(rooms: readonly Room[]): number {
-  return rooms.reduce((sum, room) => sum + room.area, 0);
+  return rooms.reduce((sum, room) => sum + room.area * room.share, 0);
 }
 
 export function roomAt(rooms: readonly Room[], p: Point): Room | undefined {

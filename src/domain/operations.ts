@@ -233,8 +233,12 @@ export function duplicateItem(plan: Plan, id: string): { plan: Plan; itemId: str
   return addItem(plan, { ...rest, x: item.x + 0.3, y: item.y + 0.3 });
 }
 
-/** Names or re-floors the room around `at`, creating its meta anchor on first edit. */
-export function updateRoom(plan: Plan, at: Point, patch: Partial<Pick<RoomMeta, "name" | "floor">>): Plan {
+/** Names, re-floors or re-weights the room around `at`, creating its meta anchor on first edit. */
+export function updateRoom(
+  plan: Plan,
+  at: Point,
+  patch: Partial<Pick<RoomMeta, "name" | "floor" | "countedShare">>,
+): Plan {
   const room = detectRooms(plan).find((r) => pointInPolygon(at, r.polygon));
   if (!room) return plan;
   if (room.meta) {

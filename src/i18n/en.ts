@@ -317,7 +317,15 @@ export const en = {
       swingIn: "One side",
       swingOut: "Other side",
     },
-    room: { name: "Name", floor: "Floor" },
+    room: {
+      name: "Name",
+      floor: "Floor",
+      counts: "Counts towards living area",
+      countsAs: "{{area}} · counts {{counted}}",
+      countsNote:
+        "In Germany, balconies, loggias and terraces usually count a quarter, at most half. Space under 2 m ceiling height counts half, under 1 m not at all (§ 4 WoFlV).",
+      share: { full: "Living", half: "Half", quarter: "Balcony", none: "None" },
+    },
     plan: {
       title: "Plan",
       rooms: "Rooms",
@@ -394,6 +402,9 @@ export const en = {
       noteClosest_other:
         "Closest fit: ×{{scale}}, {{count}} walls adjusted. The locked lengths and the area don’t fit together exactly.",
       apply: "Apply lengths",
+      countsFor: "Share of {{name}} that counts",
+      sharesNote:
+        "A balcony is a room of its own: sketch it along, set it to 25 % here and it counts that much towards the total.",
       reference: "Reference image",
       referenceEmpty: "Put the floor plan from the listing next to your sketch to compare.",
       referenceAdd: "Add image",

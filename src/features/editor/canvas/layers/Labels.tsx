@@ -51,6 +51,7 @@ export function RoomLabels({
                 fill="var(--muted)"
               >
                 {formatArea(room.area)}
+                {room.share < 1 && ` · ${Math.round(room.share * 100)} %`}
               </text>
             )}
           </g>

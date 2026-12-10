@@ -3,13 +3,14 @@ import { Button } from "@/components/Button";
 import { Icon } from "@/components/Icon";
 import { NumberField } from "@/components/NumberField";
 import { cornerMap, wallLength } from "@/domain/geometry";
-import { updateWall } from "@/domain/operations";
+import { updateRoom, updateWall } from "@/domain/operations";
 import { formatArea } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { areaTargetChanged, planEdited } from "@/store/editorSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { toastShown } from "@/store/uiSlice";
 import { Panel, PanelFooter, PanelNote, PanelSection } from "../../shell/Panel";
+import { CountedSharePicker } from "../panels/CountedSharePicker";
 import { unitField } from "../panels/usePlanEdit";
 import { useAreaSolution } from "./useAreaSolution";
 
@@ -35,13 +36,20 @@ export function AreaPanel() {
           className="[&>label]:sr-only"
         />
         {rooms.map((r) => (
-          <div key={r.key} className="flex justify-between text-[13px] text-ink2">
-            {r.name}
-            <span className="font-mono text-xs text-muted">
-              {formatArea(solution ? r.area * solution.scale ** 2 : r.area)}
+          <div key={r.key} className="flex items-center gap-2 text-[13px] text-ink2">
+            <span className="min-w-0 flex-1 truncate">{r.name}</span>
+            <CountedSharePicker
+              compact
+              label={t("layout.area.countsFor", { name: r.name })}
+              value={r.share}
+              onChange={(share) => edit(updateRoom(plan, r.label, { countedShare: share }))}
+            />
+            <span className="w-16 text-right font-mono text-xs text-muted">
+              {formatArea(r.area * r.share * (solution ? solution.scale ** 2 : 1))}
             </span>
           </div>
         ))}
+        <PanelNote>{t("layout.area.sharesNote")}</PanelNote>
       </PanelSection>
       <PanelSection title={t("layout.area.lengths")}>
         {plan.walls.map((w, i) => {

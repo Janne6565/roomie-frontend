@@ -321,7 +321,15 @@ export const de: CommonSchema = {
       swingIn: "Eine Seite",
       swingOut: "Andere Seite",
     },
-    room: { name: "Name", floor: "Boden" },
+    room: {
+      name: "Name",
+      floor: "Boden",
+      counts: "Zählt zur Wohnfläche",
+      countsAs: "{{area}} · zählt {{counted}}",
+      countsNote:
+        "Balkone, Loggien und Terrassen zählen meist zu 25 %, höchstens zu 50 %. Flächen unter 2 m Raumhöhe zählen zur Hälfte, unter 1 m gar nicht (§ 4 WoFlV).",
+      share: { full: "Wohnraum", half: "Hälfte", quarter: "Balkon", none: "Nicht" },
+    },
     plan: {
       title: "Grundriss",
       rooms: "Räume",
@@ -400,6 +408,9 @@ export const de: CommonSchema = {
       noteClosest_other:
         "Beste Annäherung: ×{{scale}}, {{count}} Wände angepasst. Festgelegte Längen und Fläche passen nicht exakt zusammen.",
       apply: "Längen übernehmen",
+      countsFor: "{{name}} zählt zur Wohnfläche mit",
+      sharesNote:
+        "Ein Balkon ist ein eigener Raum: skizzier ihn mit, stell ihn hier auf 25 %, dann zählt er so zur Gesamtfläche.",
       reference: "Referenzbild",
       referenceEmpty: "Leg den Grundriss aus dem Exposé daneben, um deine Skizze damit zu vergleichen.",
       referenceAdd: "Bild hinzufügen",

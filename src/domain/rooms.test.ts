@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { addRoomRectangle, updateRoom } from "./operations";
 import { detectRooms, totalArea } from "./rooms";
 import { EMPTY_PLAN, type Plan, type Wall } from "./types";
 
@@ -102,5 +103,19 @@ describe("detectRooms", () => {
     const rooms = detectRooms(p);
     expect(rooms).toHaveLength(1);
     expect(rooms[0]?.area).toBeCloseTo(12);
+  });
+});
+
+describe("totalArea with counted shares", () => {
+  it("counts a balcony a quarter", () => {
+    let sketch = addRoomRectangle(EMPTY_PLAN, { x: 0, y: 0 }, { x: 5, y: 4 }, 0.1, 0.05);
+    sketch = addRoomRectangle(sketch, { x: 5, y: 0 }, { x: 7, y: 4 }, 0.1, 0.05);
+    const before = detectRooms(sketch);
+    const balcony = before.find((r) => Math.abs(r.area - 8) < 0.01);
+    expect(balcony).toBeDefined();
+    sketch = updateRoom(sketch, balcony?.label ?? { x: 0, y: 0 }, { countedShare: 0.25 });
+    const rooms = detectRooms(sketch);
+    expect(rooms.find((r) => Math.abs(r.area - 8) < 0.01)?.share).toBe(0.25);
+    expect(totalArea(rooms)).toBeCloseTo(20 + 8 * 0.25);
   });
 });

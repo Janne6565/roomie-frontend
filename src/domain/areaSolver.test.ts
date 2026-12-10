@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { solveForArea } from "./areaSolver";
 import { dist } from "./geometry";
+import { addRoomRectangle, updateRoom } from "./operations";
 import { detectRooms, totalArea } from "./rooms";
 import { EMPTY_PLAN, type Plan, type Wall } from "./types";
 
@@ -44,5 +45,17 @@ describe("solveForArea", () => {
 
   it("gives up on a plan without rooms", () => {
     expect(solveForArea({ ...EMPTY_PLAN }, 40)).toBeNull();
+  });
+
+  it("hits the living area with a balcony counted a quarter", () => {
+    // 4 × 4 flat and a 2 × 4 balcony: 16 + 8 · 0.25 = 18 m² living area in the sketch.
+    let withBalcony = addRoomRectangle(EMPTY_PLAN, { x: 0, y: 0 }, { x: 4, y: 4 }, 0.1, 0.05);
+    withBalcony = addRoomRectangle(withBalcony, { x: 4, y: 0 }, { x: 6, y: 4 }, 0.1, 0.05);
+    withBalcony = updateRoom(withBalcony, { x: 5, y: 2 }, { countedShare: 0.25 });
+    const result = solveForArea(withBalcony, 72);
+    expect(result?.scale).toBeCloseTo(2, 2);
+    const rooms = detectRooms(result?.plan ?? withBalcony);
+    expect(totalArea(rooms)).toBeCloseTo(72, 1);
+    expect(rooms.find((r) => r.share === 0.25)?.area).toBeCloseTo(32, 1);
   });
 });

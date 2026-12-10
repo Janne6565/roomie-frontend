@@ -44,7 +44,7 @@ export function AreaFigure({
     });
     return {
       viewBox: `${box.minX - pad} ${box.minY - pad} ${box.maxX - box.minX + 2 * pad} ${box.maxY - box.minY + 2 * pad}`,
-      rooms: detectRooms(plan).map((r) => polyPath(r.polygon, true)),
+      rooms: detectRooms(plan).map((r) => ({ d: polyPath(r.polygon, true), share: r.share, label: r.label })),
       walls,
       font: span / 32,
     };
@@ -60,9 +60,25 @@ export function AreaFigure({
       aria-label={label}
       className="block"
     >
-      {drawing.rooms.map((d) => (
-        <path key={d} d={d} fill="var(--room-fill)" />
+      {drawing.rooms.map((r) => (
+        <path key={r.d} d={r.d} fill="var(--room-fill)" fillOpacity={r.share < 1 ? 0.35 : 1} />
       ))}
+      {drawing.rooms
+        .filter((r) => r.share < 1)
+        .map((r) => (
+          <text
+            key={`s${r.d}`}
+            x={r.label.x}
+            y={r.label.y}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fontFamily="DM Mono, monospace"
+            fontSize={drawing.font}
+            fill="var(--accent-ink)"
+          >
+            {Math.round(r.share * 100)} %
+          </text>
+        ))}
       {drawing.walls.map((w) => (
         <path
           key={w.id}

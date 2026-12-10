@@ -24,7 +24,10 @@ export function PlanPanel() {
               className="flex items-center justify-between rounded-lg px-1 py-1 text-[13px] text-ink2 hover:bg-sunken"
             >
               {r.name}
-              <span className="font-mono text-xs text-muted">{formatArea(r.area)}</span>
+              <span className="font-mono text-xs text-muted">
+                {formatArea(r.area)}
+                {r.share < 1 && ` · ${Math.round(r.share * 100)} %`}
+              </span>
             </button>
           ))
         )}

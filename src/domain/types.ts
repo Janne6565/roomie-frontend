@@ -102,7 +102,15 @@ export interface RoomMeta {
   readonly y: number;
   readonly name: string;
   readonly floor: FloorMaterial;
+  /**
+   * How much of the room counts towards the living area (Wohnfläche), 1 when missing. Balconies,
+   * loggias and terraces usually count a quarter, at most half (§ 4 WoFlV).
+   */
+  readonly countedShare?: number;
 }
+
+/** The shares a room can count towards the living area with, full first. */
+export const COUNTED_SHARES = [1, 0.5, 0.25, 0] as const;
 
 /** Placement of the traced floor plan image. The image itself stays on the device. */
 export interface Underlay {
