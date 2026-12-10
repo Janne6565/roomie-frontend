@@ -25,7 +25,7 @@ export function Panel({
   return (
     <aside
       aria-label={label}
-      className="flex w-[300px] min-w-[260px] shrink-0 flex-col overflow-auto border-l border-line bg-surface max-md:hidden"
+      className="flex w-[300px] min-w-[260px] shrink-0 flex-col overflow-x-hidden overflow-y-auto border-l border-line bg-surface max-md:hidden"
     >
       <div className="flex items-center justify-between border-b border-line px-[18px] pt-4 pb-3">
         <div className="flex min-w-0 flex-col gap-0.5">
@@ -107,8 +107,9 @@ export function PropertyNumber({ label, adornment, ...field }: PropertyNumberPro
   );
 }
 
+/** Buttons side by side; when their labels are too long for one row (German), each takes a row. */
 export function PanelFooter({ children }: { readonly children: ReactNode }) {
-  return <div className="mt-auto flex gap-2 px-[18px] py-3.5">{children}</div>;
+  return <div className="mt-auto flex flex-wrap gap-2 px-[18px] py-3.5 [&>*]:grow">{children}</div>;
 }
 
 export function PanelNote({ children }: { readonly children: ReactNode }) {

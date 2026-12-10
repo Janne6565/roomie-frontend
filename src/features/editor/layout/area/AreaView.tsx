@@ -26,9 +26,10 @@ export function AreaView({
     return (
       <section
         aria-label={t("layout.area.title")}
-        className="plan-canvas flex min-w-0 flex-[999_1_560px] items-center justify-center p-6"
+        className="plan-canvas flex min-w-0 flex-[999_1_560px] items-stretch gap-6 p-6 max-lg:flex-col"
       >
-        <div className="flex max-w-[440px] flex-col items-center gap-3.5 text-center">
+        <ReferenceFigure url={image.url} onDropFile={onDropFile} />
+        <div className="m-auto flex max-w-[440px] flex-col items-center gap-3.5 text-center">
           <span className="flex size-14 items-center justify-center rounded-2xl bg-accent-soft text-accent-ink">
             <Icon name="area" size={26} />
           </span>
