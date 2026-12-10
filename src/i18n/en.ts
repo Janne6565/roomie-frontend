@@ -394,6 +394,11 @@ export const en = {
       noteClosest_other:
         "Closest fit: ×{{scale}}, {{count}} walls adjusted. The locked lengths and the area don’t fit together exactly.",
       apply: "Apply lengths",
+      reference: "Reference image",
+      referenceEmpty: "Put the floor plan from the listing next to your sketch to compare.",
+      referenceAdd: "Add image",
+      referenceReplace: "Replace",
+      referenceOpen: "Open full size",
     },
   },
   furnish: {

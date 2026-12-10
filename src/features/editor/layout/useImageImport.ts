@@ -11,6 +11,7 @@ export function useImageImport() {
   const apartmentId = useAppSelector((s) => s.editor.apartmentId);
   const plan = useAppSelector((s) => s.editor.plan);
   const view = useAppSelector((s) => s.editor.view);
+  const tool = useAppSelector((s) => s.editor.layoutTool);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const importFile = useCallback(
@@ -31,12 +32,13 @@ export function useImageImport() {
         const centre = toPlan(view, { x: canvasSize.width / 2, y: canvasSize.height / 2 });
         const underlay = await importUnderlay(apartmentId, file, centre);
         dispatch(planEdited({ plan: { ...plan, underlay } }));
-        dispatch(layoutToolChosen("image"));
+        // In area mode the image is only a reference to look at, so the user stays where they are.
+        if (tool !== "area") dispatch(layoutToolChosen("image"));
       } catch {
         dispatch(toastShown({ kind: "error", message: "imageUnreadable", values: { name: file.name } }));
       }
     },
-    [apartmentId, plan, view, dispatch],
+    [apartmentId, plan, view, tool, dispatch],
   );
 
   return {

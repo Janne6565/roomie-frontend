@@ -47,7 +47,7 @@ function LayoutModeBody({
           onChoose={m.chooseTool}
         />
         {m.tool === "area" ? (
-          <AreaView />
+          <AreaView image={image} onDropFile={importFile} />
         ) : (
           <PlanCanvas
             label={t("layout.canvas")}

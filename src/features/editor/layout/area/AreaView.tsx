@@ -1,14 +1,24 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/Button";
 import { Icon } from "@/components/Icon";
 import { formatArea } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import { layoutToolChosen } from "@/store/editorSlice";
 import { useAppDispatch } from "@/store/hooks";
+import { useLayoutUi } from "../layoutUi";
+import type { UnderlayImage } from "../useUnderlayImage";
 import { AreaFigure } from "./AreaFigure";
 import { useAreaSolution } from "./useAreaSolution";
 
 /** Area mode: the rough sketch next to the version scaled to the typed area. */
-export function AreaView() {
+export function AreaView({
+  image,
+  onDropFile,
+}: {
+  readonly image: UnderlayImage;
+  readonly onDropFile: (file: File) => void;
+}) {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const { plan, rooms, sketched, solution } = useAreaSolution();
@@ -67,6 +77,7 @@ export function AreaView() {
         </div>
       </div>
       <div className="flex min-h-0 flex-1 items-stretch gap-3 max-lg:flex-col">
+        <ReferenceFigure url={image.url} onDropFile={onDropFile} />
         <Figure title={t("layout.area.before")} meta={`≈ ${formatArea(sketched)}`} dashed>
           <AreaFigure plan={plan} label={t("layout.area.before")} />
         </Figure>
@@ -115,6 +126,73 @@ function Figure({
         <span className={`font-mono ${accent ? "text-accent-ink" : ""}`}>{meta}</span>
       </figcaption>
       <div className="flex min-h-0 flex-1 bg-canvas px-4 pt-2 pb-4">{children}</div>
+    </figure>
+  );
+}
+
+/** The floor plan picture from the listing, shown as it is next to the sketch to compare against. */
+function ReferenceFigure({
+  url,
+  onDropFile,
+}: {
+  readonly url: string | null;
+  readonly onDropFile: (file: File) => void;
+}) {
+  const { t } = useTranslation();
+  const { pickImage } = useLayoutUi();
+  const [dragging, setDragging] = useState(false);
+  return (
+    <figure
+      onDragOver={(e) => {
+        if (!e.dataTransfer.types.includes("Files")) return;
+        e.preventDefault();
+        setDragging(true);
+      }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setDragging(false);
+        const file = e.dataTransfer.files[0];
+        if (file) onDropFile(file);
+      }}
+      className={cn(
+        "m-0 flex min-h-[220px] min-w-0 flex-col overflow-hidden rounded-[18px] bg-surface",
+        url ? "flex-1 border border-line" : "flex-[0.6] border border-dashed border-line2",
+        dragging && "border-accent bg-accent-soft",
+      )}
+    >
+      <figcaption className="flex items-center justify-between gap-2 px-4 py-3 text-[13px] text-muted">
+        <b className="text-ink">{t("layout.area.reference")}</b>
+        {url && (
+          <Button size="sm" variant="ghost" icon="image" onClick={pickImage}>
+            {t("layout.area.referenceReplace")}
+          </Button>
+        )}
+      </figcaption>
+      <div className="flex min-h-0 flex-1 bg-canvas px-4 pt-2 pb-4">
+        {url ? (
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            className="flex min-h-0 flex-1"
+            title={t("layout.area.referenceOpen")}
+          >
+            <img
+              src={url}
+              alt={t("layout.area.reference")}
+              className="min-h-0 w-full flex-1 object-contain"
+            />
+          </a>
+        ) : (
+          <div className="m-auto flex max-w-[240px] flex-col items-center gap-2.5 text-center">
+            <p className="m-0 text-sm text-muted">{t("layout.area.referenceEmpty")}</p>
+            <Button size="md" variant="secondary" icon="image" onClick={pickImage}>
+              {t("layout.area.referenceAdd")}
+            </Button>
+          </div>
+        )}
+      </div>
     </figure>
   );
 }

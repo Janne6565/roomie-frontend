@@ -400,6 +400,11 @@ export const de: CommonSchema = {
       noteClosest_other:
         "Beste Annäherung: ×{{scale}}, {{count}} Wände angepasst. Festgelegte Längen und Fläche passen nicht exakt zusammen.",
       apply: "Längen übernehmen",
+      reference: "Referenzbild",
+      referenceEmpty: "Leg den Grundriss aus dem Exposé daneben, um deine Skizze damit zu vergleichen.",
+      referenceAdd: "Bild hinzufügen",
+      referenceReplace: "Ersetzen",
+      referenceOpen: "In voller Größe öffnen",
     },
   },
   furnish: {
