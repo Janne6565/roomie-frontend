@@ -54,6 +54,10 @@ export const THUMBS: Record<Shape, readonly Rect[]> = {
     [52, 8, 24, 12, 4],
     [18, 26, 64, 40, 3],
   ],
+  mattress: [
+    [24, 6, 52, 58, 5],
+    [28, 10, 44, 50, 4],
+  ],
   table: [[10, 15, 80, 40, 4]],
   roundTable: [[25, 5, 50, 50, 25]],
   desk: [

@@ -9,7 +9,7 @@ import type { EditorState, Selection, View } from "@/store/editorSlice";
 import type { CanvasHandlers, CanvasPointerEvent } from "../canvas/PlanCanvas";
 import { hitItem } from "../layout/hitTest";
 import { useFurnishUi } from "./furnishUi";
-import { itemFor, settle } from "./placement";
+import { fitToBed, itemFor, settle } from "./placement";
 
 export interface FurnishContext {
   readonly plan: Plan;
@@ -85,7 +85,8 @@ export function useFurnishTools(ctx: FurnishContext, tool: EditorState["furnishT
     if (tool === "place" && ctx.placing) {
       const item = itemFor(ctx.placing, e.point, ctx.itemName);
       if (!item) return;
-      const added = addItem(ctx.plan, settle(ctx.plan, item, ui.snapToWalls, e.alt));
+      const sized = e.alt ? item : fitToBed(ctx.plan, item);
+      const added = addItem(ctx.plan, settle(ctx.plan, sized, ui.snapToWalls, e.alt));
       ctx.edit(added.plan);
       ctx.select({ kind: "item", id: added.itemId });
       if (!e.shift) ctx.done();
@@ -126,8 +127,9 @@ export function useFurnishTools(ctx: FurnishContext, tool: EditorState["furnishT
         { ...item, x: e.point.x + d.offset.x, y: e.point.y + d.offset.y },
         ui.snapToWalls,
         e.alt,
+        d.id,
       );
-      update(d.id, { x: next.x, y: next.y, rotation: next.rotation }, !d.moved);
+      update(d.id, { x: next.x, y: next.y, rotation: next.rotation, elevation: next.elevation }, !d.moved);
     } else if (d.kind === "rotate") {
       const raw = (Math.atan2(e.point.y - item.y, e.point.x - item.x) * 180) / Math.PI + 90;
       const step = e.shift ? 1 : 15;

@@ -1,11 +1,11 @@
-import { isFlatItem } from "@/domain/catalogue";
+import { drawOrder } from "@/domain/catalogue";
 import type { Item } from "@/domain/types";
 import { ItemTopView } from "./ItemTopView";
 
 const NORMAL = { fill: "var(--furn)", line: "var(--furn-line)", inner: "var(--surface)" };
 const SELECTED = { fill: "var(--accent-soft)", line: "var(--accent)", inner: "var(--accent-soft)" };
 
-/** Rugs first so everything else stands on them. */
+/** Rugs first so everything else stands on them, then from the floor up: a mattress over its bed. */
 export function Items({
   items,
   selectedId,
@@ -15,7 +15,7 @@ export function Items({
   readonly selectedId?: string | null;
   readonly dim?: boolean;
 }) {
-  const ordered = [...items].sort((a, b) => Number(isFlatItem(b)) - Number(isFlatItem(a)));
+  const ordered = drawOrder(items);
   return (
     <g opacity={dim ? 0.35 : 1}>
       {ordered.map((item) => (

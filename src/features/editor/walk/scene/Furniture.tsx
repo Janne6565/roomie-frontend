@@ -1,10 +1,12 @@
 import { useGLTF } from "@react-three/drei";
 import { Component, type ReactNode, Suspense, useMemo } from "react";
 import * as THREE from "three";
+import { bedsWithMattress } from "@/domain/beds";
 import type { Item } from "@/domain/types";
 import { genericParts, type Part } from "../genericParts";
 
 export function Furniture({ items }: { readonly items: readonly Item[] }) {
+  const bare = useMemo(() => bedsWithMattress(items), [items]);
   return (
     <group>
       {items.map((item) => (
@@ -17,7 +19,13 @@ export function Furniture({ items }: { readonly items: readonly Item[] }) {
           <group scale={[item.mirrored ? -1 : 1, 1, 1]}>
             {item.source !== "generic" && item.modelPath ? (
               <ModelBoundary
-                fallback={item.shape ? <GenericModel item={item} /> : <Placeholder item={item} solid />}
+                fallback={
+                  item.shape ? (
+                    <GenericModel item={item} bare={bare.has(item.id)} />
+                  ) : (
+                    <Placeholder item={item} solid />
+                  )
+                }
               >
                 <Suspense fallback={<Placeholder item={item} />}>
                   <GlbModel item={item} path={item.modelPath} />
@@ -26,7 +34,7 @@ export function Furniture({ items }: { readonly items: readonly Item[] }) {
             ) : item.source !== "generic" && !item.shape ? (
               <Placeholder item={item} solid />
             ) : (
-              <GenericModel item={item} />
+              <GenericModel item={item} bare={bare.has(item.id)} />
             )}
           </group>
         </group>
@@ -35,8 +43,8 @@ export function Furniture({ items }: { readonly items: readonly Item[] }) {
   );
 }
 
-function GenericModel({ item }: { readonly item: Item }) {
-  const parts = useMemo(() => genericParts(item), [item]);
+function GenericModel({ item, bare = false }: { readonly item: Item; readonly bare?: boolean }) {
+  const parts = useMemo(() => genericParts(item, bare), [item, bare]);
   return (
     <group>
       {parts.map((p, i) => (

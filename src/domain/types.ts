@@ -84,8 +84,9 @@ export interface Item {
   /** IKEA and Poly Pizza: where the GLB comes from (IKEA relative to the API origin). */
   readonly modelPath?: string;
   /**
-   * IKEA only, for products without a model: the procedural shape drawn in its place, guessed
-   * from the product type. Absent means a plain box (and for plans saved before it existed).
+   * IKEA and Poly Pizza: the procedural shape drawn in place of a missing model, guessed from the
+   * product type. Absent means a plain box (and for plans saved before it existed). Modelled IKEA
+   * beds and mattresses carry it too, so a mattress can lie on the bed.
    */
   readonly shape?: Shape;
   readonly imageUrl?: string;

@@ -31,6 +31,8 @@ describe("shapeForIkea", () => {
     ["Bookcase", "shelf"],
     ["Chest of 3 drawers", "sideboard"],
     ["Rug, low pile", "rug"],
+    ["Federkernmatratze", "mattress"],
+    ["Foam mattress", "mattress"],
   ])("%s → %s", (type, shape) => {
     expect(shapeForIkea(type)).toBe(shape);
   });
@@ -39,7 +41,7 @@ describe("shapeForIkea", () => {
     "Bezug für 3er-Sofa",
     "Kissen",
     "Tischleuchte",
-    "Matratze",
+    "Matratzenauflage",
     "Lattenrost",
     "Sofa cover",
     "Tischdecke",

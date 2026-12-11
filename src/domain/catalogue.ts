@@ -36,6 +36,7 @@ export type Shape =
   | "stool"
   | "bench"
   | "bed"
+  | "mattress"
   | "table"
   | "roundTable"
   | "desk"
@@ -105,6 +106,7 @@ export const GENERIC_ITEMS: readonly GenericItem[] = [
   item("pouf", "seating", "stool", [0.5, 0.5, 0.42], [0.35, 0.8], "#D8CDBB", "boucle"),
   item("singleBed", "beds", "bed", [0.98, 2.06, 0.9], [0.9, 1.2], "#E7E1D6", "linen"),
   item("doubleBed", "beds", "bed", [1.66, 2.1, 0.95], [1.4, 2.1], "#E7E1D6", "linen"),
+  item("mattress", "beds", "mattress", [1.4, 2.0, 0.2], [0.7, 2.0], "#F4F1EA", "linen"),
   item("diningTable", "tables", "table", [1.8, 0.9, 0.75], [0.8, 3.0], "#B89A78", "oak"),
   item("roundTable", "tables", "roundTable", [1.1, 1.1, 0.75], [0.6, 1.6], "#B89A78", "oak"),
   item("coffeeTable", "tables", "table", [1.1, 0.6, 0.42], [0.6, 1.6], "#8C6A4E", "walnut"),
@@ -159,6 +161,13 @@ export function shapeDefaults(shape: Shape): GenericItem | undefined {
 export function isFlatItem(item: ShapedItem): boolean {
   if (item.source === "generic") return genericItem(item.type)?.flat === true;
   return item.shape === "rug" || item.shape === "roundRug";
+}
+
+/** Bottom to top as the plan draws them: rugs, then by elevation, ties in placing order. */
+export function drawOrder<T extends ShapedItem & { readonly elevation: number }>(items: readonly T[]): T[] {
+  return [...items].sort(
+    (a, b) => Number(isFlatItem(b)) - Number(isFlatItem(a)) || a.elevation - b.elevation,
+  );
 }
 
 /** What a sofa becomes at a given width; drives "at 220 cm it becomes a 3-seater". */

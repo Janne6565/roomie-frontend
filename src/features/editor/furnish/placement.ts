@@ -1,3 +1,4 @@
+import { bedAt, isMattress, mattressSizeFor, restOnBed } from "@/domain/beds";
 import { genericItem } from "@/domain/catalogue";
 import { normaliseRotation, snapToWall } from "@/domain/furnish";
 import type { Item, ItemSource, Plan, Point } from "@/domain/types";
@@ -74,17 +75,38 @@ export function itemFor(
   };
 }
 
-/** Rounds to the centimetre and, when enabled, pulls the item flush against a nearby wall. */
-export function settle<T extends Pick<Item, "x" | "y" | "width" | "depth" | "rotation">>(
+type Settling = Pick<
+  Item,
+  "source" | "type" | "shape" | "modelPath" | "x" | "y" | "width" | "depth" | "rotation" | "elevation"
+>;
+
+/**
+ * Rounds to the centimetre and, when enabled, pulls the item flush against a nearby wall. A
+ * mattress instead lies down on the bed under it, or on the floor off any bed. `selfId` is the
+ * item being moved, so it is not taken for its own bed.
+ */
+export function settle<T extends Settling>(
   plan: Plan,
   item: T,
   snapWalls: boolean,
   free: boolean,
+  selfId?: string,
 ): T {
   const cm = (v: number) => Math.round(v * 100) / 100;
+  if (!free && isMattress(item)) {
+    const rested = restOnBed(plan, item, selfId);
+    if (rested && rested.elevation > 0) return rested;
+  }
   if (snapWalls && !free) {
     const s = snapToWall(plan, item);
     if (s) return { ...item, x: cm(s.x), y: cm(s.y), rotation: normaliseRotation(s.rotation) };
   }
-  return { ...item, x: cm(item.x), y: cm(item.y) };
+  return { ...item, x: cm(item.x), y: cm(item.y), ...(isMattress(item) && !free ? { elevation: 0 } : {}) };
+}
+
+/** A new mattress dropped on a bed takes the bed's mattress size. */
+export function fitToBed<T extends Settling>(plan: Plan, item: T): T {
+  if (!isMattress(item)) return item;
+  const bed = bedAt(plan, item);
+  return bed ? { ...item, ...mattressSizeFor(bed), rotation: bed.rotation } : item;
 }

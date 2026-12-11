@@ -1,3 +1,4 @@
+import { carryMattresses, dropMattresses, isBed } from "./beds";
 import { cornerMap, dist, pointInPolygon, pointOnWall, projectOnWall } from "./geometry";
 import { newId } from "./ids";
 import { detectRooms } from "./rooms";
@@ -218,12 +219,18 @@ export function addItem(plan: Plan, item: Omit<Item, "id">): { plan: Plan; itemI
   return { plan: { ...plan, items: [...plan.items, created] }, itemId: created.id };
 }
 
+/** Changes one item; a bed takes the mattresses lying on it along. */
 export function updateItem(plan: Plan, id: string, patch: Partial<Omit<Item, "id">>): Plan {
-  return { ...plan, items: plan.items.map((i) => (i.id === id ? { ...i, ...patch } : i)) };
+  const before = plan.items.find((i) => i.id === id);
+  const next = { ...plan, items: plan.items.map((i) => (i.id === id ? { ...i, ...patch } : i)) };
+  if (!before || !isBed(before)) return next;
+  return carryMattresses(next, before, { ...before, ...patch });
 }
 
 export function deleteItem(plan: Plan, id: string): Plan {
-  return { ...plan, items: plan.items.filter((i) => i.id !== id) };
+  const item = plan.items.find((i) => i.id === id);
+  const next = item && isBed(item) ? dropMattresses(plan, item) : plan;
+  return { ...next, items: next.items.filter((i) => i.id !== id) };
 }
 
 export function duplicateItem(plan: Plan, id: string): { plan: Plan; itemId: string | null } {

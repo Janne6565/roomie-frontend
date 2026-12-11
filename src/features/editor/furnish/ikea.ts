@@ -12,7 +12,10 @@ export interface IkeaReady {
   readonly height: number;
   /** Null when IKEA had no model for us: the item is then drawn as `shape`, or as a box. */
   readonly modelPath: string | null;
-  /** Without a model: the procedural stand-in guessed from the product type, null for a box. */
+  /**
+   * Without a model: the procedural stand-in guessed from the product type, null for a box. With
+   * one: only "bed" or "mattress", so a mattress can lie on the bed.
+   */
   readonly shape: Shape | null;
   readonly elevation: number;
   readonly color: string;
@@ -27,6 +30,9 @@ export const ikeaReady = (itemNo: string) => ready.get(itemNo);
 
 export function rememberIkea(product: IkeaProductDto, model: IkeaModelDto): IkeaReady {
   const cm = (v: number | null | undefined, fallback: number) => (v && v > 0 ? v / 100 : fallback);
+  // Only beds and mattresses keep their kind next to a model: a mattress lies down on a bed. Other
+  // modelled products stay a plain footprint on the plan, as before.
+  const guessed = shapeForIkea(product.typeName, product.measureText);
   const value: IkeaReady = {
     itemNo: product.itemNo,
     name: product.name,
@@ -35,7 +41,7 @@ export function rememberIkea(product: IkeaProductDto, model: IkeaModelDto): Ikea
     depth: cm(model.depthCm, 0.6),
     height: cm(model.heightCm, 0.8),
     modelPath: model.modelPath,
-    shape: null,
+    shape: guessed === "bed" || guessed === "mattress" ? guessed : null,
     elevation: 0,
     color: IKEA_COLOUR,
     imageUrl: product.imageUrl ?? null,
@@ -71,6 +77,7 @@ export function parseMeasureText(
 /** Shapes whose two-number listing is width x depth (a 140x200 bed, a 160x230 rug). */
 const LYING: ReadonlySet<Shape> = new Set([
   "bed",
+  "mattress",
   "rug",
   "roundRug",
   "table",

@@ -1,3 +1,4 @@
+import { stackedOnBed } from "./beds";
 import { isFlatItem } from "./catalogue";
 import { cornerMap, dist, leftNormal, projectOnSegment, rotate } from "./geometry";
 import type { Item, Plan, Point } from "./types";
@@ -52,7 +53,7 @@ export function overlapsOf(plan: Plan, itemId: string): Overlap[] {
   const item = plan.items.find((i) => i.id === itemId);
   if (!item || isFlatItem(item)) return [];
   return plan.items.flatMap((other) => {
-    if (other.id === itemId || isFlatItem(other)) return [];
+    if (other.id === itemId || isFlatItem(other) || stackedOnBed(item, other)) return [];
     if (item.elevation >= other.elevation + other.height || other.elevation >= item.elevation + item.height)
       return [];
     const o = overlapOf(item, other);
@@ -64,7 +65,7 @@ export function allOverlaps(plan: Plan): number {
   let count = 0;
   plan.items.forEach((a, i) => {
     for (const b of plan.items.slice(i + 1)) {
-      if (isFlatItem(a) || isFlatItem(b)) continue;
+      if (isFlatItem(a) || isFlatItem(b) || stackedOnBed(a, b)) continue;
       if (a.elevation >= b.elevation + b.height || b.elevation >= a.elevation + a.height) continue;
       if (overlapOf(a, b)) count++;
     }

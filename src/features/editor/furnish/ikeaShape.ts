@@ -15,7 +15,7 @@ const RULES: readonly (readonly [Shape | null, RegExp])[] = [
   [null, /bezug|kissen|bettwäsche|bettdecke|tagesdecke|matratzenauflage|lattenrost|überwurf/],
   [null, /\bcover\b|cushion|bed ?linen|duvet|bedspread|throw|slatted|mattress pad|legs?\b|\bbein/],
   [null, /lampenschirm|lamp ?shade|griff|handle|\bknob|knopf/],
-  [null, /matratze|mattress/],
+  ["mattress", /matratze|mattress/],
   [null, /handtuch|towel|vorhang|curtain|tischdecke|tischläufer|tablecloth|table runner/],
 
   ["tv", /^tv$|fernseher|\btelevision/],

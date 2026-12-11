@@ -44,8 +44,10 @@ export function shade(hex: string, amount: number): string {
   return `#${[(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => c(v).toString(16).padStart(2, "0")).join("")}`;
 }
 
+/** `bare`: a bed with a separate mattress on it is drawn as the frame alone. */
 export function genericParts(
   item: Pick<Item, "type" | "width" | "depth" | "height" | "color"> & Partial<Pick<Item, "source" | "shape">>,
+  bare = false,
 ): Part[] {
   const shape: Shape =
     itemShape({ source: item.source ?? "generic", type: item.type, shape: item.shape }) ?? "sideboard";
@@ -126,6 +128,12 @@ export function genericParts(
         box([X[1] - 0.08, X[1] - 0.04], [0, h - 0.05], Z),
       ];
     case "bed": {
+      if (bare)
+        return [
+          box(X, [0.08, 0.32], Z, WOOD),
+          box(X, [0, h], [Z[0], Z[0] + 0.07], WOOD),
+          ...legs(0.08, 0.04, 0.05, DARK),
+        ];
       const pillows = w > 1.3 ? 2 : 1;
       const pw = (w - 0.2) / pillows;
       return [
@@ -142,6 +150,14 @@ export function genericParts(
           ),
         ),
         ...legs(0.08, 0.04, 0.05, DARK),
+      ];
+    }
+    case "mattress": {
+      // A ticking body with a lighter quilted top a little inside the edge.
+      const top = Math.min(0.03, h * 0.25);
+      return [
+        box(X, [0, h - top], Z, shade(c, -0.05)),
+        box([X[0] + 0.01, X[1] - 0.01], [h - top, h], [Z[0] + 0.01, Z[1] - 0.01], c),
       ];
     }
     case "table":

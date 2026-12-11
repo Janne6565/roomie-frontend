@@ -1,4 +1,4 @@
-import { isFlatItem } from "@/domain/catalogue";
+import { drawOrder, isFlatItem } from "@/domain/catalogue";
 import { cornerMap, dist, pointInPolygon, pointOnWall, projectOnWall, rotate } from "@/domain/geometry";
 import type { Room } from "@/domain/rooms";
 import type { Item, Opening, Plan, Point } from "@/domain/types";
@@ -52,8 +52,8 @@ export function hitWall(plan: Plan, p: Point, tolerance: number): { id: string; 
 }
 
 export function hitItem(items: readonly Item[], p: Point): Item | null {
-  // Topmost first; rugs are hit last so a chair on a rug wins.
-  const ordered = [...items].reverse();
+  // Topmost as drawn first (a mattress over its bed); rugs are hit last so a chair on a rug wins.
+  const ordered = drawOrder(items).reverse();
   const hits = ordered.filter((item) => {
     const local = rotate(p, -item.rotation, { x: item.x, y: item.y });
     return Math.abs(local.x - item.x) <= item.width / 2 && Math.abs(local.y - item.y) <= item.depth / 2;

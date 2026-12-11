@@ -529,6 +529,7 @@ export const en = {
       pouf: "Pouf",
       singleBed: "Single bed",
       doubleBed: "Double bed",
+      mattress: "Mattress",
       diningTable: "Dining table",
       roundTable: "Round table",
       coffeeTable: "Coffee table",

@@ -9,7 +9,7 @@ import { Items } from "../canvas/layers/Items";
 import { ItemTopView } from "../canvas/layers/ItemTopView";
 import { OVER_IMAGE, Underlay } from "../canvas/layers/Underlay";
 import { Walls } from "../canvas/layers/Walls";
-import { itemFor, settle } from "./placement";
+import { fitToBed, itemFor, settle } from "./placement";
 
 interface FurnishWorldProps {
   readonly plan: Plan;
@@ -43,7 +43,7 @@ export function FurnishWorld({
   const openings = useMemo(() => openingFrames(plan), [plan]);
   const overImage = Boolean(plan.underlay && imageUrl);
   const ghost = placing && pointer ? itemFor(placing, pointer, (id) => id) : null;
-  const settled = ghost ? settle(plan, ghost, snapToWalls, false) : null;
+  const settled = ghost ? settle(plan, fitToBed(plan, ghost), snapToWalls, false) : null;
   return (
     <>
       <FloorPatterns />

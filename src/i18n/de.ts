@@ -537,6 +537,7 @@ export const de: CommonSchema = {
       pouf: "Pouf",
       singleBed: "Einzelbett",
       doubleBed: "Doppelbett",
+      mattress: "Matratze",
       diningTable: "Esstisch",
       roundTable: "Runder Tisch",
       coffeeTable: "Couchtisch",

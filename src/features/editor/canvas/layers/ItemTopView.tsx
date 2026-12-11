@@ -137,6 +137,13 @@ export function ItemTopView({ item, palette }: { readonly item: Item; readonly p
         </g>
       );
     }
+    case "mattress":
+      return (
+        <g>
+          {box(x0, y0, w, d, 0.06)}
+          {box(x0 + 0.05, y0 + 0.05, w - 0.1, d - 0.1, 0.05, p.inner, 1)}
+        </g>
+      );
     case "table":
     case "desk":
       return (
