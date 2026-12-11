@@ -1,6 +1,6 @@
 import { isFlatItem } from "@/domain/catalogue";
 import { itemCorners } from "@/domain/furnish";
-import { cornerMap, dist, projectOnSegment, wallPolyline } from "@/domain/geometry";
+import { centroid, cornerMap, dist, pointInPolygon, projectOnSegment, wallPolyline } from "@/domain/geometry";
 import type { Opening, Plan, Point } from "@/domain/types";
 import { wallReach } from "@/domain/wallJoins";
 
@@ -128,6 +128,69 @@ export function canStand(p: Point, radius: number, o: Obstacles): boolean {
   return true;
 }
 
+/** How far `p` is from the nearest wall face or furniture edge; 0 or less inside one. */
+export function clearance(p: Point, o: Obstacles): number {
+  let best = Number.POSITIVE_INFINITY;
+  for (const s of o.segments) best = Math.min(best, projectOnSegment(p, s.a, s.b).distance - s.half);
+  for (const box of o.boxes) {
+    if (pointInPolygon(p, box)) return 0;
+    for (let i = 0, j = box.length - 1; i < box.length; j = i++)
+      best = Math.min(best, projectOnSegment(p, box[j] as Point, box[i] as Point).distance);
+  }
+  return best;
+}
+
+/** Clear room the walker wants around them; more than this does not make a spot better. */
+const ELBOW_ROOM = 0.9;
+
+/**
+ * Where to put the walker in a room: on a grid over the room, the spot with the most room around
+ * it (up to an arm's length, so not needlessly far from `prefer`), skipping anything inside a
+ * wall or furniture. `prefer` (default the room's middle) breaks ties. Null when nothing fits.
+ */
+export function standingSpot(
+  polygon: readonly Point[],
+  o: Obstacles,
+  radius: number,
+  prefer: Point = centroid(polygon),
+): Point | null {
+  const xs = polygon.map((p) => p.x);
+  const ys = polygon.map((p) => p.y);
+  const minX = Math.min(...xs);
+  const minY = Math.min(...ys);
+  const w = Math.max(...xs) - minX;
+  const h = Math.max(...ys) - minY;
+  const step = Math.max(0.1, Math.sqrt((w * h) / 4000));
+  let best: { p: Point; score: number } | null = null;
+  for (let y = minY + step / 2; y < minY + h; y += step) {
+    for (let x = minX + step / 2; x < minX + w; x += step) {
+      const p = { x, y };
+      if (!pointInPolygon(p, polygon)) continue;
+      const room = clearance(p, o) - radius;
+      if (room < 0.05) continue;
+      const score = Math.min(room, ELBOW_ROOM) - 0.02 * dist(p, prefer);
+      if (!best || score > best.score) best = { p, score };
+    }
+  }
+  return best?.p ?? null;
+}
+
+/**
+ * Which way to look from `p`: the direction with the longest free view, so the walker starts
+ * facing into the room rather than at a wall. Yaw as the player uses it (0 looks towards -y).
+ */
+export function openYaw(p: Point, o: Obstacles): number {
+  let best = { yaw: 0, reach: -1 };
+  for (let i = 0; i < 16; i++) {
+    const yaw = (i / 16) * Math.PI * 2;
+    const dir = { x: -Math.sin(yaw), y: -Math.cos(yaw) };
+    let reach = 0;
+    while (reach < 10 && canStand({ x: p.x + dir.x * reach, y: p.y + dir.y * reach }, 0.05, o)) reach += 0.1;
+    if (reach > best.reach) best = { yaw, reach };
+  }
+  return best.yaw;
+}
+
 function circleHitsPolygon(p: Point, r: number, poly: readonly Point[]): boolean {
   let inside = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -142,7 +205,8 @@ function circleHitsPolygon(p: Point, r: number, poly: readonly Point[]): boolean
 /** Moves as far as possible, sliding along whatever is in the way. */
 export function slide(from: Point, delta: Point, radius: number, o: Obstacles): Point {
   const full = { x: from.x + delta.x, y: from.y + delta.y };
-  if (canStand(full, radius, o)) return full;
+  // Already stuck (in a wall or a piece of furniture): let the walker step out rather than freeze.
+  if (!canStand(from, radius, o) || canStand(full, radius, o)) return full;
   const xOnly = { x: from.x + delta.x, y: from.y };
   if (canStand(xOnly, radius, o)) return xOnly;
   const yOnly = { x: from.x, y: from.y + delta.y };

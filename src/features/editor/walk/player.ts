@@ -11,6 +11,6 @@ export interface Player {
 export const EYE = 1.65;
 export const RADIUS = 0.22;
 
-export function createPlayer(at: Point): Player {
-  return { x: at.x, z: at.y, yaw: 0, pitch: 0 };
+export function createPlayer(at: Point, yaw = 0): Player {
+  return { x: at.x, z: at.y, yaw, pitch: 0 };
 }

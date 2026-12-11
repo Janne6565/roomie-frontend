@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { EMPTY_PLAN, type Plan } from "@/domain/types";
-import { canStand, obstaclesOf, slide, wallPieces } from "./geometry";
+import { canStand, obstaclesOf, openYaw, slide, standingSpot, wallPieces } from "./geometry";
 
 const plan: Plan = {
   ...EMPTY_PLAN,
@@ -76,5 +76,54 @@ describe("walking", () => {
     const next = slide({ x: 2, y: 0.5 }, { x: 0.3, y: -0.3 }, 0.25, o);
     expect(next.x).toBeCloseTo(2.3);
     expect(next.y).toBeCloseTo(0.5);
+  });
+});
+
+describe("standingSpot", () => {
+  const room = [
+    { x: 0, y: 0 },
+    { x: 4, y: 0 },
+    { x: 4, y: 3 },
+    { x: 0, y: 3 },
+  ];
+  const sides = (half: number) => ({
+    segments: room.map((a, i) => ({ a, b: room[(i + 1) % room.length] as typeof a, half })),
+    boxes: [] as { x: number; y: number }[][],
+  });
+
+  it("stays out of a thick wall and the furniture in the middle", () => {
+    const o = {
+      ...sides(0.4),
+      boxes: [
+        [
+          { x: 1.2, y: 0.8 },
+          { x: 2.8, y: 0.8 },
+          { x: 2.8, y: 2.2 },
+          { x: 1.2, y: 2.2 },
+        ],
+      ],
+    };
+    const p = standingSpot(room, o, 0.22);
+    expect(p).not.toBeNull();
+    if (p) expect(canStand(p, 0.22, o)).toBe(true);
+  });
+
+  it("is null when the room has no space to stand", () => {
+    expect(standingSpot(room, sides(1.5), 0.22)).toBeNull();
+  });
+
+  it("looks along the longest free view", () => {
+    // Standing at the left wall's middle, the view runs into the room (+x), not into the wall.
+    const yaw = openYaw({ x: 0.5, y: 1.5 }, sides(0.05));
+    expect(-Math.sin(yaw)).toBeGreaterThan(0.9);
+  });
+});
+
+describe("slide", () => {
+  it("lets a walker that starts inside a wall step out", () => {
+    const o = obstaclesOf(plan, wallPieces(plan, 2.5).pieces);
+    const stuck = { x: 3, y: 0 };
+    expect(canStand(stuck, 0.22, o)).toBe(false);
+    expect(slide(stuck, { x: 0, y: 0.05 }, 0.22, o)).toEqual({ x: 3, y: 0.05 });
   });
 });
